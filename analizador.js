@@ -142,21 +142,47 @@
     if (m[4]) return +m[4];
     return null;
   }
+  var MEDIA = /media|promedio|average|daily average|al d[ií]a/i;
+  var SEMANA = /semana|semanal|week|\(\d{1,2}\s*[-–]\s*\d{1,2}/i;
+  var CATEG = /social|entreten|productiv|creativ|juegos|educaci|lectura|informaci|salud|utilidad|compras|viajes|otros|deporte|finanzas|entertainment|productivity|games|other/i;
+  // une dígitos partidos por el OCR ("5 h 2 5 MIN" → "5 h 25 min")
+  function limpia(l) {
+    return l.replace(/[|_—–]/g, " ").replace(/\s+/g, " ").replace(/\b(\d) (\d)(?=\s*m)/gi, "$1$2").trim();
+  }
+  // total diario: 1) la cifra que sigue a "Media"; 2) línea clave; 3) total semanal / 7; 4) la mayor que no sea categoría
+  function totalDe(lineas) {
+    var semanal = lineas.some(function (l) { return SEMANA.test(l); });
+    var durs = lineas.map(function (l) { var min = minutosDe(l.match(RE_DUR)); return min && min > 0 ? min : null; });
+    var esCat = lineas.map(function (l) { return CATEG.test(l); });
+    for (var i = 0; i < lineas.length; i++) {
+      if (!MEDIA.test(lineas[i]) || esCat[i]) continue;
+      for (var k = i; k <= i + 3 && k < lineas.length; k++) {
+        if (k > i && (esCat[k] || /total/i.test(lineas[k]))) break;
+        if (durs[k] && durs[k] <= 1440) return durs[k];
+      }
+    }
+    for (var j = 0; j < lineas.length; j++) {
+      if (!durs[j] || esCat[j] || (j > 0 && esCat[j - 1] && !CLAVE.test(lineas[j]))) continue;
+      if (CLAVE.test(lineas[j]) || (j > 0 && CLAVE.test(lineas[j - 1]))) {
+        if (durs[j] <= 1440 && !(semanal && /total/i.test(lineas[j] + (lineas[j - 1] || "")))) return durs[j];
+        if (semanal) return Math.round(durs[j] / 7);
+      }
+    }
+    var cand = durs.filter(function (d, x) { return d && d <= 1440 && !esCat[x] && !(x > 0 && esCat[x - 1]); });
+    return cand.length ? Math.max.apply(null, cand) : null;
+  }
   function interpretar(texto) {
-    var lineas = texto.split(/\n+/).map(function (l) { return l.replace(/[|_—–]/g, " ").replace(/\s+/g, " ").trim(); }).filter(Boolean);
-    var total = null, candidatos = [], apps = [];
+    var lineas = texto.split(/\n+/).map(limpia).filter(Boolean);
+    var total = totalDe(lineas), apps = [];
     lineas.forEach(function (l, i) {
       var m = l.match(RE_DUR), min = minutosDe(m);
-      if (min !== null && min > 0 && min <= 24 * 60) {
-        candidatos.push(min);
-        if (total === null && (CLAVE.test(l) || (lineas[i - 1] && CLAVE.test(lineas[i - 1])))) total = min;
+      if (min !== null && min > 0 && min <= 24 * 60 && !CATEG.test(l)) {
         // fila de app: "Nombre  1 h 5 min" o nombre en la línea anterior
         var nombre = l.slice(0, m.index).replace(/[^\p{L}\p{N}&+'.\- ]/gu, "").trim();
-        if (nombre.length < 3 && lineas[i - 1] && !RE_DUR.test(lineas[i - 1])) nombre = lineas[i - 1].replace(/[^\p{L}\p{N}&+'.\- ]/gu, "").trim();
+        if (nombre.length < 3 && lineas[i - 1] && !RE_DUR.test(lineas[i - 1]) && !CATEG.test(lineas[i - 1])) nombre = lineas[i - 1].replace(/[^\p{L}\p{N}&+'.\- ]/gu, "").trim();
         if (nombre.length >= 3 && nombre.length <= 28 && !DESCARTA.test(nombre) && !CLAVE.test(nombre) && /\p{L}{2}/u.test(nombre)) apps.push({ nombre: nombre, min: min });
       }
     });
-    if (total === null && candidatos.length) total = Math.max.apply(null, candidatos);
     apps = apps.filter(function (a) { return a.min < total || total === null; })
       .sort(function (a, b) { return b.min - a.min; })
       .filter(function (a, i, arr) { return arr.findIndex(function (x) { return x.nombre.toLowerCase() === a.nombre.toLowerCase(); }) === i; })
