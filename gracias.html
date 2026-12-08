@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gracias · modo foco</title>
+<meta name="description" content="Ya estás dentro de la lista de modo foco.">
+<meta name="theme-color" content="#45423E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<header class="cabecera"><div class="wrap"><a class="logo" href="/" aria-label="modo foco, inicio"><img src="/img/simbolo.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a></div></header>
+<main>
+
+<section class="hero"><div class="wrap texto">
+  <span class="etiqueta">hecho</span>
+  <h1 style="margin-top:20px"><span class="borroso" style="display:block">apuntado.</span>ya estás dentro.</h1>
+  <p class="lead">Te escribimos al email que nos has dejado. Si no ves nada en unos minutos, mira en promociones o spam y muévelo a principal: así no te perderás el día del lanzamiento.</p>
+  <div class="vidrio" id="puntoPartida" style="margin-top:30px;padding:18px 22px" hidden></div>
+  <div class="regalo vidrio" style="margin-top:30px"><p class="niebla"><b>Mientras tanto, un paso:</b> esta noche, deja el móvil cargando fuera del dormitorio. Es el gesto más pequeño con más efecto del reto.</p></div>
+  <div class="acciones" style="margin-top:30px"><a class="btn btn-claro" href="/">volver a modo foco</a><a class="btn btn-vidrio" href="https://www.instagram.com/modofoco.official/" rel="noopener">síguenos en instagram</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="/" style="font-size:20px"><img src="/img/simbolo.svg" alt="" width="24" height="24"><span><span class="m">modo</span><span class="f">foco</span></span></a><nav><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="mailto:infohabitos.oficial@gmail.com">infohabitos.oficial@gmail.com</a></nav></div></footer>
+<script src="/main.js"></script>
+<script>
+(function () {
+  var d = null; try { d = JSON.parse(localStorage.getItem("mf_informe") || "null"); } catch (e) {}
+  if (!d || !d.min) return;
+  var h = Math.floor(d.min / 60), m = Math.round(d.min % 60);
+  var t = (h ? h + " h " : "") + (m || !h ? m + " min" : "");
+  var dias = Math.round(d.min / 60 * 365 / 24);
+  var el = document.getElementById("puntoPartida");
+  el.innerHTML = '<span class="etiqueta">tu punto de partida</span><p style="margin-top:8px"><b class="hueso">' + t + '</b> al día, unos <b class="hueso">' + dias + ' días al año</b>. El día 3 lo comparamos.</p>';
+  el.hidden = false;
+})();
+</script>
+</body>
+</html>

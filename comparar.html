@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tu antes y después · modo foco</title>
+<meta name="description" content="Día 3 del reto gratis de modo foco: compara tu tiempo de pantalla de hoy con el del primer día.">
+<meta name="theme-color" content="#45423E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body class="comparar">
+<header class="cabecera"><div class="wrap"><a class="logo" href="/" aria-label="modo foco, inicio"><img src="/img/simbolo.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a></div></header>
+<main>
+<section class="hero"><div class="wrap estrecho">
+  <span class="etiqueta">día 3 · el reto gratis</span>
+  <h1 style="margin-top:16px"><span class="borroso" style="display:block">tres días después.</span>mira lo que has cambiado.</h1>
+  <p class="lead">Pasa la captura de tu tiempo de pantalla de hoy y la comparamos con la del primer día. Todo se calcula aquí, en tu móvil.</p>
+
+  <div class="vidrio confirmar" style="margin-top:26px">
+    <div>
+      <span class="etiqueta">día 1</span>
+      <p class="niebla" id="antesTxt" style="margin-top:6px">No tenemos tu número del primer día en este móvil. Escríbelo:</p>
+      <div class="fila-horas" id="antesCampos" style="margin-top:10px">
+        <label>Horas al día<input type="number" id="antesH" min="0" max="24" inputmode="numeric" placeholder="0"></label>
+        <label>Minutos<input type="number" id="antesM" min="0" max="59" inputmode="numeric" placeholder="0"></label>
+      </div>
+    </div>
+    <div>
+      <span class="etiqueta">hoy</span>
+      <label class="vidrio soltar" for="archivo" style="margin-top:10px;min-height:150px">
+        <input type="file" id="archivo" accept="image/*">
+        <img id="vista" alt="Tu captura de hoy" hidden>
+        <span class="soltar-txt"><b>toca para subir tu captura de hoy</b><span class="niebla" id="estadoOcr">o escribe el tiempo abajo</span></span>
+      </label>
+      <div class="fila-horas" style="margin-top:12px">
+        <label>Horas al día<input type="number" id="hoyH" min="0" max="24" inputmode="numeric" placeholder="0"></label>
+        <label>Minutos<input type="number" id="hoyM" min="0" max="59" inputmode="numeric" placeholder="0"></label>
+      </div>
+    </div>
+  </div>
+  <p class="aviso-error" id="error" hidden></p>
+  <div class="acciones"><button type="button" class="btn btn-claro" id="btnComparar">comparar</button></div>
+  <p class="nota candado">Tu captura no se sube a ningún sitio.</p>
+
+  <div id="resultado" hidden style="margin-top:34px">
+    <h2 id="resTitular">—</h2>
+    <div class="informe" id="resDatos" style="margin-top:16px"></div>
+    <div class="vidrio" style="padding:20px 24px;margin-top:8px">
+      <span class="etiqueta">¿y si sigues?</span>
+      <p style="margin-top:8px">Esto ha sido en tres días. El reto completo son 30, uno cada día, para que deje de ser automático. Empieza el 7 de enero y, por haber hecho el reto gratis, lo tienes por <b class="hueso"><span data-precio-fundador>19 €</span> en vez de <span data-precio-normal>29 €</span></b>.</p>
+      <div class="acciones"><a class="btn btn-claro" href="https://modofoco-landing.vercel.app/#precio">reservar mi plaza con descuento</a><button type="button" class="btn btn-vidrio" id="btnCopiar">copiar mi resultado</button></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="/" style="font-size:20px"><img src="/img/simbolo.svg" alt="" width="24" height="24"><span><span class="m">modo</span><span class="f">foco</span></span></a><nav><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="mailto:infohabitos.oficial@gmail.com">infohabitos.oficial@gmail.com</a></nav></div></footer>
+<div class="toast" role="status"></div>
+<script src="/main.js"></script>
+<script src="/ocr/tesseract.min.js" defer></script>
+<script src="/comparar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>analizador foco · reto gratis de 3 días · modo foco</title>
+<meta name="description" content="Sube una captura de tu tiempo de pantalla y mira cuánto de tu vida se lleva el móvil. Después, el reto gratis de 3 días para recuperarlo.">
+<meta name="theme-color" content="#45423E">
+<meta property="og:title" content="analizador foco · ¿cuánto de tu vida se lleva el móvil?">
+<meta property="og:description" content="Sube tu captura de tiempo de pantalla y en 30 segundos tienes tu informe. Gratis, y tu captura no sale de tu móvil.">
+<meta property="og:image" content="/img/og.jpg">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body class="analizador">
+<header class="cabecera">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="modo foco, inicio"><img src="/img/simbolo.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a>
+    <span class="etiqueta progreso-txt" aria-live="polite">analizador foco · gratis</span>
+  </div>
+  <div class="progreso" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="pasos-app">
+
+  <!-- 0 · PORTADA -->
+  <section class="paso activo" data-paso="inicio" aria-label="Analizador Foco">
+    <div class="wrap estrecho">
+      <svg class="simbolo-hero" viewBox="0 0 92 92" aria-hidden="true"><defs><filter id="bh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle class="sombra" cx="36" cy="38" r="26" fill="#141312" opacity=".9" filter="url(#bh)"/><circle cx="52" cy="52" r="22" fill="#F3F1EC"/></svg>
+      <span class="etiqueta">analizador foco · gratis · 30 segundos</span>
+      <h1><span class="l1 borroso">¿cuánto de tu vida</span><span class="l2">se lleva el móvil?</span></h1>
+      <p class="lead">Sube una captura de tu tiempo de pantalla y te enseñamos lo que de verdad significan tus números. Después, si quieres, el reto gratis de 3 días para recuperarlo.</p>
+      <div class="acciones">
+        <button type="button" class="btn btn-claro" data-ir="captura">analizar mi tiempo de pantalla</button>
+        <button type="button" class="btn btn-vidrio" data-ir="confirmar" data-manual>escribirlo a mano</button>
+      </div>
+      <p class="nota candado">Tu captura se analiza en tu propio móvil. No se sube a ningún sitio.</p>
+    </div>
+  </section>
+
+  <!-- 1 · CÓMO HACER LA CAPTURA -->
+  <section class="paso" data-paso="captura" aria-label="Haz la captura">
+    <div class="wrap estrecho">
+      <span class="etiqueta">paso 1 · haz la captura</span>
+      <h2>primero, tu número real.</h2>
+      <div class="pestanas" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-so="ios">iPhone</button>
+        <button type="button" role="tab" aria-selected="false" data-so="android">Android</button>
+      </div>
+      <div class="vidrio instrucciones" data-so-panel="ios">
+        <ol>
+          <li>Abre <b>Ajustes → Tiempo de uso</b>.</li>
+          <li>Toca <b>Ver toda la actividad</b>.</li>
+          <li>Elige la vista <b>Semana</b> (sale tu media diaria) y haz una captura.</li>
+        </ol>
+      </div>
+      <div class="vidrio instrucciones" data-so-panel="android" hidden>
+        <ol>
+          <li>Abre <b>Ajustes → Bienestar digital</b> (o "Tiempo de pantalla").</li>
+          <li>Verás tu tiempo de hoy y las apps que más usas.</li>
+          <li>Haz una captura de esa pantalla.</li>
+        </ol>
+      </div>
+      <fieldset class="tipo">
+        <legend class="etiqueta">mi captura es de</legend>
+        <label><input type="radio" name="tipo" value="media" checked> media diaria de la semana</label>
+        <label><input type="radio" name="tipo" value="hoy"> solo hoy</label>
+      </fieldset>
+      <div class="acciones">
+        <button type="button" class="btn btn-claro" data-ir="subir">ya la tengo →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SUBIR -->
+  <section class="paso" data-paso="subir" aria-label="Sube la captura">
+    <div class="wrap estrecho">
+      <span class="etiqueta">paso 2 · sube la captura</span>
+      <h2>elige la imagen.</h2>
+      <label class="vidrio soltar" for="archivo">
+        <input type="file" id="archivo" accept="image/*">
+        <img id="vista" alt="Tu captura" hidden>
+        <span class="soltar-txt"><b>toca para elegir tu captura</b><span class="niebla">o arrástrala aquí</span></span>
+      </label>
+      <p class="aviso-error" id="errorSubir" hidden></p>
+      <div class="acciones">
+        <button type="button" class="btn btn-claro" id="btnAnalizar" disabled>analizar</button>
+        <button type="button" class="btn btn-vidrio" data-ir="confirmar" data-manual>no tengo captura, lo escribo</button>
+      </div>
+      <p class="nota candado">Se lee aquí mismo, en tu navegador. Nadie más la ve.</p>
+    </div>
+  </section>
+
+  <!-- 3 · ANALIZANDO -->
+  <section class="paso" data-paso="analizando" aria-label="Analizando">
+    <div class="wrap estrecho centro">
+      <span class="etiqueta">paso 3 · leyendo tu captura</span>
+      <div class="enfocando"><img id="imgAnalisis" alt=""></div>
+      <p class="estado" id="estadoOcr" aria-live="polite">enfocando…</p>
+      <div class="barra"><i id="barraOcr" style="width:0%"></i></div>
+    </div>
+  </section>
+
+  <!-- 4 · CONFIRMAR -->
+  <section class="paso" data-paso="confirmar" aria-label="Confirma tus datos">
+    <div class="wrap estrecho">
+      <span class="etiqueta">paso 4 · revisa</span>
+      <h2 id="tituloConfirmar">esto es lo que hemos leído.</h2>
+      <p class="niebla" id="avisoOcr" hidden>No hemos podido leer bien la captura. Escríbelo tú: son dos segundos.</p>
+      <div class="vidrio confirmar">
+        <div class="fila-horas">
+          <label>Horas al día<input type="number" id="horas" min="0" max="24" inputmode="numeric" placeholder="0"></label>
+          <label>Minutos<input type="number" id="minutos" min="0" max="59" inputmode="numeric" placeholder="0"></label>
+        </div>
+        <div>
+          <span class="etiqueta">apps que más usas (opcional)</span>
+          <div id="apps" class="apps"></div>
+          <button type="button" class="btn btn-vidrio mini" id="addApp">+ añadir una app</button>
+        </div>
+        <label>Tu edad (opcional)<input type="number" id="edad" min="10" max="100" inputmode="numeric" placeholder="para la proyección de tu vida"></label>
+      </div>
+      <p class="aviso-error" id="errorConfirmar" hidden></p>
+      <div class="acciones">
+        <button type="button" class="btn btn-claro" id="btnInforme">ver mi informe →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · INFORME -->
+  <section class="paso" data-paso="informe" aria-label="Tu informe">
+    <div class="wrap">
+      <span class="etiqueta">tu informe foco</span>
+      <h2 id="informeTitular">—</h2>
+      <div class="antes-despues vidrio" id="antesDespues" hidden></div>
+      <div class="informe" id="informe"></div>
+      <div class="vidrio simulador">
+        <div>
+          <span class="etiqueta">y si cambias</span>
+          <p class="sim-txt">Si recuperas el <output id="pctOut">30</output> % de ese tiempo:</p>
+          <input type="range" id="pct" min="10" max="70" step="5" value="30" aria-label="Porcentaje de tiempo que recuperarías">
+        </div>
+        <p class="sim-res" id="simRes">—</p>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn-claro" data-ir="reto">siguiente: el reto de 3 días →</button>
+        <button type="button" class="btn btn-vidrio" id="btnGuardar">guardar mi informe</button>
+      </div>
+      <p class="nota">Guárdalo: el día 3 vuelves a pasar tu captura y lo comparamos.</p>
+    </div>
+  </section>
+
+  <!-- 6 · EL RETO -->
+  <section class="paso" data-paso="reto" aria-label="El reto de 3 días">
+    <div class="wrap">
+      <div class="dos-col">
+        <div>
+          <span class="etiqueta">ya tienes tu número · ahora, cámbialo</span>
+          <h2><span class="borroso">tres días.</span><br>dos emails al día.</h2>
+          <p class="lead">Cada mañana, a las 8:00, un email de <b>reflexión</b> con algo que hacer en la vida real. Dos horas después, otro con una <b>herramienta</b>: un cambio de dos minutos en tu móvil.</p>
+          <ol class="dias-reto">
+            <li class="vidrio"><span class="dia">día 1 · la cena</span><p>Reflexión y un plan sin pantallas. Herramienta: quitar las notificaciones que no necesitas.</p></li>
+            <li class="vidrio"><span class="dia">día 2 · te has olvidado de disfrutar</span><p>Un rato con alguien y veinte minutos de aburrimiento. Herramienta: escala de grises y apps fuera de la pantalla de inicio.</p></li>
+            <li class="vidrio"><span class="dia">día 3 · tu tiempo tiene dueño</span><p>Una hora sin móvil para eso que llevas tiempo posponiendo. Herramienta: el móvil duerme fuera de la habitación. Y comparas tu captura con la de hoy.</p></li>
+          </ol>
+          <p class="niebla" style="margin-top:16px"><b class="hueso">¿y después?</b> Si te sirve, el 7 de enero empieza el reto completo de 30 días. Quien hace el reto gratis lo tiene por 19 € en vez de 29 €.</p>
+        </div>
+        <div class="vidrio form-panel" id="apuntate">
+          <span class="etiqueta">empieza mañana · gratis</span>
+          <form id="formReto">
+            <input type="hidden" name="origen" value="reto">
+            <p class="oculto"><label>No rellenes esto si eres humano: <input name="bot-field"></label></p>
+            <label>Nombre (opcional)<input type="text" name="nombre" autocomplete="given-name" placeholder="cómo te llamas"></label>
+            <label>Email<input type="email" name="email" required autocomplete="email" placeholder="tu@email.com"></label>
+            <label class="casilla"><input type="checkbox" name="acepto" required><span>Tengo 14 años o más y acepto la <a href="/privacidad">política de privacidad</a> y recibir los emails del reto y comunicaciones sobre Modo Foco.</span></label>
+            <button class="btn btn-claro" type="submit">quiero el reto gratis</button>
+            <p class="nota aviso-envio" role="status" hidden></p>
+            <p class="nota" style="margin-top:4px">Sin spam. Te das de baja con un clic.</p>
+          </form>
+        </div>
+      </div>
+      <div class="faq-reto">
+        <span class="etiqueta">dudas</span>
+        <details class="vidrio"><summary>¿Cuesta algo?</summary><p>No. El reto de 3 días es gratis y te das de baja con un clic.</p></details>
+        <details class="vidrio"><summary>¿Qué pasa con mi captura?</summary><p>Se lee en tu propio móvil. No se sube a ningún servidor. Solo guardamos tu tiempo de pantalla en tu navegador para que el día 3 puedas compararlo.</p></details>
+        <details class="vidrio"><summary>¿Tengo que dejar el móvil?</summary><p>No. Se trata de que lo uses cuando tú decidas, no en piloto automático.</p></details>
+        <details class="vidrio"><summary>¿Cuánto tiempo me lleva?</summary><p>Leer dos emails y un par de cambios de dos minutos al día.</p></details>
+        <details class="vidrio"><summary>No me llega el email</summary><p>Mira en Promociones o Spam y muévelo a Principal. Si no aparece, escríbenos a infohabitos.oficial@gmail.com.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pasador-app" aria-label="Pasos">
+  <button type="button" class="btn btn-vidrio flecha" id="atras" aria-label="Paso anterior">←</button>
+  <span class="donde" id="donde"></span>
+  <a class="legal-mini" href="/privacidad">privacidad</a>
+</nav>
+<canvas id="lienzo" width="1080" height="1350" hidden></canvas>
+<div class="toast" role="status"></div>
+<script src="/main.js"></script>
+<script src="/ocr/tesseract.min.js" defer></script>
+<script src="/analizador.js" defer></script>
+</body>
+</html>
