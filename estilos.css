@@ -237,3 +237,10 @@ html,body.analizador{height:100%;overflow:hidden}
   .sim-res{font-size:clamp(20px,2.2vw,28px)}
   .cierre-informe{font-size:clamp(22px,2.6vw,30px)}
 }
+
+/* aire entre bloques: que nada quede pegado al panel de arriba */
+.paso .acciones,.comparar .acciones{margin-top:24px}
+.paso h2+.vidrio,.paso h2+.soltar,.paso h2+.confirmar,.paso p.niebla+.vidrio{margin-top:6px}
+.paso .vidrio+.vidrio,.paso .vidrio+.informe,.paso .informe+.vidrio{margin-top:14px}
+.paso .nota{margin-top:14px}
+@media (max-width:520px){.app{grid-template-columns:1fr 72px 40px}}
