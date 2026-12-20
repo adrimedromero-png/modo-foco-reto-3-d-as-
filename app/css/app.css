@@ -120,3 +120,7 @@ html,body{min-height:100%;margin:0}body{padding:0 0 calc(var(--nav-h) + env(safe
 
 /* Inicio del reto 3 y rejilla compacta del reto 30 */
 .feature-panel .optional-step{padding-top:12px;border-top:1px solid var(--borde)}.feature-panel .optional-step summary{min-height:44px;display:flex;align-items:center;color:var(--niebla);cursor:pointer;font-size:14px}.feature-panel .optional-step[open]>*:not(summary){margin-top:12px}.feature-panel .estimate span{color:var(--niebla);font-size:13px}.reto30-day-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.reto30-day-cell{display:grid;justify-items:center;gap:2px;padding:6px 2px;border:1px solid var(--borde);border-radius:10px;background:rgba(255,255,255,.035);color:var(--niebla);font-size:13px}.reto30-day-cell small{font-size:8px;line-height:1.15;text-align:center}.reto30-day-cell.status-hecho{background:rgba(243,241,236,.16);color:var(--hueso)}.reto30-day-cell.status-half{background:rgba(208,201,191,.13);color:var(--hueso)}.reto30-day-cell.status-futuro{opacity:.55}
+
+/* Arreglos móvil (20 dic): marca.css bloquea el scroll con html{overflow:hidden}; el halo de bienvenida perdía el centrado al animarse. */
+html{height:auto;overflow-x:hidden;overflow-y:visible}
+.hero-atmo{transform:none;translate:-50% -50%}

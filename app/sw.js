@@ -1,5 +1,5 @@
 /* Modo Foco · service worker: la app funciona sin conexión y se actualiza sola. */
-var VERSION = 'mf-app-v1';
+var VERSION = 'mf-app-v2';
 var SHELL = [
   "/app",
   "/app/config.js",
