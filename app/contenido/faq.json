@@ -1,0 +1,33 @@
+{
+  "estado": "final",
+  "titulo": "dudas rápidas",
+  "preguntas": [
+    {
+      "pregunta": "¿Qué es exactamente?",
+      "respuesta": "Un reto guiado de 30 días para dejar de usar el móvil en piloto automático. Cada día te propone un paso pequeño y concreto. Funciona como una app en tu móvil.",
+      "estado": "final"
+    },
+    {
+      "pregunta": "¿Tengo que dejar el móvil?",
+      "respuesta": "No. El objetivo es que recuperes el control: usar el móvil cuando tú quieres, no por costumbre.",
+      "estado": "final"
+    },
+    {
+      "pregunta": "¿Cuánto tiempo al día me lleva?",
+      "respuesta": "Unos 5 minutos por la mañana para empezar con intención y 1 minuto por la noche para registrar cómo ha ido. El resto es vivir tu día.",
+      "estado": "final"
+    },
+    {
+      "pregunta": "¿Cuándo sale?",
+      "respuesta": "El reto de 3 días ya está disponible. El de 30 días se abre el 7 de enero de 2027 o con tu enlace de acceso.",
+      "estado": "final"
+    },
+    {
+      "pregunta": "¿Qué pasa con mis datos?",
+      "respuesta": "Lo que apuntas se guarda en este dispositivo. No necesitas crear una cuenta.",
+      "estado": "borrador"
+    }
+  ],
+  "alternativa_precio": "el reto de 3 días es gratis. el de 30 días se reserva en la web",
+  "enlace_reserva": "https://modofoco-landing.vercel.app/#precio"
+}

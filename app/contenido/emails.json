@@ -1,0 +1,41 @@
+{
+  "estado": "pendiente",
+  "nota": "Textos pendientes de redacción y revisión por Dirección. No se envían desde esta fase.",
+  "secuencia": [
+    {
+      "id": "compra",
+      "momento": "tras la compra",
+      "asunto": "[PENDIENTE]",
+      "cuerpo": "[PENDIENTE]",
+      "estado": "pendiente"
+    },
+    {
+      "id": "recordatorios",
+      "momento": "según calendario del reto",
+      "asunto": "[PENDIENTE]",
+      "cuerpo": "[PENDIENTE]",
+      "estado": "pendiente"
+    },
+    {
+      "id": "reto_0700",
+      "momento": "cada día, 07:00",
+      "asunto": "[PENDIENTE]",
+      "cuerpo": "[PENDIENTE]",
+      "estado": "pendiente"
+    },
+    {
+      "id": "registro_2130",
+      "momento": "cada día, 21:30",
+      "asunto": "[PENDIENTE]",
+      "cuerpo": "[PENDIENTE]",
+      "estado": "pendiente"
+    },
+    {
+      "id": "seguimiento_90_dias",
+      "momento": "90 días después",
+      "asunto": "[PENDIENTE]",
+      "cuerpo": "[PENDIENTE]",
+      "estado": "pendiente"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "mecanismos": [
+    {
+      "id": 1,
+      "titulo": "la tragaperras de bolsillo",
+      "idea": "La novedad y la recompensa imprevisible pueden invitar a consultar una y otra vez.",
+      "fuente": "[VERIFICAR FUENTE]",
+      "estado": "borrador"
+    },
+    {
+      "id": 2,
+      "titulo": "el scroll sin final",
+      "idea": "Un flujo continuo facilita seguir mirando sin un punto claro de cierre.",
+      "fuente": "[VERIFICAR FUENTE]",
+      "estado": "borrador"
+    },
+    {
+      "id": 3,
+      "titulo": "los puntitos rojos",
+      "idea": "Las señales visuales atraen la atención hacia avisos pendientes.",
+      "fuente": "[VERIFICAR FUENTE]",
+      "estado": "borrador"
+    },
+    {
+      "id": 4,
+      "titulo": "los «me gusta»",
+      "idea": "La respuesta social puede hacer que vuelvas a comprobar una publicación.",
+      "fuente": "[VERIFICAR FUENTE]",
+      "estado": "borrador"
+    },
+    {
+      "id": 5,
+      "titulo": "el miedo a perderte algo",
+      "idea": "La posibilidad de que haya novedades puede empujar a consultar.",
+      "fuente": "[VERIFICAR FUENTE]",
+      "estado": "borrador"
+    },
+    {
+      "id": 6,
+      "titulo": "que te lo ponen fácil a propósito",
+      "idea": "Los accesos directos reducen los pasos entre el impulso y la consulta.",
+      "fuente": "[VERIFICAR FUENTE]",
+      "estado": "borrador"
+    }
+  ],
+  "estado": "borrador"
+}

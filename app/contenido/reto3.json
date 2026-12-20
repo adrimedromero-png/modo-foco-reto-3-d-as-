@@ -1,0 +1,145 @@
+{
+  "_comment": "Reto de 3 días (gratis). Reflexiones y propuestas = textos reales de Adri, USAR TAL CUAL (estado: final). Las herramientas (email B) no las entregó Adri: son borrador con rutas por verificar. Audiencia de los textos de Adri: joven que vive con sus padres (ver PENDIENTES.md).",
+  "punto_de_partida": {
+    "estado": "final",
+    "titulo": "tu punto de partida",
+    "intro": "Antes de empezar, un minuto. Dime cuántas horas al día usas el móvil, más o menos.",
+    "unidad": "horas al día",
+    "cierre": "Son {dias} días completos de tu vida cada año solo mirando la pantalla. Estimación con lo que tú apuntas.",
+    "nota_estimacion": "estimación con lo que tú apuntas",
+    "porque": {
+      "pregunta": "¿para qué quieres recuperar tu tiempo?",
+      "limite": 120,
+      "ejemplos": [
+        "para leer más",
+        "para estar más presente con mi gente",
+        "para dormir mejor"
+      ],
+      "etiqueta": "tu porqué",
+      "estado": "final"
+    },
+    "carta": {
+      "titulo": "escríbete una nota. la leerás al terminar.",
+      "titulo_cierre": "esto te escribiste el día 1.",
+      "guardar": "guardar nota",
+      "estado": "final"
+    }
+  },
+  "dias": [
+    {
+      "dia": 1,
+      "clave": "mira",
+      "estado": "final",
+      "resumen": "Descubre cuándo y por qué coges el móvil, sin juzgarte.",
+      "titulo": "Esta noche, a las 21:00, pasa algo que no estás viendo",
+      "reflexion": "Ayer viste tu número. Hoy vamos a hablar de lo que hay detrás.\n\nLas comidas familiares están infravaloradas.\n\nEs un momento de conexión con tu familia, lo más importante que tienes. Son quienes darían la vida por ti, quienes anhelan verte triunfar y ser feliz, quienes desean que les cuentes qué tal tu día, tus ambiciones, tus objetivos, tus proyectos, tus preocupaciones, tus disgustos, las decisiones que acabas de tomar y las que están por venir. Todo eso desean saberlo para comprenderte y poder estar a tu lado en cada paso. No como alguien pesado, sino como alguien orgulloso de ti y con ganas de que consigas todo lo que te propones.\n\nSúmale a eso que son dos padres cansados de trabajar todo el día para poder pagarte la comida, el techo, la cama, la educación, tus extraescolares… Y que su mayor satisfacción, lo que compensa ese esfuerzo diario que hacen por y para ti, es la hora de la cena: que te sientes y les cuentes. Ni siquiera importa lo que les cuentes, solo que les hables. Disfrutan de que les regales tu tiempo. Y si encima les cuentas algo de lo que te decía antes, les das gasolina para un mes más. Es increíble lo que puedes ofrecerles.\n\nY sin embargo, llegan las 21:00 de la noche. Te preparan la cena. Te sientas en la mesa con ellos, que te esperan con ganas… y sacas el móvil. Te pones los cascos. Te pones un vídeo de YouTube.\n\nY cuando intentan reclamarte un mínimo de la atención que se merecen, les dices que no te molesten, que has tenido un día duro y que solo quieres desconectar un rato. Te refugias en esa excusa barata… y los dejas plantados.\n\nReflexiona sobre eso, por favor.",
+      "propuesta": "Hoy, en vez de quedarte en la cama con TikTok, ve a hacer la compra con tu madre. Pregúntale qué tal el día, cómo está, si tiene algún objetivo, qué tal le va en el trabajo.\n\nY esta noche, en la cena, deja el móvil en otra habitación. Solo esa cena.\n\nEsas dos horas que te pasas viendo TikTok en la cama te dan poco más que entretenimiento vacío. Cámbialas por dos horas con tu madre y vas a sentir la felicidad de saber que te importa cómo está y cómo le va. Estoy 100 % convencido de que, cada vez que pongas las dos opciones en la balanza, vas a preferir la segunda.",
+      "herramienta": {
+        "estado": "borrador",
+        "titulo": "Quita las notificaciones que no son de personas",
+        "intro": "El primer paso para dejar de ir en piloto automático: que el móvil deje de llamarte todo el rato.",
+        "pasos_iphone": [
+          "Abre Ajustes y entra en Notificaciones.",
+          "Entra en cada app que no sea de personas (redes, juegos, tiendas) y desactiva \"Permitir notificaciones\".",
+          "Deja activas solo las de llamadas y mensajes de gente real."
+        ],
+        "pasos_android": [
+          "Abre Ajustes y entra en Notificaciones. [VERIFICAR RUTA]",
+          "Entra en cada app que no sea de personas y desactiva sus notificaciones. [VERIFICAR RUTA]",
+          "Deja activas solo las de llamadas y mensajes."
+        ],
+        "nota_ruta": "Las rutas pueden cambiar según tu modelo y versión."
+      }
+    },
+    {
+      "dia": 2,
+      "clave": "pausa",
+      "estado": "final",
+      "resumen": "Pones una pausa donde todo es automático.",
+      "titulo": "¿Te acuerdas del parque después del colegio?",
+      "reflexion": "Te has olvidado de disfrutar…\n\n¿Te acuerdas de lo feliz que te hacía que tus padres te dieran permiso para ir al parque con tus amigos después del colegio? Ahora nadie te tiene que dar permiso. Lo que antes era una recompensa inmensa ahora lo tienes a tu alcance cuando quieras.\n\n¿Y lo haces?\n\n¿O prefieres quedarte en casa jugando a un videojuego? ¿O te dices \"luego les digo algo\", pierdes dos horas viendo TikTok y después piensas \"ahora ya es demasiado tarde\"…?\n\nSin darnos cuenta, hemos cambiado la felicidad por comodidad, o por lo que creemos que es comodidad. Todo nos da pereza, todo lo haremos más tarde, y ahora solo nos tumbamos en la cama a ver TikTok. En vez de leer un libro, salir a pasear, salir a comprar con tu madre, sentarte a hablar con tu padre cuando vuelve de trabajar, preguntarle a tu hermana pequeña cómo le ha ido su primer día de instituto, bajar la basura y observar tu ciudad, tu barrio, tu comunidad… o sentarte a pensar sin ninguna distracción, aclarar tus ideas, ordenar tu mente.\n\nDate el lujo de aburrirte.\n\nTikTok te fríe el cerebro. Te lo carga de estímulos y te hace adicto a estar estimulado todo el rato. Luego todo te parece aburrido, te cuesta concentrarte, te acuerdas menos de lo que te han enseñado hoy en clase. Eso pasa porque tu cerebro se está friendo.\n\nDate el lujo de aburrirte. Aburrirte hace que tu cerebro se active. Es como ir al gimnasio del cerebro: lo hace funcionar, lo mueve, lo desatasca, le quita el polvo. Con el tiempo verás cómo recuperas la concentración y eres más ágil mentalmente. Lees una página de un libro y la entiendes a la primera. Tu madre te pregunta qué has hecho hoy en clase y eres capaz de darle una respuesta sencilla pero clara, incluso con algún detalle, en vez del \"no sé…\" de siempre.\n\nReflexiona sobre ello, por favor.",
+      "propuesta": "Hoy haz una cosa de las que antes te daban permiso para hacer: escribe a un amigo y queda con él, aunque sea media hora.\n\nY además, regálate 20 minutos de aburrimiento: baja la basura, da una vuelta a la manzana o siéntate en un banco. Sin móvil y sin cascos. Solo tú y lo que te rodea.\n\nAl principio te va a picar. Es normal: es tu cerebro pidiendo su dosis. Aguanta esos 20 minutos y fíjate en qué te viene a la cabeza.",
+      "herramienta": {
+        "estado": "borrador",
+        "titulo": "Pon la pantalla en blanco y negro y saca la app de la pantalla de inicio",
+        "intro": "Dos trabas pequeñas para que abrir la app deje de ser automático.",
+        "pasos_iphone": [
+          "Blanco y negro: Ajustes, Accesibilidad, Pantalla y tamaño de texto, Filtros de color; activa \"Escala de grises\".",
+          "Saca la app de la pantalla de inicio: mantén pulsado su icono, \"Eliminar de pantalla de inicio\" (sigue en la biblioteca de apps, no se borra).",
+          "Para usarla tendrás que buscarla a propósito. Esa búsqueda es la pausa."
+        ],
+        "pasos_android": [
+          "Blanco y negro: Ajustes, Accesibilidad o Bienestar digital, activa la escala de grises. [VERIFICAR RUTA]",
+          "Saca la app de la pantalla de inicio: mantén pulsado su icono y quítalo de inicio (no se desinstala). [VERIFICAR RUTA]",
+          "Para usarla tendrás que buscarla a propósito. Esa búsqueda es la pausa."
+        ],
+        "nota_ruta": "Las rutas pueden cambiar según tu modelo y versión."
+      }
+    },
+    {
+      "dia": 3,
+      "clave": "cambia",
+      "estado": "final",
+      "resumen": "Eliges qué hacer en vez de cogerlo.",
+      "titulo": "Llevas años viendo cómo otros cumplen sus sueños",
+      "reflexion": "Haz una cuenta conmigo.\n\nTodos los días le regalas horas a desconocidos. Gente que no sabe ni cómo te llamas, que no sabe si hoy has tenido un mal día, que no va a estar ahí cuando las cosas se tuerzan. Y tú estás ahí cada noche, mirando cómo viajan, cómo entrenan, cómo montan su negocio, cómo viven la vida que tú también querrías vivir.\n\nEllos están cumpliendo sus sueños. Y tú los estás mirando.\n\n¿Y los tuyos? ¿Dónde están? ¿Ese proyecto que dijiste que ibas a empezar, ese deporte que querías retomar, ese libro que tienes en la mesita desde hace meses, esa conversación pendiente con alguien que te importa? Siguen ahí, esperando. Esperando a un \"mañana\" que nunca llega, porque cada noche le das ese mañana a TikTok.\n\nY lo peor es que no te das cuenta de lo que se va. Un vídeo dura 15 segundos, parece que no es nada… pero 15 segundos detrás de otros 15, durante dos horas al día, todos los días, son semanas enteras de tu vida al año. Semanas que no vuelven. Semanas en las que podrías haber aprendido algo, haberte puesto en forma, haber estado con tu gente o simplemente haber estado contigo.\n\nNo es que no tengas tiempo. Es que tu tiempo tiene dueño, y no eres tú.\n\nLa buena noticia es esta: nadie te lo ha quitado a la fuerza. Lo has ido regalando poco a poco, sin darte cuenta. Y lo que se regala se puede recuperar. Hoy mismo, si quieres.\n\nReflexiona sobre ello, por favor.",
+      "propuesta": "Esta tarde, deja el móvil en otra habitación durante una hora y dedica esa hora a lo que llevas meses posponiendo. No hace falta acabarlo, solo empezarlo. Leer las primeras 10 páginas, salir a correr 15 minutos, escribir la primera línea del proyecto…\n\nCuando acabe esa hora, pregúntate con sinceridad: ¿qué hora ha valido más, esta o cualquiera de las de anoche en la cama?",
+      "herramienta": {
+        "estado": "borrador",
+        "titulo": "El móvil no duerme contigo, y tus primeros 20 minutos son sin móvil",
+        "intro": "Dos cambios que marcan la noche y la mañana.",
+        "pasos_iphone": [
+          "Esta noche deja el móvil cargando fuera del dormitorio. Usa un despertador normal si lo necesitas.",
+          "Al despertarte, no lo cojas. Date 20 minutos para ti antes de mirarlo.",
+          "No es nunca, es después."
+        ],
+        "pasos_android": [
+          "Esta noche deja el móvil cargando fuera del dormitorio. Usa un despertador normal si lo necesitas.",
+          "Al despertarte, no lo cojas. Date 20 minutos para ti antes de mirarlo.",
+          "No es nunca, es después."
+        ],
+        "nota_ruta": "Este paso no depende de menús del móvil."
+      }
+    }
+  ],
+  "registro": {
+    "estado": "final",
+    "titulo": "el registro de la noche",
+    "intro": "30 segundos y listo.",
+    "pregunta_tarea": "¿Has hecho lo de hoy?",
+    "opciones_tarea": [
+      "sí",
+      "a medias",
+      "no"
+    ],
+    "pregunta_tiempo": "¿Cuánto tiempo de pantalla hoy, más o menos? (opcional)",
+    "pregunta_nota": "¿Qué has notado? (opcional)",
+    "nota_sin_rojo": "Si un día no sale, no pasa nada. No se borra lo que llevas.",
+    "momentos": {
+      "pregunta": "¿en qué momento lo cogiste sin pensar?",
+      "estado": "final"
+    }
+  },
+  "progreso": {
+    "estado": "final",
+    "titulo": "tus 3 días",
+    "estados_circulo": [
+      "hecho",
+      "a medias",
+      "sin registrar"
+    ],
+    "nota_estimacion": "estimación con lo que tú apuntas",
+    "antes_ahora": "antes y ahora",
+    "momentos": {
+      "titulo": "tus momentos de riesgo",
+      "vacio": "aún sin datos",
+      "estado": "final"
+    }
+  },
+  "cierre": {
+    "estado": "final",
+    "titulo": "has terminado el reto gratis",
+    "texto": "Tres días. Un paso cada mañana. Ya sabes que se puede.",
+    "enlace_reto30": "Si quieres ir más allá, el reto de 30 días te lleva hasta el final."
+  }
+}

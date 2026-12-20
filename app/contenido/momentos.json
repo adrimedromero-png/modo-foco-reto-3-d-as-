@@ -1,0 +1,54 @@
+{
+  "pregunta": "¿en qué momento lo cogiste sin pensar?",
+  "chips": [
+    {
+      "id": "despertar",
+      "label": "al despertar",
+      "estado": "final"
+    },
+    {
+      "id": "bano",
+      "label": "en el baño",
+      "estado": "final"
+    },
+    {
+      "id": "comiendo",
+      "label": "comiendo",
+      "estado": "final"
+    },
+    {
+      "id": "trabajo",
+      "label": "en el trabajo o estudiando",
+      "estado": "final"
+    },
+    {
+      "id": "sofa",
+      "label": "en el sofá",
+      "estado": "final"
+    },
+    {
+      "id": "cama",
+      "label": "en la cama",
+      "estado": "final"
+    },
+    {
+      "id": "esperando",
+      "label": "esperando",
+      "estado": "final"
+    },
+    {
+      "id": "otro",
+      "label": "otro",
+      "estado": "final"
+    }
+  ],
+  "titulo_progreso": "tus momentos de riesgo",
+  "mapa": {
+    "bano": "bano",
+    "trabajo": "trabajo",
+    "sofa": "sofa",
+    "cama": "cama",
+    "esperando": "espera"
+  },
+  "estado": "final"
+}
