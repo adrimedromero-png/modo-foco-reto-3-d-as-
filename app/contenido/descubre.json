@@ -1,0 +1,141 @@
+{
+  "estado": "final",
+  "que_es": {
+    "estado": "final",
+    "titulo": "qué es modo foco",
+    "entradilla": "te ayudamos a dejar el piloto automático",
+    "metodo_breve": "pasos pequeños, cada día",
+    "idea": "no es falta de voluntad. es el diseño.",
+    "problema": {
+      "titulo": "el piloto automático se diseña para captar tu atención.",
+      "entradilla": "El piloto automático no es casualidad: cada detalle tira de ti.",
+      "piezas": [
+        {
+          "titulo": "la tragaperras de bolsillo",
+          "texto": "No sabes qué saldrá al deslizar. Esa sorpresa es justo lo que engancha.",
+          "estado": "final"
+        },
+        {
+          "titulo": "el scroll sin fondo",
+          "texto": "Nunca llegas al final. Siempre hay una cosa más para que no pares.",
+          "estado": "final"
+        },
+        {
+          "titulo": "los puntos rojos",
+          "texto": "Cada aviso te pide volver. Tu cabeza no descansa hasta mirarlo.",
+          "estado": "final"
+        },
+        {
+          "titulo": "te lo ponen fácil a propósito",
+          "texto": "Un gesto y ya estás dentro. Lo abres sin pensar, antes de darte cuenta.",
+          "estado": "final"
+        }
+      ],
+      "estado": "final"
+    },
+    "partes": [
+      {
+        "titulo": "redes",
+        "texto": "El piloto automático encuentra un hueco en momentos pequeños. Empieza por observarlo.",
+        "estado": "borrador",
+        "ruta": "#/mas/descubre"
+      },
+      {
+        "titulo": "reto gratis de 3 días",
+        "texto": "Mira, pausa, cambia. Tres pasos para empezar.",
+        "estado": "final",
+        "ruta": "#/reto3"
+      },
+      {
+        "titulo": "reto de 30 días",
+        "texto": "Un recorrido guiado para recuperar atención, tiempo y presencia.",
+        "estado": "final",
+        "ruta": "#/reto30"
+      }
+    ]
+  },
+  "como_funciona": {
+    "estado": "borrador",
+    "titulo": "cómo funciona",
+    "entradilla": "30 días repartidos en cuatro semanas. Cada una cambia una pieza del hábito.",
+    "fases": [
+      {
+        "nombre": "consciencia",
+        "semana": "semana 1",
+        "que_haces": "Ves de verdad cuánto, cuándo y por qué coges el móvil. Sin juzgarte.",
+        "ejemplo": "Anota cuándo aparece el gesto automático.",
+        "estado": "final"
+      },
+      {
+        "nombre": "fricción",
+        "semana": "semana 2",
+        "que_haces": "Pones pequeñas trabas donde antes era automático. Dejas de ir en piloto.",
+        "ejemplo": "Prueba un cambio pequeño en el entorno.",
+        "estado": "final"
+      },
+      {
+        "nombre": "sustitución",
+        "semana": "semana 3",
+        "que_haces": "Cambias el gesto por algo que te apetece más. El hueco no se queda vacío.",
+        "ejemplo": "Elige una alternativa para un momento concreto.",
+        "estado": "final"
+      },
+      {
+        "nombre": "consolidación",
+        "semana": "semana 4",
+        "que_haces": "Lo nuevo ya es tuyo. Sostienes el cambio cuando el reto termina.",
+        "ejemplo": "Repite el ajuste que mejor te funciona.",
+        "estado": "final"
+      },
+      {
+        "nombre": "cierre",
+        "semana": "días 29 y 30",
+        "que_haces": "Repite el test inicial y mira atrás para reconocer el camino.",
+        "ejemplo": "Vuelve a responder el test y compara tus apuntes.",
+        "estado": "final"
+      }
+    ],
+    "ritmo": [
+      {
+        "tiempo": "5 min",
+        "momento": "por la mañana, para empezar con intención",
+        "estado": "final"
+      },
+      {
+        "tiempo": "1 min",
+        "momento": "por la noche, para registrar cómo ha ido",
+        "estado": "final"
+      }
+    ],
+    "reto3": "El reto de 3 días es una versión corta: mira, pausa, cambia.",
+    "un_dia": {
+      "manana": "Unos 5 minutos para empezar con intención.",
+      "accion": "Una acción breve durante el día.",
+      "noche": "Un minuto para registrar cómo ha ido.",
+      "estado": "final"
+    },
+    "beneficios": [
+      {
+        "titulo": "mañanas y noches que son tuyas",
+        "texto": "Empiezas el día sin la pantalla y cierras sin ella. Esas horas vuelven a ti.",
+        "estado": "final"
+      },
+      {
+        "titulo": "concentración que aguanta",
+        "texto": "Terminas lo que empiezas sin mirar el móvil cada pocos minutos.",
+        "estado": "final"
+      },
+      {
+        "titulo": "lo coges porque quieres",
+        "texto": "Sabes cuándo lo usas a propósito y cuándo es pura costumbre. Y decides.",
+        "estado": "final"
+      }
+    ],
+    "nota_beneficios": "Cada recorrido es distinto; los resultados no se garantizan.",
+    "no_hacemos": [
+      "No es un tratamiento médico.",
+      "No necesitas renunciar al móvil ni a todo lo que te gusta."
+    ],
+    "aviso": "modo foco no es un tratamiento médico. si el uso del móvil te está afectando mucho, habla con un profesional."
+  }
+}

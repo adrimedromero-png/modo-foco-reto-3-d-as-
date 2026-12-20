@@ -1,0 +1,147 @@
+{
+  "preguntas": [
+    {
+      "id": 1,
+      "texto": "¿Con qué frecuencia miras el móvil al despertar?",
+      "momento": "Al despertar",
+      "frase": "Has observado el momento: al despertar.",
+      "estado": "borrador"
+    },
+    {
+      "id": 2,
+      "texto": "¿Con qué frecuencia miras el móvil en el baño?",
+      "momento": "En el baño",
+      "frase": "Has observado el momento: en el baño.",
+      "estado": "borrador"
+    },
+    {
+      "id": 3,
+      "texto": "¿Con qué frecuencia miras el móvil antes de dormir?",
+      "momento": "Antes de dormir",
+      "frase": "Has observado el momento: antes de dormir.",
+      "estado": "borrador"
+    },
+    {
+      "id": 4,
+      "texto": "¿Con qué frecuencia miras el móvil en piloto automático?",
+      "momento": "En piloto automático",
+      "frase": "Has observado el momento: en piloto automático.",
+      "estado": "borrador"
+    },
+    {
+      "id": 5,
+      "texto": "¿Con qué frecuencia miras el móvil en las comidas con tu familia?",
+      "momento": "En las comidas con tu familia",
+      "frase": "Has observado el momento: en las comidas con tu familia.",
+      "estado": "borrador"
+    },
+    {
+      "id": 6,
+      "texto": "¿Con qué frecuencia miras el móvil cuando piensas «solo un momento»?",
+      "momento": "Cuando piensas «solo un momento»",
+      "frase": "Has observado el momento: cuando piensas «solo un momento».",
+      "estado": "borrador"
+    },
+    {
+      "id": 7,
+      "texto": "¿Con qué frecuencia miras el móvil al concentrarte?",
+      "momento": "Al concentrarte",
+      "frase": "Has observado el momento: al concentrarte.",
+      "estado": "borrador"
+    },
+    {
+      "id": 8,
+      "texto": "¿Con qué frecuencia miras el móvil cuando estás sin el móvil?",
+      "momento": "Cuando estás sin el móvil",
+      "frase": "Has observado el momento: cuando estás sin el móvil.",
+      "estado": "borrador"
+    },
+    {
+      "id": 9,
+      "texto": "¿Con qué frecuencia miras el móvil durante las esperas?",
+      "momento": "Durante las esperas",
+      "frase": "Has observado el momento: durante las esperas.",
+      "estado": "borrador"
+    },
+    {
+      "id": 10,
+      "texto": "¿Con qué frecuencia miras el móvil cuando sientes que has perdido tiempo?",
+      "momento": "Cuando sientes que has perdido tiempo",
+      "frase": "Has observado el momento: cuando sientes que has perdido tiempo.",
+      "estado": "borrador"
+    },
+    {
+      "id": 11,
+      "texto": "¿Con qué frecuencia miras el móvil cuando notas la mente saturada?",
+      "momento": "Cuando notas la mente saturada",
+      "frase": "Has observado el momento: cuando notas la mente saturada.",
+      "estado": "borrador"
+    }
+  ],
+  "opciones": [
+    {
+      "valor": 0,
+      "texto": "Nunca",
+      "estado": "borrador"
+    },
+    {
+      "valor": 1,
+      "texto": "A veces",
+      "estado": "borrador"
+    },
+    {
+      "valor": 2,
+      "texto": "A menudo",
+      "estado": "borrador"
+    },
+    {
+      "valor": 3,
+      "texto": "Casi siempre",
+      "estado": "borrador"
+    }
+  ],
+  "perfiles": [
+    {
+      "id": "modo_foco",
+      "min": 0,
+      "max": 5,
+      "nombre": "Modo Foco",
+      "desc": "Tienes margen para seguir eligiendo con intención.",
+      "semana_foco": 1,
+      "estado": "borrador",
+      "momentos": "[VERIFICAR FUENTE]"
+    },
+    {
+      "id": "piloto_al_mando",
+      "min": 6,
+      "max": 12,
+      "nombre": "Piloto al mando",
+      "desc": "Ya identificas algunos momentos en los que puedes decidir.",
+      "semana_foco": 2,
+      "estado": "borrador",
+      "momentos": "[VERIFICAR FUENTE]"
+    },
+    {
+      "id": "piloto_automatico",
+      "min": 13,
+      "max": 22,
+      "nombre": "Piloto automático",
+      "desc": "Observar tus momentos habituales puede ayudarte a recuperar elección.",
+      "semana_foco": 1,
+      "estado": "borrador",
+      "momentos": "[VERIFICAR FUENTE]"
+    },
+    {
+      "id": "modo_scroll",
+      "min": 23,
+      "max": 33,
+      "nombre": "En modo scroll",
+      "desc": "Vamos paso a paso, con acciones pequeñas y sin culpa.",
+      "semana_foco": 1,
+      "estado": "borrador",
+      "momentos": "[VERIFICAR FUENTE]"
+    }
+  ],
+  "aviso": "este test te orienta, no es una prueba clínica.",
+  "estado": "borrador"
+}

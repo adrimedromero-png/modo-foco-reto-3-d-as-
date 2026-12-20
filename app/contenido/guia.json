@@ -1,0 +1,231 @@
+{
+  "acceso": {
+    "titulo": "este reto es para ti",
+    "bienvenida": "Tú, otra vez al mando.",
+    "introduccion": "Primero, prepara tu reto. El día 1 empieza después de terminar la guía y nunca antes del 7 de enero de 2027.",
+    "privacidad": "todo se guarda solo en tu móvil",
+    "instalar": {
+      "ios": [
+        "Safari",
+        "Compartir",
+        "Añadir a pantalla de inicio"
+      ],
+      "android": [
+        "Chrome",
+        "Menú",
+        "Instalar app"
+      ],
+      "estado": "borrador"
+    },
+    "estado": "borrador",
+    "duracion_aproximada": "~25 minutos",
+    "inicio": "primero, ~25 minutos para preparar tu reto. mañana empieza el día 1"
+  },
+  "bienvenida": {
+    "choque": "Anota cuántas horas al día usas el móvil, más o menos.",
+    "perdidas": [
+      "cuerpo",
+      "dinero",
+      "conocimiento",
+      "habilidades",
+      "tu gente",
+      "tus proyectos"
+    ],
+    "esperanza": "con 1 hora al día, más de 15 días al año para ti",
+    "metodo": [
+      "Decides por la mañana",
+      "Pruebas una acción pequeña",
+      "Registras por la noche",
+      "Avanzas paso a paso"
+    ],
+    "reflexion": "Importa más el sistema que la meta. [VERIFICAR FUENTE]",
+    "regla": "si un día fallas, al día siguiente sigues. no se empieza de cero.",
+    "nombre": "¿Cómo quieres que te llamemos?",
+    "estado": "borrador",
+    "perdidas_icons": [
+      "cuerpo",
+      "dinero",
+      "conocimiento",
+      "habilidades",
+      "tu gente",
+      "tus proyectos"
+    ],
+    "nota_estimacion": "Las horas al año y los días completos son una estimación con lo que tú apuntas.",
+    "estimacion": "estimación basada en lo que indicas",
+    "esperanza_unahora": "con 1 hora al día, más de 15 días al año para ti",
+    "perdidas_iconos": [
+      "cuerpo",
+      "dinero",
+      "conocimiento",
+      "habilidades",
+      "tu gente",
+      "tus proyectos"
+    ]
+  },
+  "porque": {
+    "titulo": "estás siendo manipulado sin darte cuenta",
+    "pregunta": "te ha pasado hoy?",
+    "opciones": [
+      "Sí",
+      "No"
+    ],
+    "cierre": "no es falta de fuerza de voluntad. es el diseño.",
+    "dato": "La OMS reconoce la adicción a los videojuegos como trastorno; muchas técnicas son las mismas. [VERIFICAR FUENTE]",
+    "estado": "borrador"
+  },
+  "test": {
+    "respuestas": [
+      "Nunca",
+      "A veces",
+      "A menudo",
+      "Casi siempre"
+    ],
+    "aviso": "Este test te orienta, no es una prueba clínica.",
+    "estado": "borrador"
+  },
+  "dia0": {
+    "titulo": "tu día 0",
+    "rutas": {
+      "iphone": "Ajustes · Tiempo de uso · Ver toda la actividad. [VERIFICAR RUTA]",
+      "android": "Ajustes · Bienestar digital y controles parentales. [VERIFICAR RUTA]"
+    },
+    "campos": [
+      "media diaria en minutos",
+      "desbloqueos",
+      "tres apps más usadas"
+    ],
+    "objetivos": [
+      30,
+      45,
+      60,
+      90
+    ],
+    "captura": "Opcional. Se guarda solo en este dispositivo.",
+    "estado": "borrador"
+  },
+  "config": {
+    "esenciales": [
+      {
+        "titulo": "Crea un modo de concentración llamado Modo Foco",
+        "por_que": "Elegir cuándo estás disponible reduce interrupciones y deja espacio a lo que has decidido hacer."
+      },
+      {
+        "titulo": "Elige un fondo sencillo para tu pantalla de inicio",
+        "por_que": "Una pantalla visualmente tranquila aporta menos estímulos al desbloquear."
+      },
+      {
+        "titulo": "Ajusta las notificaciones para recibir solo las importantes",
+        "por_que": "Menos avisos crean menos motivos para consultar el móvil."
+      },
+      {
+        "titulo": "Saca las redes de la pantalla de inicio",
+        "por_que": "Añadir un paso entre el impulso y la app te da un momento para elegir."
+      }
+    ],
+    "semana_dos": [
+      {
+        "titulo": "Prueba la escala de grises",
+        "por_que": "Cambiar el aspecto de la pantalla puede hacerla menos llamativa."
+      },
+      {
+        "titulo": "Configura un límite de 30 minutos para una app elegida",
+        "por_que": "Un aviso al alcanzar el tiempo elegido te ayuda a hacer una pausa."
+      },
+      {
+        "titulo": "Cierra sesión en esa app y, si te encaja, úsala desde el navegador",
+        "por_que": "Tener que iniciar sesión añade un paso consciente antes de entrar."
+      },
+      {
+        "titulo": "Prueba una pantalla más cálida por la noche",
+        "por_que": "Ajustar el tono de la pantalla puede hacer más cómoda la lectura nocturna."
+      }
+    ],
+    "estado": "borrador"
+  },
+  "como_funciona": {
+    "fases": [
+      "consciencia",
+      "fricción",
+      "sustitución",
+      "consolidación",
+      "cierre"
+    ],
+    "dia": "A las 07:00 arranca el reto del día. Prueba una acción de unos 5 minutos y a las 21:30 haz tu registro diario. Los domingos hay una revisión semanal.",
+    "estado": "borrador"
+  },
+  "compromiso": {
+    "privacidad": "Las próximas 5 preguntas son solo para ti.",
+    "escalera": [
+      "¿En qué momento te molesta más?",
+      "¿Qué te provoca?",
+      "¿Cómo afecta a tu día?",
+      "¿Qué está en juego si sigue un año más?",
+      "¿Qué quieres conseguir de verdad?"
+    ],
+    "cierre": "Esto no va del móvil. Va de esto.",
+    "destinos": [
+      "cuerpo",
+      "dinero",
+      "conocimiento",
+      "habilidades",
+      "tu gente",
+      "tus proyectos"
+    ],
+    "ancla": "Elige una palabra con significado privado.",
+    "fondo": "Usa una palabra, nunca tu objetivo.",
+    "estado": "borrador"
+  },
+  "checklist": [
+    "Test hecho",
+    "Día 0 apuntado",
+    "Móvil configurado",
+    "Compromiso firmado",
+    "Fondo puesto"
+  ],
+  "estado": "borrador",
+  "pasos_parte1": [
+    "bienvenida",
+    "numero",
+    "mecanismos",
+    "test",
+    "resultado",
+    "porque",
+    "carta",
+    "cierre"
+  ],
+  "parte2_pasos": [
+    "dia0",
+    "como_funciona",
+    "compromiso",
+    "config",
+    "checklist"
+  ],
+  "tu_porque": {
+    "pregunta": "¿para qué quieres recuperar tu tiempo?",
+    "max_caracteres": 120,
+    "ejemplos": [
+      "[TEXTO DE ADRI]",
+      "[TEXTO DE ADRI]",
+      "[TEXTO DE ADRI]"
+    ],
+    "estado": "pendiente"
+  },
+  "carta": {
+    "titulo": "escríbete una nota. la leerás el día 30.",
+    "opcional": true,
+    "estado": "borrador"
+  },
+  "parte1": {
+    "pasos": [
+      "welcome",
+      "number",
+      "mechanisms",
+      "test",
+      "result",
+      "why",
+      "letter",
+      "finish"
+    ],
+    "estado": "borrador"
+  }
+}

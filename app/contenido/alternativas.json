@@ -1,0 +1,385 @@
+{
+  "situaciones": [
+    {
+      "id": "espera",
+      "nombre": "En una espera",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "espera-1",
+          "texto": "Mira alrededor y nombra tres cosas.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "espera-2",
+          "texto": "Estira los hombros suavemente.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "espera-3",
+          "texto": "Bebe un poco de agua.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "espera-4",
+          "texto": "Respira despacio durante un minuto.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "espera-5",
+          "texto": "Deja que la espera sea solo una espera.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "trabajo",
+      "nombre": "En una pausa de trabajo",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "trabajo-1",
+          "texto": "Aléjate un minuto de la pantalla.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "trabajo-2",
+          "texto": "Anota el siguiente paso de tu tarea.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "trabajo-3",
+          "texto": "Estira las manos y la espalda.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "trabajo-4",
+          "texto": "Mira por la ventana.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "trabajo-5",
+          "texto": "Ordena un objeto de tu mesa.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "sofa",
+      "nombre": "En el sofá por la noche",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "sofa-1",
+          "texto": "Escucha una canción completa.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "sofa-2",
+          "texto": "Prepara algo para mañana.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "sofa-3",
+          "texto": "Lee unas páginas de un libro.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "sofa-4",
+          "texto": "Haz una bebida caliente.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "sofa-5",
+          "texto": "Habla con alguien que esté contigo.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "cama",
+      "nombre": "En la cama",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "cama-1",
+          "texto": "Deja el móvil en otra habitación.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cama-2",
+          "texto": "Lee unas páginas.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cama-3",
+          "texto": "Escribe una idea para mañana.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cama-4",
+          "texto": "Haz unos estiramientos suaves.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cama-5",
+          "texto": "Prepara la ropa del día siguiente.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "bano",
+      "nombre": "En el baño",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "bano-1",
+          "texto": "Lávate las manos con calma.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "bano-2",
+          "texto": "Mira un detalle que no habías visto.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "bano-3",
+          "texto": "Haz una pausa breve.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "bano-4",
+          "texto": "Ordena lo que tengas a mano.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "bano-5",
+          "texto": "Vuelve a lo que estabas haciendo.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "transporte",
+      "nombre": "En el transporte",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "transporte-1",
+          "texto": "Observa el recorrido por la ventana.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "transporte-2",
+          "texto": "Escucha una canción o un pódcast elegido.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "transporte-3",
+          "texto": "Lee algo que ya tengas guardado.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "transporte-4",
+          "texto": "Descansa la vista.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "transporte-5",
+          "texto": "Piensa en una cosa que harás al llegar.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "aburrimiento",
+      "nombre": "Cuando te aburres",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "aburrimiento-1",
+          "texto": "Empieza una tarea pequeña que tengas pendiente.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "aburrimiento-2",
+          "texto": "Dibuja formas durante dos minutos.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "aburrimiento-3",
+          "texto": "Prepara una bebida.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "aburrimiento-4",
+          "texto": "Sal a dar una vuelta breve.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "aburrimiento-5",
+          "texto": "Escribe qué te apetece hacer.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "cansancio",
+      "nombre": "Cuando estás cansado o agobiado",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "cansancio-1",
+          "texto": "Siéntate y descansa un momento.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cansancio-2",
+          "texto": "Bebe agua y cambia de postura.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cansancio-3",
+          "texto": "Sal a tomar el aire.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cansancio-4",
+          "texto": "Pon una canción tranquila.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "cansancio-5",
+          "texto": "Pide compañía si te viene bien.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "gimnasio",
+      "nombre": "Entre series",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "gimnasio-1",
+          "texto": "Descansa entre series sin mirar la pantalla.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "gimnasio-2",
+          "texto": "Bebe agua.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "gimnasio-3",
+          "texto": "Prepara la siguiente serie.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "gimnasio-4",
+          "texto": "Observa cómo te sientes.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "gimnasio-5",
+          "texto": "Estira con suavidad.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    },
+    {
+      "id": "calle",
+      "nombre": "Mientras andas por la calle",
+      "icono": "circulo",
+      "lista": [
+        {
+          "id": "calle-1",
+          "texto": "Mira el camino y el entorno.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "calle-2",
+          "texto": "Guarda el móvil mientras cruzas.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "calle-3",
+          "texto": "Nota el ritmo de tus pasos.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "calle-4",
+          "texto": "Escucha lo que ocurre alrededor.",
+          "estado": "borrador",
+          "gratis": true
+        },
+        {
+          "id": "calle-5",
+          "texto": "Haz una pausa en un lugar seguro.",
+          "estado": "borrador",
+          "gratis": true
+        }
+      ],
+      "estado": "borrador"
+    }
+  ],
+  "estado": "borrador"
+}

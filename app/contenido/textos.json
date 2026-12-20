@@ -1,0 +1,135 @@
+{
+  "estado": "final",
+  "marca": {
+    "claim": "Tú, otra vez al mando.",
+    "cierre": "Mantente enfocado. Ya sabes por qué.",
+    "estado": "final"
+  },
+  "navegacion": {
+    "hoy": "hoy",
+    "reto3": "reto 3 días",
+    "reto30": "reto 30 días",
+    "progreso": "progreso",
+    "mas": "más",
+    "descubre": "descubre",
+    "herramientas": "herramientas",
+    "ajustes": "ajustes",
+    "estado": "final"
+  },
+  "bienvenida": {
+    "titulo": "tú, otra vez al mando.",
+    "privacidad": "todo se guarda solo en tu móvil",
+    "empezar": "empezar el reto gratis de 3 días",
+    "descubre": "qué es modo foco",
+    "estado": "final"
+  },
+  "hoy": {
+    "titulo": "hoy",
+    "placeholder": "Aquí encontrarás el resumen de tu reto activo.",
+    "estado": "borrador"
+  },
+  "reto3": {
+    "titulo": "reto 3 días",
+    "placeholder": "El recorrido gratuito de tres días.",
+    "estado": "final"
+  },
+  "reto30": {
+    "titulo": "reto 30 días",
+    "bloqueo_antes": "se desbloquea el 7 de enero de 2027.",
+    "bloqueo_despues": "se desbloquea con tu enlace de acceso.",
+    "placeholder": "El reto guiado de 30 días.",
+    "estado": "final",
+    "consejo_dias_malos": "[PENDIENTE]",
+    "objetivo_recuperado": "[PENDIENTE]"
+  },
+  "progreso": {
+    "titulo": "progreso",
+    "placeholder": "Aquí verás tus dos recorridos.",
+    "nota_estimacion": "estimación con lo que tú apuntas",
+    "estado": "borrador"
+  },
+  "mas": {
+    "titulo": "más",
+    "estado": "final"
+  },
+  "herramientas": {
+    "titulo": "herramientas",
+    "estado": "borrador",
+    "rutina": {
+      "estado": "borrador",
+      "intro": "Propuesta inicial de rutina de mañana; contenido pendiente de revisión.",
+      "variantes": [
+        {
+          "nombre": "exprés",
+          "duracion": "10 min",
+          "incluye": "Dos minutos para empezar, una pausa para prepararte y una acción breve sin pantalla."
+        },
+        {
+          "nombre": "equilibrada",
+          "duracion": "20 min",
+          "incluye": "Dos minutos para empezar, preparación personal, movimiento suave y un momento para ordenar el día."
+        },
+        {
+          "nombre": "completa",
+          "duracion": "30 min",
+          "incluye": "Dos minutos para empezar, preparación personal, movimiento suave, desayuno y planificación del día."
+        }
+      ],
+      "dos_minutos": "Antes de mirar la pantalla, elige una cosa para empezar el día. Acción: deja el móvil donde está y bebe un vaso de agua.",
+      "movil": "Al terminar la rutina. No es nunca, es después."
+    }
+  },
+  "ajustes": {
+    "titulo": "ajustes",
+    "placeholder": "En construcción.",
+    "estado": "borrador"
+  },
+  "sos": {
+    "boton": "sos",
+    "inicio": "tengo ganas de coger el móvil",
+    "pregunta": "¿dónde estás?",
+    "respiracion": "prueba una pausa y respira despacio durante dos minutos.",
+    "final": "ya está",
+    "estado": "borrador"
+  },
+  "acceso": {
+    "boton": "tengo un código",
+    "incorrecto": "ese código no es correcto. revisa el email de tu compra.",
+    "reservar": "reservar mi plaza",
+    "estado": "final"
+  },
+  "comun": {
+    "construccion": "en construcción",
+    "guardar": "guardar",
+    "volver": "volver",
+    "cerrar": "cerrar",
+    "estado": "final"
+  },
+  "legal": {
+    "email": "infohabitos.oficial@gmail.com",
+    "aviso": "programa de hábitos, no un tratamiento.",
+    "estado": "final"
+  },
+  "privacidad": "tus datos se guardan en este dispositivo. no necesitas una cuenta.",
+  "cierre30": {
+    "reflexion": "No es que tengamos poco tiempo, sino que perdemos mucho.",
+    "autor": "Séneca",
+    "obra": "De la brevedad de la vida, 1.3",
+    "fuente": "https://www.gutenberg.org/cache/epub/64576/pg64576-images.html",
+    "respuesta_notas": {
+      "si": "Quédate con esa sensación y sigue eligiendo con intención.",
+      "un_poco": "Un poco también cuenta. Sigue probando, sin exigirte hacerlo perfecto.",
+      "todavia_no": "Está bien. No todos los cambios se notan enseguida; conserva lo que te ayuda."
+    }
+  },
+  "plan_dias_malos": {
+    "estado": "borrador",
+    "pasos": [
+      "reconoce lo ocurrido sin dramatizar.",
+      "¿qué ha pasado?",
+      "recuerda tu porqué."
+    ],
+    "porque": "Vuelve al motivo que escribiste al empezar.",
+    "nota": "Propuesta de texto en borrador, pendiente de revisión."
+  }
+}
