@@ -12,6 +12,10 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var estado = { manual: false, archivo: null, apps: [] };
 
+  /* ── el plano de vídeo de cada paso ── */
+  var PLANOS = { inicio: ["manos", ".05"], captura: ["manos", ".6"], subir: ["manos", ".6"], analizando: ["manos", ".75"], confirmar: ["manos", ".7"], informe: ["negro", "0"], reto: ["horizonte", ".66"] };
+  function escena(id) { if (window.CINE) CINE.plano(PLANOS[id][0], PLANOS[id][1]); }
+
   /* ── navegación entre pasos ── */
   function ir(id, atras) {
     if (!pasos[id] || id === actual) return;
@@ -23,10 +27,11 @@
       if ("inert" in pasos[k]) pasos[k].inert = !on;
     });
     actual = id;
+    escena(id);
     pasos[id].scrollTop = 0;
     var i = ORDEN.indexOf(id);
     document.querySelector(".progreso i").style.width = (i / (ORDEN.length - 1) * 100) + "%";
-    $("donde").textContent = (i === 0 ? "" : "paso " + i + " de " + (ORDEN.length - 1) + " · ") + NOMBRES[id];
+    $("donde").textContent = (i === 0 ? "" : i + " de " + (ORDEN.length - 1) + ": ") + NOMBRES[id];
     $("atras").disabled = historial.length === 0 || id === "analizando";
     setTimeout(function () { pasos[id].focus({ preventScroll: true }); }, 50);
   }
@@ -42,6 +47,7 @@
       ir(b.dataset.ir);
     });
   });
+  escena("inicio");
   // enlaces directos al formulario (emails, mensajes de FOCO)
   if (location.hash === "#apuntate" || location.hash === "#reto") { ir("reto"); historial = ["inicio"]; $("atras").disabled = false; }
   else {
@@ -104,7 +110,7 @@
   function crearWorker(log) {
     if (worker) return Promise.resolve(worker);
     return window.Tesseract.createWorker("spa", 1, {
-      workerPath: "/ocr/worker.min.js", corePath: "/ocr/core", langPath: "/ocr/lang", gzip: true,
+      workerPath: new URL("ocr/worker.min.js", document.baseURI).href, corePath: new URL("ocr/core", document.baseURI).href, langPath: new URL("ocr/lang", document.baseURI).href, gzip: true,
       logger: log
     }).then(function (w) { worker = w; return w; });
   }
@@ -227,15 +233,18 @@
     informe = { min: min, apps: apps, edad: edad >= 10 && edad < 80 ? edad : null, codigo: "MF-" + Math.random().toString(36).slice(2,7).toUpperCase() };
     pintarInforme();
     ir("informe");
+    revelar();
   });
   function pintarInforme() {
     var h = informe.min / 60;
     var dias = h * 365 / 24, horasAno = h * 365, despierto = h / 16 * 100, decada = h * 10 / 24;
-    $("informeTitular").innerHTML = '<span class="borroso">' + hm(informe.min) + ' al día parece poco.</span><br>son ' + redondo(dias) + ' días al año.';
+    $("informeTitular").textContent = hm(informe.min) + (informe.min < 300 ? " al día parece poco." : " al día.") + " son";
+    var n = Math.max(1, Math.round(dias));
+    $("fraseFecha").innerHTML = n >= 365 ? "Es el año entero, día y noche, sin soltar la pantalla." :
+      "Es como no soltar la pantalla desde el 1 de enero hasta el <b>" + CINE.fecha(n) + "</b>, día y noche.";
     var html = '<div class="dato"><div class="num">' + Math.round(despierto) + ' %</div><div class="txt">de tu tiempo despierto (sobre 16 h al día)</div></div>' +
       '<div class="dato"><div class="num">' + redondo(h * 7) + '</div><div class="txt">horas a la semana</div></div>' +
-      '<div class="dato"><div class="num">' + fmt.format(Math.round(horasAno)) + '</div><div class="txt">horas al año</div></div>' +
-      '<div class="dato grande"><div class="num">' + redondo(dias) + '</div><div class="txt">días enteros de tu vida, cada año, mirando la pantalla</div></div>';
+      '<div class="dato"><div class="num">' + fmt.format(Math.round(horasAno)) + '</div><div class="txt">horas al año</div></div>';
     if (informe.edad && informe.edad < 70) {
       var anos = (70 - informe.edad) * h / 24;
       html += '<div class="dato"><div class="num">' + redondo(anos) + '</div><div class="txt">años de pantalla de aquí a los 70, si sigues igual</div></div>';
@@ -254,18 +263,29 @@
     ];
     html += '<div class="dato equivalencias"><span class="etiqueta">con esas horas al año cabrían</span><ul>' +
       eq.map(function (e) { return '<li><b>' + fmt.format(e[0]) + '</b> ' + e[1] + ' <span class="niebla">' + e[2] + '</span></li>'; }).join("") + '</ul></div>';
-    html += '<p class="cierre-informe"><span class="borroso">esto no es un juicio.</span> son tus números.</p>';
     $("informe").innerHTML = html;
     var f = document.querySelector('form[name="lista-espera"] input[name="horas"]'); if (f) f.value = hm(informe.min);
     try { localStorage.setItem("mf_informe", JSON.stringify({ fecha: new Date().toISOString().slice(0, 10), min: informe.min, apps: informe.apps.slice(0, 3) })); } catch (e) {}
     antesDespues();
-    simular();
+    simular(true);
+    prepararImagenHistoria();
+  }
+  /* el momento fuerte: el número sube mientras el año se apaga día a día */
+  var ano = CINE.ano($("ano"));
+  function revelar() {
+    var dias = informe.min / 60 * 365 / 24, n = $("numDias");
+    ano.apaga(0, 0);
+    n.textContent = "0";
+    setTimeout(function () {
+      ano.apaga(dias, Math.min(4200, 1600 + dias * 22), function (p) { n.textContent = p === 1 ? redondo(dias) : Math.round(dias * p); });
+    }, reduce ? 0 : 900);
   }
   function escapar(s) { return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function simular() {
+  function simular(sinPintar) {
     var pct = +$("pct").value; $("pctOut").textContent = pct;
     var minRec = informe.min * pct / 100;
     $("simRes").textContent = "recuperas " + redondo(minRec * 365 / 60 / 24) + " días al año. " + hm(minRec) + " cada día, para ti.";
+    if (!sinPintar) { $("numDias").textContent = redondo(informe.min / 60 * 365 / 24); ano.devuelve(minRec * 365 / 60 / 24); }
   }
   $("pct").addEventListener("input", function () { if (informe) simular(); });
 
@@ -284,30 +304,71 @@
     }
   }
 
-  /* ── guardar el informe como imagen ── */
+  /* ── imagen vertical para historias (1080 × 1920) ── */
+  var archivo = null, turno = 0;
+  function prepararImagenHistoria() {
+    var c = $("lienzo"), x = c.getContext("2d"), W = c.width, H = c.height, yo = ++turno;
+    archivo = null;
+    var dias = informe.min / 60 * 365 / 24, n = Math.min(365, Math.round(dias)), codigo = redondo(dias);
+    var foto = new Image();
+    var letras = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 60px "Inter Display"'), document.fonts.load('600 30px "Inter"'), document.fonts.load('400 30px "Inter"')]) : Promise.resolve();
+    var carga = new Promise(function (ok) { foto.onload = function () { ok(true); }; foto.onerror = function () { ok(false); }; });
+    foto.src = "video/horizonte-v.jpg";
+    Promise.all([carga, letras.catch(function () {})]).then(function (r) {
+      if (yo !== turno) return;
+      x.fillStyle = "#0D0C0B"; x.fillRect(0, 0, W, H);
+      if (r[0]) {   // el amanecer asoma abajo
+        x.globalAlpha = 0.75; x.drawImage(foto, 0, 900, 1080, 1920); x.globalAlpha = 1;
+        var g = x.createLinearGradient(0, 900, 0, H);
+        g.addColorStop(0, "#0D0C0B"); g.addColorStop(0.42, "rgba(13,12,11,.55)"); g.addColorStop(1, "rgba(13,12,11,.3)");
+        x.fillStyle = g; x.fillRect(0, 890, W, H - 890);
+      }
+      var negra = function (t, px, X, Y, color) { x.font = "900 " + px + 'px "Inter Display", Inter, sans-serif'; if ("letterSpacing" in x) x.letterSpacing = (-px * 0.045) + "px"; if ("wordSpacing" in x) x.wordSpacing = (px * 0.07) + "px"; x.fillStyle = color || "#F3F1EC"; x.fillText(t, X, Y); return x.measureText(t).width; };
+      x.textBaseline = "alphabetic";
+      negra("cada año, el móvil", 76, 90, 330);
+      negra("se lleva", 76, 90, 414);
+      var ancho = negra(codigo, 380, 72, 760);
+      negra("días de", 72, 90 + ancho + 20, 676);
+      negra("mi vida.", 72, 90 + ancho + 20, 756);
+      // el año
+      var L = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], paso = 900 / 31, lado = paso - 7, k = 0;
+      L.forEach(function (total, m) {
+        for (var i = 0; i < total; i++, k++) {
+          x.fillStyle = k < n ? "rgba(243,241,236,.13)" : "#F3F1EC";
+          redondeado(x, 90 + i * paso, 850 + m * paso, lado, lado, 6); x.fill();
+        }
+      });
+      if ("letterSpacing" in x) x.letterSpacing = "0px";
+      if ("wordSpacing" in x) x.wordSpacing = "0px";
+      x.fillStyle = "#F3F1EC"; x.font = '400 38px "Inter", sans-serif';
+      if (n < 365) { x.fillText("como no soltarlo del 1 de enero", 90, 1290); x.fillText("al " + CINE.fecha(Math.max(1, n)) + ", día y noche.", 90, 1342); }
+      // la pregunta, con la caja de los reels
+      var w = negra("¿y a ti?", 104, 118, 1520, "transparent");
+      x.fillStyle = "#F3F1EC"; redondeado(x, 90, 1424, w + 56, 132, 26); x.fill();
+      negra("¿y a ti?", 104, 118, 1522, "#141312");
+      if ("letterSpacing" in x) x.letterSpacing = "0px";
+      if ("wordSpacing" in x) x.wordSpacing = "0px";
+      x.fillStyle = "#F3F1EC"; x.font = '600 38px "Inter", sans-serif'; x.fillText("modofoco-reto.vercel.app", 90, 1632);
+      c.toBlob(function (b) { if (b && yo === turno) archivo = new File([b], "mi-numero-modo-foco.png", { type: "image/png" }); }, "image/png");
+    });
+  }
+  function avisar(txt) {
+    var t = document.querySelector(".toast"); if (!t) return;
+    t.textContent = txt; t.classList.add("ver"); setTimeout(function () { t.classList.remove("ver"); }, 2600);
+  }
+  function descargar() {
+    var a = document.createElement("a"), url = URL.createObjectURL(archivo);
+    a.href = url; a.download = archivo.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    avisar("imagen guardada, lista para tus historias");
+  }
   $("btnGuardar").addEventListener("click", function () {
     if (!informe) return;
-    var c = $("lienzo"), x = c.getContext("2d"), W = c.width, H = c.height, h = informe.min / 60;
-    var g = x.createLinearGradient(0, 0, W * 0.45, H); g.addColorStop(0, "#6B6761"); g.addColorStop(1, "#45423E");
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    var r = x.createRadialGradient(W * 0.9, 0, 0, W * 0.9, 0, W * 0.8); r.addColorStop(0, "rgba(138,133,126,.8)"); r.addColorStop(1, "rgba(138,133,126,0)");
-    x.fillStyle = r; x.fillRect(0, 0, W, H);
-    x.fillStyle = "rgba(255,255,255,.09)"; x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = 2;
-    redondeado(x, 60, 60, W - 120, H - 120, 40); x.fill(); x.stroke();
-    x.fillStyle = "#BDB8B0"; x.font = '600 26px "Inter"'; x.fillText("INFORME FOCO #" + informe.codigo + " · " + new Date().toLocaleDateString("es-ES"), 120, 170);
-    x.filter = "blur(5px)"; x.fillStyle = "#BDB8B0"; x.font = '900 72px "Inter Display"'; x.fillText(hm(informe.min) + " al día", 120, 300); x.filter = "none";
-    x.fillStyle = "#F3F1EC"; x.font = '900 200px "Inter Display"'; x.fillText(redondo(h * 365 / 24), 110, 540);
-    x.font = '900 64px "Inter Display"'; x.fillText("días al año.", 120, 630);
-    x.fillStyle = "#BDB8B0"; x.font = '400 36px "Inter"';
-    x.fillText(fmt.format(Math.round(h * 365)) + " horas al año · " + Math.round(h / 16 * 100) + " % de tu tiempo despierto", 120, 730);
-    if (informe.apps[0]) x.fillText("app más usada: " + informe.apps[0].nombre, 120, 790);
-    x.fillStyle = "#141312"; x.font = '900 46px "Inter Display"'; x.fillText("el día 3 lo comparamos.", 120, 1000);
-    x.fillStyle = "#BDB8B0"; x.font = '600 26px "Inter"'; x.fillText("MODO FOCO · RETO GRATIS DE 3 DÍAS", 120, 1180);
-    c.toBlob(function (b) {
-      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "mi-informe-foco.png";
-      document.body.appendChild(a); a.click(); a.remove();
-      var t = document.querySelector(".toast"); if (t) { t.textContent = "informe guardado"; t.classList.add("ver"); setTimeout(function () { t.classList.remove("ver"); }, 2000); }
-    });
+    if (!archivo) { avisar("un segundo, la estamos preparando"); return; }
+    var tactil = window.matchMedia("(pointer: coarse)").matches;
+    if (tactil && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      navigator.share({ files: [archivo] }).catch(function (e) { if (e && e.name !== "AbortError") descargar(); });
+    } else descargar();
   });
   function redondeado(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 })();
