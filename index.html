@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>analizador foco · reto gratis de 3 días · modo foco</title>
 <meta name="description" content="Sube una captura de tu tiempo de pantalla y mira cuánto de tu vida se lleva el móvil. Después, el reto gratis de 3 días para recuperarlo.">
-<meta name="theme-color" content="#45423E">
+<meta name="theme-color" content="#0D0C0B">
 <meta property="og:title" content="analizador foco · ¿cuánto de tu vida se lleva el móvil?">
 <meta property="og:description" content="Sube tu captura de tiempo de pantalla y en 30 segundos tienes tu informe. Gratis, y tu captura no sale de tu móvil.">
-<meta property="og:image" content="/img/og.jpg">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilos.css">
+<meta property="og:image" content="https://modofoco-reto.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="video/manos-v.jpg" as="image" media="(max-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="cine.css">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body class="analizador">
+<div class="escena" aria-hidden="true"></div>
 <header class="cabecera">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="modo foco, inicio"><img src="/img/simbolo.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a>
-    <span class="etiqueta progreso-txt" aria-live="polite">analizador foco · gratis</span>
+    <a class="logo" href="/" aria-label="modo foco, inicio"><img src="img/simbolo-noche.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a>
+    <span class="etiqueta progreso-txt" >analizador foco, gratis</span>
   </div>
   <div class="progreso" aria-hidden="true"><i></i></div>
 </header>
@@ -27,10 +31,8 @@
   <!-- 0 · PORTADA -->
   <section class="paso activo" data-paso="inicio" aria-label="Analizador Foco">
     <div class="wrap estrecho">
-      <svg class="simbolo-hero" viewBox="0 0 92 92" aria-hidden="true"><defs><filter id="bh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle class="sombra" cx="36" cy="38" r="26" fill="#141312" opacity=".9" filter="url(#bh)"/><circle cx="52" cy="52" r="22" fill="#F3F1EC"/></svg>
-      <span class="etiqueta">analizador foco · gratis · 30 segundos</span>
-      <h1><span class="l1 borroso">¿cuánto de tu vida</span><span class="l2">se lleva el móvil?</span></h1>
-      <p class="lead">Sube una captura de tu tiempo de pantalla y te enseñamos lo que de verdad significan tus números. Después, si quieres, el reto gratis de 3 días para recuperarlo.</p>
+            <h1><span class="l1">¿cuánto de tu vida</span><span class="l2">se lleva <span class="caja clara">el móvil?</span></span></h1>
+      <p class="lead">Sube una captura de tu tiempo de pantalla y en 30 segundos ves lo que de verdad significan tus números. Gratis.</p>
       <div class="acciones">
         <button type="button" class="btn btn-claro" data-ir="captura">analizar mi tiempo de pantalla</button>
         <button type="button" class="btn btn-vidrio" data-ir="confirmar" data-manual>escribirlo a mano</button>
@@ -42,8 +44,7 @@
   <!-- 1 · CÓMO HACER LA CAPTURA -->
   <section class="paso" data-paso="captura" aria-label="Haz la captura">
     <div class="wrap estrecho">
-      <span class="etiqueta">paso 1 · haz la captura</span>
-      <h2>primero, tu número real.</h2>
+            <h2>primero, tu <span class="caja clara">número real.</span></h2>
       <div class="pestanas" role="tablist">
         <button type="button" role="tab" aria-selected="true" data-so="ios">iPhone</button>
         <button type="button" role="tab" aria-selected="false" data-so="android">Android</button>
@@ -68,7 +69,7 @@
         <label><input type="radio" name="tipo" value="hoy"> solo hoy</label>
       </fieldset>
       <div class="acciones">
-        <button type="button" class="btn btn-claro" data-ir="subir">ya la tengo →</button>
+        <button type="button" class="btn btn-claro" data-ir="subir">ya la tengo</button>
       </div>
     </div>
   </section>
@@ -76,8 +77,7 @@
   <!-- 2 · SUBIR -->
   <section class="paso" data-paso="subir" aria-label="Sube la captura">
     <div class="wrap estrecho">
-      <span class="etiqueta">paso 2 · sube la captura</span>
-      <h2>elige la imagen.</h2>
+            <h2>elige la imagen.</h2>
       <label class="vidrio soltar" for="archivo">
         <input type="file" id="archivo" accept="image/*" title="elige tu captura">
         <img id="vista" alt="Tu captura" hidden>
@@ -95,8 +95,7 @@
   <!-- 3 · ANALIZANDO -->
   <section class="paso" data-paso="analizando" aria-label="Analizando">
     <div class="wrap estrecho centro">
-      <span class="etiqueta">paso 3 · leyendo tu captura</span>
-      <div class="enfocando"><img id="imgAnalisis" alt=""></div>
+            <div class="enfocando"><img id="imgAnalisis" alt=""></div>
       <p class="estado" id="estadoOcr" aria-live="polite">enfocando…</p>
       <div class="barra"><i id="barraOcr" style="width:0%"></i></div>
     </div>
@@ -105,8 +104,7 @@
   <!-- 4 · CONFIRMAR -->
   <section class="paso" data-paso="confirmar" aria-label="Confirma tus datos">
     <div class="wrap estrecho">
-      <span class="etiqueta">paso 4 · revisa</span>
-      <h2 id="tituloConfirmar">esto es lo que hemos leído.</h2>
+            <h2 id="tituloConfirmar">esto es lo que hemos leído.</h2>
       <p class="niebla" id="avisoOcr" hidden>No hemos podido leer bien la captura. Escríbelo tú: son dos segundos.</p>
       <div class="vidrio confirmar">
         <div class="fila-horas">
@@ -122,7 +120,7 @@
       </div>
       <p class="aviso-error" id="errorConfirmar" hidden></p>
       <div class="acciones">
-        <button type="button" class="btn btn-claro" id="btnInforme">ver mi informe →</button>
+        <button type="button" class="btn btn-claro" id="btnInforme">ver mi número</button>
       </div>
     </div>
   </section>
@@ -130,23 +128,36 @@
   <!-- 5 · INFORME -->
   <section class="paso" data-paso="informe" aria-label="Tu informe">
     <div class="wrap">
-      <span class="etiqueta">tu informe foco</span>
-      <h2 id="informeTitular">—</h2>
-      <div class="antes-despues vidrio" id="antesDespues" hidden></div>
-      <div class="informe" id="informe"></div>
-      <div class="vidrio simulador">
+      <div class="revela">
+        <div class="revela-num">
+          <h2 id="informeTitular">—</h2>
+          <div class="cifra-dias"><span class="num" id="numDias">0</span><span class="txt">días al año, <br>enteros</span></div>
+        </div>
+        <div class="revela-ano">
+          <div id="ano"></div>
+          <p class="frase-fecha" id="fraseFecha"></p>
+        </div>
+      </div>
+      <div class="acciones comparte">
+        <button type="button" class="btn btn-claro" id="btnGuardar">compartir mi número</button>
+        <button type="button" class="btn btn-vidrio" data-ir="reto">quiero recuperarlos</button>
+      </div>
+      <div class="simulador">
         <div>
-          <span class="etiqueta">y si cambias</span>
-          <p class="sim-txt">Si recuperas el <output id="pctOut">30</output> % de ese tiempo:</p>
+          <h3>¿y si recuperas una parte?</h3>
+          <p class="sim-txt">El <output id="pctOut">30</output> % de ese tiempo:</p>
           <input type="range" id="pct" min="10" max="70" step="5" value="30" aria-label="Porcentaje de tiempo que recuperarías">
         </div>
         <p class="sim-res" id="simRes">—</p>
       </div>
+      <div class="antes-despues vidrio" id="antesDespues" hidden></div>
+      <h3 class="titulo-datos">tus números, uno a uno</h3>
+      <div class="informe" id="informe"></div>
+      <p class="cierre-informe">esto no es un juicio. <span class="caja clara">son tus números.</span></p>
       <div class="acciones">
-        <button type="button" class="btn btn-claro" data-ir="reto">siguiente: el reto de 3 días →</button>
-        <button type="button" class="btn btn-vidrio" id="btnGuardar">guardar mi informe</button>
+        <button type="button" class="btn btn-claro" data-ir="reto">siguiente: el reto de 3 días</button>
       </div>
-      <p class="nota">Guárdalo: el día 3 vuelves a pasar tu captura y lo comparamos.</p>
+      <p class="nota">Tu número queda guardado en este navegador: el día 3 vuelves a pasar tu captura y lo comparamos.</p>
     </div>
   </section>
 
@@ -155,18 +166,12 @@
     <div class="wrap">
       <div class="dos-col">
         <div>
-          <span class="etiqueta">ya tienes tu número · ahora, cámbialo</span>
-          <h2><span class="borroso">tres días.</span><br>dos emails al día.</h2>
-          <p class="lead">Cada mañana, a las 8:00, un email de <b>reflexión</b> con algo que hacer en la vida real. Dos horas después, otro con una <b>herramienta</b>: un cambio de dos minutos en tu móvil.</p>
-          <ol class="dias-reto">
-            <li class="vidrio"><span class="dia">día 1 · la cena</span><p>Reflexión y un plan sin pantallas. Herramienta: quitar las notificaciones que no necesitas.</p></li>
-            <li class="vidrio"><span class="dia">día 2 · te has olvidado de disfrutar</span><p>Un rato con alguien y veinte minutos de aburrimiento. Herramienta: escala de grises y apps fuera de la pantalla de inicio.</p></li>
-            <li class="vidrio"><span class="dia">día 3 · tu tiempo tiene dueño</span><p>Una hora sin móvil para eso que llevas tiempo posponiendo. Herramienta: el móvil duerme fuera de la habitación. Y comparas tu captura con la de hoy.</p></li>
-          </ol>
-          <p class="niebla" style="margin-top:16px"><b class="hueso">¿y después?</b> Si te sirve, el 7 de enero empieza el reto completo de 30 días. Quien hace el reto gratis lo tiene por 19 € en vez de 29 €.</p>
+                    <h2>ya tienes tu número. ahora, <span class="caja clara">cámbialo.</span></h2>
+          <p class="lead">Tres días, dos emails al día. A las 8:00, una <b>reflexión</b> con algo que hacer en la vida real. A las 10:00, una <b>herramienta</b>: un cambio de dos minutos en tu móvil.</p>
+          <p class="niebla" style="margin-top:16px"><b class="hueso">¿Y después?</b> Si te sirve, el 7 de enero empieza el reto completo de 30 días. Quien hace el reto gratis lo tiene por 19 € en vez de 29 €.</p>
         </div>
         <div class="vidrio form-panel" id="apuntate">
-          <span class="etiqueta">empieza mañana · gratis</span>
+          <h3>empieza mañana. es gratis.</h3>
           <form id="formReto">
             <input type="hidden" name="origen" value="reto">
             <p class="oculto"><label>No rellenes esto si eres humano: <input name="bot-field"></label></p>
@@ -179,13 +184,18 @@
           </form>
         </div>
       </div>
+      <ol class="dias-reto">
+        <li><img src="video/dia-1.jpg" alt="" loading="lazy"><div><span class="etiqueta">día 1</span><h3>la cena</h3><p>Reflexión y un plan sin pantallas. Herramienta: quitar las notificaciones que no necesitas.</p></div></li>
+        <li><img src="video/dia-2.jpg" alt="" loading="lazy"><div><span class="etiqueta">día 2</span><h3>te has olvidado de disfrutar</h3><p>Un rato con alguien y veinte minutos de aburrimiento. Herramienta: escala de grises y apps fuera de la pantalla de inicio.</p></div></li>
+        <li><img src="video/dia-3.jpg" alt="" loading="lazy"><div><span class="etiqueta">día 3</span><h3>tu tiempo tiene dueño</h3><p>Una hora sin móvil para eso que llevas tiempo posponiendo. Herramienta: el móvil duerme fuera de la habitación. Y comparas tu captura con la de hoy.</p></div></li>
+      </ol>
       <div class="faq-reto">
-        <span class="etiqueta">dudas</span>
-        <details class="vidrio"><summary>¿Cuesta algo?</summary><p>No. El reto de 3 días es gratis y te das de baja con un clic.</p></details>
-        <details class="vidrio"><summary>¿Qué pasa con mi captura?</summary><p>Se lee en tu propio móvil. No se sube a ningún servidor. Solo guardamos tu tiempo de pantalla en tu navegador para que el día 3 puedas compararlo.</p></details>
-        <details class="vidrio"><summary>¿Tengo que dejar el móvil?</summary><p>No. Se trata de que lo uses cuando tú decidas, no en piloto automático.</p></details>
-        <details class="vidrio"><summary>¿Cuánto tiempo me lleva?</summary><p>Leer dos emails y un par de cambios de dos minutos al día.</p></details>
-        <details class="vidrio"><summary>No me llega el email</summary><p>Mira en Promociones o Spam y muévelo a Principal. Si no aparece, escríbenos a infohabitos.oficial@gmail.com.</p></details>
+        <h3>dudas</h3>
+        <details class="duda"><summary>¿Cuesta algo?</summary><p>No. El reto de 3 días es gratis y te das de baja con un clic.</p></details>
+        <details class="duda"><summary>¿Qué pasa con mi captura?</summary><p>Se lee en tu propio móvil. No se sube a ningún servidor. Solo guardamos tu tiempo de pantalla en tu navegador para que el día 3 puedas compararlo.</p></details>
+        <details class="duda"><summary>¿Tengo que dejar el móvil?</summary><p>No. Se trata de que lo uses cuando tú decidas, no en piloto automático.</p></details>
+        <details class="duda"><summary>¿Cuánto tiempo me lleva?</summary><p>Leer dos emails y un par de cambios de dos minutos al día.</p></details>
+        <details class="duda"><summary>No me llega el email</summary><p>Mira en Promociones o Spam y muévelo a Principal. Si no aparece, escríbenos a infohabitos.oficial@gmail.com.</p></details>
       </div>
     </div>
   </section>
@@ -197,10 +207,11 @@
   <span class="donde" id="donde"></span>
   <a class="legal-mini" href="/privacidad">privacidad</a>
 </nav>
-<canvas id="lienzo" width="1080" height="1350" hidden></canvas>
+<canvas id="lienzo" width="1080" height="1920" hidden></canvas>
 <div class="toast" role="status"></div>
-<script src="/main.js"></script>
-<script src="/ocr/tesseract.min.js" defer></script>
-<script src="/analizador.js" defer></script>
+<script src="cine.js"></script>
+<script src="main.js"></script>
+<script src="ocr/tesseract.min.js" defer></script>
+<script src="analizador.js" defer></script>
 </body>
 </html>

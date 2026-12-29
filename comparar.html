@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tu antes y después · modo foco</title>
 <meta name="description" content="Día 3 del reto gratis de modo foco: compara tu tiempo de pantalla de hoy con el del primer día.">
-<meta name="theme-color" content="#45423E">
+<meta name="theme-color" content="#0D0C0B">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cine.css">
 <link rel="stylesheet" href="/estilos.css">
 </head>
 <body class="comparar">
-<header class="cabecera"><div class="wrap"><a class="logo" href="/" aria-label="modo foco, inicio"><img src="/img/simbolo.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a></div></header>
-<main>
+<div class="escena" aria-hidden="true"></div>
+<header class="cabecera"><div class="wrap"><a class="logo" href="/" aria-label="modo foco, inicio"><img src="/img/simbolo-noche.svg" alt="" width="30" height="30"><span><span class="m">modo</span><span class="f">foco</span></span></a></div></header>
+<main data-plano="horizonte" data-velo=".6">
 <section class="hero"><div class="wrap estrecho">
-  <span class="etiqueta">día 3 · el reto gratis</span>
-  <h1 style="margin-top:16px"><span class="borroso" style="display:block">tres días después.</span>mira lo que has cambiado.</h1>
-  <p class="lead">Pasa la captura de tu tiempo de pantalla de hoy y la comparamos con la del primer día. Todo se calcula aquí, en tu móvil.</p>
+  <h1 style="font-size:clamp(42px,6.4vw,84px)"><span class="l1">tres días después.</span><span class="l2">mira lo que <span class="caja">has cambiado.</span></span></h1>
+  <p class="lead" style="margin-top:22px">Pasa la captura de tu tiempo de pantalla de hoy y la comparamos con la del primer día. Todo se calcula aquí, en tu móvil.</p>
 
   <div class="vidrio confirmar" style="margin-top:26px">
     <div>
@@ -56,8 +57,9 @@
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="/" style="font-size:20px"><img src="/img/simbolo.svg" alt="" width="24" height="24"><span><span class="m">modo</span><span class="f">foco</span></span></a><nav><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="mailto:infohabitos.oficial@gmail.com">infohabitos.oficial@gmail.com</a></nav></div></footer>
+<footer><div class="wrap"><a class="logo" href="/" style="font-size:20px"><img src="/img/simbolo-noche.svg" alt="" width="24" height="24"><span><span class="m">modo</span><span class="f">foco</span></span></a><nav><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="mailto:infohabitos.oficial@gmail.com">infohabitos.oficial@gmail.com</a></nav></div></footer>
 <div class="toast" role="status"></div>
+<script src="/cine.js"></script>
 <script src="/main.js"></script>
 <script src="/ocr/tesseract.min.js" defer></script>
 <script src="/comparar.js" defer></script>
