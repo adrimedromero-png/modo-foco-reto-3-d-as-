@@ -4,8 +4,8 @@
   "preguntas": [
     {
       "pregunta": "¿Qué es exactamente?",
-      "respuesta": "Un reto guiado de 30 días para dejar de usar el móvil en piloto automático. Cada día te propone un paso pequeño y concreto. Funciona como una app en tu móvil.",
-      "estado": "final"
+      "respuesta": "Una app para usar el móvil cuando tú lo decides. Cada mañana te propone un hueco para algo que quieres y cada noche ves cómo ha ido. Dentro tienes también retos de 3, 7 y 30 días.",
+      "estado": "borrador"
     },
     {
       "pregunta": "¿Tengo que dejar el móvil?",
@@ -14,8 +14,8 @@
     },
     {
       "pregunta": "¿Cuánto tiempo al día me lleva?",
-      "respuesta": "Unos 5 minutos por la mañana para empezar con intención y 1 minuto por la noche para registrar cómo ha ido. El resto es vivir tu día.",
-      "estado": "final"
+      "respuesta": "Unos dos minutos en un día normal: uno por la mañana y otro por la noche. Si estás en el reto de 30 días, unos 5 minutos más.",
+      "estado": "borrador"
     },
     {
       "pregunta": "¿Cuándo sale?",
@@ -25,6 +25,21 @@
     {
       "pregunta": "¿Qué pasa con mis datos?",
       "respuesta": "Lo que apuntas se guarda en este dispositivo. No necesitas crear una cuenta.",
+      "estado": "borrador"
+    },
+    {
+      "pregunta": "¿La app sabe cuánto uso el móvil?",
+      "respuesta": "Todavía no puede leerlo sola. Lo apuntas tú en unos segundos o subes una captura de Tiempo de uso, que se lee en tu propio móvil.",
+      "estado": "borrador"
+    },
+    {
+      "pregunta": "¿Tengo que hacer un reto para usarla?",
+      "respuesta": "No. Los retos son opcionales. El día a día funciona solo.",
+      "estado": "borrador"
+    },
+    {
+      "pregunta": "¿Qué pasa cuando acabo un reto?",
+      "respuesta": "Que la app sigue contigo: tu hueco de cada mañana, tu noche y tu semana.",
       "estado": "borrador"
     }
   ],

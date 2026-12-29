@@ -14,7 +14,9 @@
     "descubre": "descubre",
     "herramientas": "herramientas",
     "ajustes": "ajustes",
-    "estado": "final"
+    "estado": "final",
+    "semana": "semana",
+    "retos": "retos"
   },
   "bienvenida": {
     "titulo": "tú, otra vez al mando.",
