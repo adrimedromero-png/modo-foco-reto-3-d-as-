@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var MF = window.MF = window.MF || {};
-  var names = ['textos', 'descubre', 'reto3', 'retos', 'test', 'alternativas', 'mecanismos', 'guia', 'bonus_ia', 'faq', 'emails'];
+  var names = ['textos', 'descubre', 'reto3', 'retos', 'test', 'alternativas', 'mecanismos', 'guia', 'bonus_ia', 'faq', 'emails', 'momentos', 'diario'];
   MF.data = null;
   MF.loadData = function () {
     if (MF.data) return Promise.resolve(MF.data);

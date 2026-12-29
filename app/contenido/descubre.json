@@ -38,7 +38,13 @@
         "titulo": "redes",
         "texto": "El piloto automático encuentra un hueco en momentos pequeños. Empieza por observarlo.",
         "estado": "borrador",
-        "ruta": "#/mas/descubre"
+        "ruta": "#/mas/guia"
+      },
+      {
+        "titulo": "tu día a día",
+        "texto": "Un hueco cada mañana para lo que quieres y un minuto cada noche para ver cómo ha ido. Es el centro de la app.",
+        "estado": "borrador",
+        "ruta": "#/hoy"
       },
       {
         "titulo": "reto gratis de 3 días",

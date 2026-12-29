@@ -1,8 +1,20 @@
 /* Modo Foco · service worker: la app funciona sin conexión y se actualiza sola. */
-var VERSION = 'mf-app-v2';
+var VERSION = 'mf-app-v3';
 var SHELL = [
   "/app",
   "/app/config.js",
+  "/app/contenido/diario.json",
+  "/app/css/cine.css",
+  "/app/js/uso.js",
+  "/app/js/diario.js",
+  "/app/js/pantallas.js",
+  "/cine.js",
+  "/video/horizonte-v.jpg",
+  "/video/banco-v.jpg",
+  "/video/cena-v.jpg",
+  "/video/noche-v.jpg",
+  "/video/manos-h.jpg",
+  "/video/horizonte-h.jpg",
   "/app/contenido/alternativas.json",
   "/app/contenido/bonus_ia.json",
   "/app/contenido/descubre.json",
@@ -47,7 +59,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(fetch(req).then(function (res) {
-    if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
+    if (res && res.status === 200 && res.type === 'basic') { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
     return res;
   }).catch(function () {
     return caches.match(req, { ignoreSearch: true }).then(function (hit) {

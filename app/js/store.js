@@ -4,7 +4,7 @@
   var MF = window.MF = window.MF || {};
   var KEY = 'modofoco_v1', DB = 'modofoco_capturas_v1', STORE = 'capturas';
   function empty() {
-    return { version: 1, welcomeSeen: false, porque: '', reto3: { started: false, startDate: '', baselineHours: null, registros: {}, carta: { texto: '', sellada: false } }, reto30: { unlocked: false, started: false, startDate: '', day: 0, registros: {}, currentStreak: 0, bestStreak: 0, baselineHours: null, carta: { texto: '', sellada: false }, guide: { steps: {}, complete: false, current: 0, hours: 2, mechanismAnswers: {}, testAnswers: [], testResult: null, testResults: { inicio: null, dia29: null }, completedAt: '', startDate: '' }, captures: {}, cierre: { medicionFinal: null, loNotas: '', testimonio: { permiso: false, eleccion: '' } }, sistema: { normas: ['', '', ''], ajustes: {}, registroSemanal: false } }, debug: { date: '' } };
+    return { version: 1, welcomeSeen: false, porque: '', reto3: { started: false, startDate: '', baselineHours: null, registros: {}, carta: { texto: '', sellada: false } }, reto30: { unlocked: false, started: false, startDate: '', day: 0, registros: {}, currentStreak: 0, bestStreak: 0, baselineHours: null, carta: { texto: '', sellada: false }, guide: { steps: {}, complete: false, current: 0, hours: 2, mechanismAnswers: {}, testAnswers: [], testResult: null, testResults: { inicio: null, dia29: null }, completedAt: '', startDate: '' }, captures: {}, cierre: { medicionFinal: null, loNotas: '', testimonio: { permiso: false, eleccion: '' } }, sistema: { normas: ['', '', ''], ajustes: {}, registroSemanal: false } }, diario: { v: 1, listo: false, migrado: false, objetivos: [], habitos: [], apps: [], nombres: {}, base: null, horaNoche: '21:00', dias: {}, compromiso: null, reto7: null, retos7: [], evaluaciones: [], ayerVisto: '' }, debug: { date: '' } };
   }
   function merge(a, b) {
     if (!b || typeof b !== 'object') return a;
@@ -43,7 +43,10 @@
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) {
-        try { return migrate(JSON.parse(raw)); } catch (e) { return empty(); }
+        var datos; try { datos = JSON.parse(raw); } catch (e) { try { localStorage.setItem(KEY + '_dañado', raw); } catch (x) {} return empty(); }
+        // copia de seguridad única antes de estrenar el día a día
+        if (!datos.diario) { try { if (!localStorage.getItem(KEY + '_copia')) localStorage.setItem(KEY + '_copia', raw); } catch (x) {} }
+        try { return migrate(datos); } catch (e) { return empty(); }
       }
       var legacy = localStorage.getItem('modofoco30.v1') || localStorage.getItem('modofoco.v2');
       if (legacy) {
@@ -64,7 +67,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(MF.state)); return true; } catch (e) { return false; }
   };
   MF.reset = function () {
-    try { var fresh = empty(); localStorage.removeItem(KEY); MF.state = fresh; return MF.clearCaptures().then(function () { return true; }, function () { return false; }); }
+    try { var fresh = empty(); localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_copia'); localStorage.removeItem(KEY + '_dañado'); MF.state = fresh; return MF.clearCaptures().then(function () { return true; }, function () { return false; }); }
     catch (e) { return Promise.resolve(false); }
   };
   MF.todayISO = function (date) {

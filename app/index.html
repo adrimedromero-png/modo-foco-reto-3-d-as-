@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Modo Foco</title>
 <meta name="description" content="Modo Foco: tu día a día con el móvil, con más foco y menos piloto automático.">
-<meta name="theme-color" content="#45423E">
+<meta name="theme-color" content="#0D0C0B">
 <link rel="manifest" href="/app/manifest.json">
 <link rel="icon" href="/app/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/app/img/icono-180.png">
@@ -14,19 +14,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Modo Foco">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>:root{color-scheme:dark}html{background:#45423e}[hidden]:not([hidden=until-found]){display:none!important}img{max-width:100%}.mobile-header{padding-top:calc(18px + env(safe-area-inset-top))!important}</style>
+<style>:root{color-scheme:dark}html{background:#0D0C0B}[hidden]:not([hidden=until-found]){display:none!important}img{max-width:100%}</style>
 <link rel="stylesheet" href="css/marca.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/cine.css">
 </head>
 <body>
-<div id="app" aria-live="polite"><div class="content">cargando…</div></div>
+<div class="escena" aria-hidden="true"></div>
+<div id="app"><div class="content">cargando…</div></div>
+<script src="/cine.js"></script>
 <script src="config.js"></script>
 <script src="js/fallback.js"></script>
 <script src="js/store.js"></script>
 <script src="js/data.js"></script>
+<script src="js/uso.js"></script>
+<script src="js/diario.js"></script>
 <script src="js/router.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/canvas.js"></script>
+<script src="js/pantallas.js"></script>
 <script src="js/app.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
