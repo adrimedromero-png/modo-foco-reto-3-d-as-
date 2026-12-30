@@ -243,6 +243,7 @@
       d.aperturas = []; for (var k = 0; k < 4; k++) d.aperturas.push({ app: k % 2 ? 'instagram' : 'tiktok', t: p2(rnd() < 0.5 ? 22 : 8 + Math.floor(rnd() * 14)) + ':10', para: rnd() < 0.6 ? 'inercia' : 'algo' });
     }
     st.reto7 = { id: 'cama', inicio: D.suma(hoy, -3), dias: { 1: 'si', 2: 'medias', 3: 'si' } };
+    st.sos = [['nombra', 'distraerme', 'sofa', 1], ['nombra', 'distraerme', 'espera', 1], ['ojos', 'descansar', 'trabajo', 0.5]].map(function (x, i) { return { f: D.suma(hoy, i - 4), h: 22, busca: x[1], sitio: x[2], id: x[0], v: x[3], min: 2 }; });
     st.evaluaciones = [{ fecha: D.suma(hoy, -29), r: [2, 2, 2, 3, 2, 1] }, { fecha: D.suma(hoy, -14), r: [3, 3, 2, 3, 3, 2] }];
   };
 })();

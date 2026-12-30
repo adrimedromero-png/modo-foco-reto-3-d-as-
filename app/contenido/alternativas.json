@@ -7,31 +7,31 @@
       "lista": [
         {
           "id": "espera-1",
-          "texto": "Mira alrededor y nombra tres cosas.",
+          "texto": "Busca tres cosas en las que no te habías fijado nunca.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "espera-2",
-          "texto": "Estira los hombros suavemente.",
+          "texto": "Suelta los hombros y la mandíbula. Seguro que los tienes tensos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "espera-3",
-          "texto": "Bebe un poco de agua.",
+          "texto": "Bebe agua despacio, sin hacer nada más.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "espera-4",
-          "texto": "Respira despacio durante un minuto.",
+          "texto": "Respira hondo diez veces. Cuéntalas.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "espera-5",
-          "texto": "Deja que la espera sea solo una espera.",
+          "texto": "Deja que la espera sea solo una espera. Aguanta hasta que te toque.",
           "estado": "borrador",
           "gratis": true
         }
@@ -45,31 +45,31 @@
       "lista": [
         {
           "id": "trabajo-1",
-          "texto": "Aléjate un minuto de la pantalla.",
+          "texto": "Levántate y aléjate de la pantalla dos minutos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "trabajo-2",
-          "texto": "Anota el siguiente paso de tu tarea.",
+          "texto": "Escribe en papel el siguiente paso, uno que quepa en cinco minutos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "trabajo-3",
-          "texto": "Estira las manos y la espalda.",
+          "texto": "De pie: brazos arriba, espalda recta, cuello a los lados.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "trabajo-4",
-          "texto": "Mira por la ventana.",
+          "texto": "Mira por la ventana y busca lo más lejano que se vea.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "trabajo-5",
-          "texto": "Ordena un objeto de tu mesa.",
+          "texto": "Deja en la mesa solo lo que necesitas para esta tarea.",
           "estado": "borrador",
           "gratis": true
         }
@@ -83,31 +83,31 @@
       "lista": [
         {
           "id": "sofa-1",
-          "texto": "Escucha una canción completa.",
+          "texto": "Pon una canción y escúchala entera con los ojos cerrados.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "sofa-2",
-          "texto": "Prepara algo para mañana.",
+          "texto": "Deja lista una cosa de mañana: la comida, la mochila o la ropa.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "sofa-3",
-          "texto": "Lee unas páginas de un libro.",
+          "texto": "Lee tres páginas del libro que tienes a medias.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "sofa-4",
-          "texto": "Haz una bebida caliente.",
+          "texto": "Hazte una bebida caliente y tómatela sin pantalla.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "sofa-5",
-          "texto": "Habla con alguien que esté contigo.",
+          "texto": "Pregúntale a quien tengas cerca qué ha sido lo mejor de su día.",
           "estado": "borrador",
           "gratis": true
         }
@@ -121,31 +121,31 @@
       "lista": [
         {
           "id": "cama-1",
-          "texto": "Deja el móvil en otra habitación.",
+          "texto": "Levántate y deja el móvil cargando en otra habitación.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cama-2",
-          "texto": "Lee unas páginas.",
+          "texto": "Lee tres páginas, con el móvil fuera de la cama.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cama-3",
-          "texto": "Escribe una idea para mañana.",
+          "texto": "Escribe en papel lo que te ronda y déjalo para mañana.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cama-4",
-          "texto": "Haz unos estiramientos suaves.",
+          "texto": "Aprieta y suelta los pies, las piernas, las manos y la cara.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cama-5",
-          "texto": "Prepara la ropa del día siguiente.",
+          "texto": "Deja preparada la ropa de mañana.",
           "estado": "borrador",
           "gratis": true
         }
@@ -159,31 +159,31 @@
       "lista": [
         {
           "id": "bano-1",
-          "texto": "Lávate las manos con calma.",
+          "texto": "Lávate las manos con agua fría, contando hasta veinte.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "bano-2",
-          "texto": "Mira un detalle que no habías visto.",
+          "texto": "Lee la etiqueta de un bote, como antes de tener móvil.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "bano-3",
-          "texto": "Haz una pausa breve.",
+          "texto": "Quédate un minuto sin hacer nada. No pasa nada.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "bano-4",
-          "texto": "Ordena lo que tengas a mano.",
+          "texto": "Ordena un estante mientras estás.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "bano-5",
-          "texto": "Vuelve a lo que estabas haciendo.",
+          "texto": "Sal cuando acabes. El móvil, la próxima vez, fuera.",
           "estado": "borrador",
           "gratis": true
         }
@@ -197,31 +197,31 @@
       "lista": [
         {
           "id": "transporte-1",
-          "texto": "Observa el recorrido por la ventana.",
+          "texto": "Mira por la ventana e invéntate la vida de alguien que pasa.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "transporte-2",
-          "texto": "Escucha una canción o un pódcast elegido.",
+          "texto": "Escucha una canción o un pódcast que hayas elegido tú, no el siguiente.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "transporte-3",
-          "texto": "Lee algo que ya tengas guardado.",
+          "texto": "Lleva un libro en la mochila y lee tres páginas.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "transporte-4",
-          "texto": "Descansa la vista.",
+          "texto": "Cierra los ojos hasta la próxima parada.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "transporte-5",
-          "texto": "Piensa en una cosa que harás al llegar.",
+          "texto": "Decide qué es lo primero que harás al llegar.",
           "estado": "borrador",
           "gratis": true
         }
@@ -235,31 +235,31 @@
       "lista": [
         {
           "id": "aburrimiento-1",
-          "texto": "Empieza una tarea pequeña que tengas pendiente.",
+          "texto": "Haz esa tarea de cinco minutos que llevas días dejando.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "aburrimiento-2",
-          "texto": "Dibuja formas durante dos minutos.",
+          "texto": "Dibuja lo que tienes delante sin levantar el boli.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "aburrimiento-3",
-          "texto": "Prepara una bebida.",
+          "texto": "Prepárate algo rico de beber, con calma.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "aburrimiento-4",
-          "texto": "Sal a dar una vuelta breve.",
+          "texto": "Da la vuelta a la manzana sin auriculares.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "aburrimiento-5",
-          "texto": "Escribe qué te apetece hacer.",
+          "texto": "Escribe tres cosas que te apetece hacer este mes y elige una.",
           "estado": "borrador",
           "gratis": true
         }
@@ -273,31 +273,31 @@
       "lista": [
         {
           "id": "cansancio-1",
-          "texto": "Siéntate y descansa un momento.",
+          "texto": "Túmbate diez minutos, con el móvil lejos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cansancio-2",
-          "texto": "Bebe agua y cambia de postura.",
+          "texto": "Bebe un vaso de agua y cambia de habitación.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cansancio-3",
-          "texto": "Sal a tomar el aire.",
+          "texto": "Sal cinco minutos a tomar el aire, sin el móvil.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cansancio-4",
-          "texto": "Pon una canción tranquila.",
+          "texto": "Pon una canción tranquila y cierra los ojos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "cansancio-5",
-          "texto": "Pide compañía si te viene bien.",
+          "texto": "Llama a alguien y dile cómo estás de verdad.",
           "estado": "borrador",
           "gratis": true
         }
@@ -311,31 +311,31 @@
       "lista": [
         {
           "id": "gimnasio-1",
-          "texto": "Descansa entre series sin mirar la pantalla.",
+          "texto": "Deja el móvil en la taquilla y cuenta el descanso de cabeza.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "gimnasio-2",
-          "texto": "Bebe agua.",
+          "texto": "Bebe agua a sorbos y suelta las manos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "gimnasio-3",
-          "texto": "Prepara la siguiente serie.",
+          "texto": "Repasa la próxima serie con los ojos cerrados.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "gimnasio-4",
-          "texto": "Observa cómo te sientes.",
+          "texto": "Decide una sola cosa que harás mejor en la siguiente.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "gimnasio-5",
-          "texto": "Estira con suavidad.",
+          "texto": "Estira el músculo que acabas de trabajar.",
           "estado": "borrador",
           "gratis": true
         }
@@ -349,31 +349,31 @@
       "lista": [
         {
           "id": "calle-1",
-          "texto": "Mira el camino y el entorno.",
+          "texto": "Mira hacia arriba: balcones, tejados, cielo.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "calle-2",
-          "texto": "Guarda el móvil mientras cruzas.",
+          "texto": "Guarda el móvil antes de cruzar y no lo saques hasta llegar.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "calle-3",
-          "texto": "Nota el ritmo de tus pasos.",
+          "texto": "Cuenta cien pasos a tu ritmo.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "calle-4",
-          "texto": "Escucha lo que ocurre alrededor.",
+          "texto": "Quítate un auricular y escucha cinco sonidos.",
           "estado": "borrador",
           "gratis": true
         },
         {
           "id": "calle-5",
-          "texto": "Haz una pausa en un lugar seguro.",
+          "texto": "Si tienes que usar el móvil, para antes en un sitio tranquilo.",
           "estado": "borrador",
           "gratis": true
         }

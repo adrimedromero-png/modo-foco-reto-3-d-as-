@@ -177,7 +177,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--hueso)!important}
 .enc-c h2,.capa h2{font-size:clamp(38px,11vw,54px);line-height:1;letter-spacing:-.045em}
 
 /* SOS y pausa */
-.capa{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--negro);display:grid;outline:none;animation:aparece .25s both}
+.capa{position:fixed;inset:0;z-index:90;overflow:auto;isolation:isolate;background:var(--negro);display:grid;outline:none;animation:aparece .25s both}
 .capa-c{width:min(100%,520px);margin:auto;padding:80px var(--aire) 40px;display:grid;gap:18px}
 .cierra{position:fixed;z-index:2;top:calc(10px + env(safe-area-inset-top));right:max(12px,calc(50vw - 250px))}
 .mi-porque{font-size:19px;color:var(--luz)}
@@ -239,3 +239,26 @@ input:focus,textarea:focus{outline:none;border-color:var(--hueso)!important}
 /* por la tarde, el plano sube para que el titular no tape la cara */
 .escena .plano[style*="cena-v"]{inset:-15% 0 0;background-position:50% 0}
 .barras li>span{grid-area:1/1}.barras strong{grid-area:1/2}.barras i{grid-row:2}
+
+/* SOS: lo que se hace, no solo lo que se lee */
+.opcion small{display:block;margin-top:2px;font:400 15px/1.35 "Inter",sans-serif;color:var(--niebla)}.opcion b{font-weight:600}
+.opcion.luz{border-color:var(--luz)}.opcion.luz small{color:var(--luz)}
+.opciones.tres{grid-template-columns:repeat(3,1fr)}.opciones.tres .opcion{text-align:center;padding:14px 8px}
+.chips.grandes .chip{min-height:52px;padding:10px 20px;font-size:17px}
+.capa .tema{font:900 26px/1.12 "Inter Display",sans-serif;letter-spacing:-.03em;color:var(--luz)}
+.capa .paso-t{font-size:clamp(30px,8.6vw,42px);line-height:1.06}
+.capa .centro{text-align:center}
+.capa .nota a{color:var(--hueso);font-weight:600;display:inline-block;padding:4px 2px}
+.capa input,.capa textarea{width:100%}
+.sol{position:relative;justify-self:center;width:min(52vw,220px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:rgba(243,241,236,.09);-webkit-mask-image:radial-gradient(#000,#000);mask-image:radial-gradient(#000,#000)}
+.sol i{position:absolute;inset:0;background:linear-gradient(180deg,#f4dcb2,var(--luz) 45%,#b9905a);transition:transform .5s linear}
+.reloj{text-align:center;font:900 44px/1 "Inter Display",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.toca{position:relative;justify-self:center;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--hueso);cursor:pointer;touch-action:manipulation;transition:transform .16s var(--suave)}.toca:active{transform:scale(.96)}
+.toca .sol{width:min(64vw,270px)}.toca b{position:absolute;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--negro);font:900 38px/1 "Inter Display",sans-serif;letter-spacing:-.03em}
+.capa .paso-t,.capa .tema{text-transform:none}
+.capa input{min-height:54px;padding:12px 16px;border:1px solid rgba(243,241,236,.3);border-radius:14px;background:rgba(13,12,11,.6);color:var(--hueso);font:600 18px/1.3 "Inter",sans-serif}
+.capa input::placeholder,.capa textarea::placeholder{color:var(--niebla);opacity:.75}
+.capa .opciones:not(.tres) .opcion{min-height:54px;padding:10px 18px}
+.capa::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,12,11,.42),rgba(13,12,11,.8) 42%,var(--negro) 88%),var(--f,none) center 30%/cover;opacity:0;transition:opacity .8s}
+.capa[data-plano]::before{opacity:1}.capa[data-plano][data-hace]::before{opacity:.4}
+.capa[data-plano=descansar]{--f:url(/video/horizonte-v.jpg)}.capa[data-plano=distraerme]{--f:url(/video/banco-v.jpg)}.capa[data-plano=compania]{--f:url(/video/cena-v.jpg)}.capa[data-plano=evitar]{--f:url(/video/manos-h.jpg)}.capa[data-plano=inercia]{--f:url(/video/noche-v.jpg)}
