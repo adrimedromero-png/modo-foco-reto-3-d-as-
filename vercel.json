@@ -33,5 +33,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/api/_(.*)",
+      "destination": "/app",
+      "permanent": false
+    }
   ]
 }

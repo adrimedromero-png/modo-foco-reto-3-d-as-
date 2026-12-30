@@ -1,5 +1,5 @@
 /* Modo Foco · service worker: la app funciona sin conexión y se actualiza sola. */
-var VERSION = 'mf-app-v4';
+var VERSION = 'mf-app-v5';
 var SHELL = [
   "/app",
   "/app/config.js",
@@ -22,11 +22,8 @@ var SHELL = [
   "/app/contenido/descubre.json",
   "/app/contenido/emails.json",
   "/app/contenido/faq.json",
-  "/app/contenido/guia.json",
-  "/app/contenido/mecanismos.json",
   "/app/contenido/momentos.json",
   "/app/contenido/reto3.json",
-  "/app/contenido/retos.json",
   "/app/contenido/test.json",
   "/app/contenido/textos.json",
   "/app/css/app.css",
@@ -41,6 +38,7 @@ var SHELL = [
   "/app/img/simbolo.svg",
   "/app/js/app.js",
   "/app/js/canvas.js",
+  "/app/js/acceso.js",
   "/app/js/data.js",
   "/app/js/fallback.js",
   "/app/js/router.js",

@@ -67,7 +67,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(MF.state)); return true; } catch (e) { return false; }
   };
   MF.reset = function () {
-    try { var fresh = empty(); localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_copia'); localStorage.removeItem(KEY + '_dañado'); MF.state = fresh; return MF.clearCaptures().then(function () { return true; }, function () { return false; }); }
+    try { var fresh = empty(); localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_copia'); localStorage.removeItem(KEY + '_dañado'); localStorage.removeItem(KEY + '_reto30'); MF.state = fresh; MF.acceso.olvida(); MF.acceso.pon(); return MF.clearCaptures().then(function () { return true; }, function () { return false; }); }
     catch (e) { return Promise.resolve(false); }
   };
   MF.todayISO = function (date) {
@@ -96,7 +96,7 @@
   };
   MF.setAccess = function (ok) { try { MF.state.reto30.unlocked = !!ok; MF.save(); } catch (e) {} };
   MF.exportData = function () { try { var result = JSON.stringify({ app: 'Modo Foco', version: 1, data: MF.state }, null, 2); return result || ''; } catch (e) { return ''; } };
-  MF.importData = function (json) { try { var obj = JSON.parse(json); var data = obj && obj.data; if (!obj || obj.app !== 'Modo Foco' || !data || data.version !== 1 || !data.reto3 || typeof data.reto3 !== 'object' || !data.reto30 || typeof data.reto30 !== 'object') return false; var next = migrate(data); if (!next || !next.reto3 || !next.reto30) return false; var previous = MF.state; MF.state = next; if (!MF.save()) { MF.state = previous; return false; } return true; } catch (e) { return false; } };
+  MF.importData = function (json) { try { var obj = JSON.parse(json); var data = obj && obj.data; if (!obj || obj.app !== 'Modo Foco' || !data || data.version !== 1 || !data.reto3 || typeof data.reto3 !== 'object' || !data.reto30 || typeof data.reto30 !== 'object') return false; var next = migrate(data); if (!next || !next.reto3 || !next.reto30) return false; var previous = MF.state; if (!next.reto30.acceso && previous.reto30.acceso) { next.reto30.acceso = previous.reto30.acceso; next.reto30.unlocked = true; } MF.state = next; if (!MF.save()) { MF.state = previous; return false; } return true; } catch (e) { return false; } };
   MF.saveCapture = function (key, blob) {
     return new Promise(function (resolve) {
       try {
