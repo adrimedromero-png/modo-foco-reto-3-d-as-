@@ -26,7 +26,7 @@
     { id: 'ia', dia: 22, t: 'bonus: tu IA, a tu favor', p: 'Unas preguntas ya escritas para que la inteligencia artificial que uses te ayude con tu objetivo, en vez de quitarte tiempo.', ir: '#/reto30/bonus', enlace: 'abrir el bonus' },
     { id: 'patrones', dia: 25, t: 'lo que dicen tus datos', p: 'Llevas más de tres semanas apuntando. Ya se puede ver qué día te pesa más y en qué momento se te va. Y cada mañana tendrás una recomendación sacada de ahí.', ir: '#/semana', enlace: 'ver mis patrones' },
     { id: 'calendario', dia: 28, t: 'tu hueco, en tu calendario', p: 'Hoy proteges un rato de tu próxima semana. Cuando aceptes un hueco, puedes llevarlo a tu calendario con un toque.', ir: '#/hoy', enlace: 'verlo en hoy' },
-    { id: 'todo', dia: 31, t: 'la app entera', p: 'Has acabado el reto. Esto es para no volver atrás: tu día a día sin límite de días, retos cortos de siete días y tu evaluación cada dos semanas.', ir: '#/retos', enlace: 'ver los retos de siete días', casa: '#/retos' }
+    { id: 'todo', dia: 31, t: 'la app entera', p: 'Has acabado el reto y ahora mandas tú. Prepara tus tres normas, elige en qué gastas el tiempo que has ganado y mira todo lo que se abre.', ir: '#/estreno', enlace: 'estrenar mi app', casa: '#/todo' }
   ];
   function parte(id) { return C.PARTES.find(function (x) { return x.id === id; }); }
   C.dia = function () { return r30().started ? Math.max(1, MF.dayNumber(r30().startDate, D.hoy())) : 0; };
@@ -42,7 +42,7 @@
   C.abre = function (id) { var f = C.fase(); return f === 'todo' || (f === 'reto' && C.dia() >= parte(id).dia); };
 
   /* ── cada dirección, con la parte a la que pertenece ── */
-  var DE = { '#/uso': 'base', '#/semana': 'semana', '#/progreso': 'semana', '#/mas': 'semana', '#/mas/apps': 'horas', '#/mas/objetivos': 'hueco', '#/inicio': 'hueco', '#/mas/habitos': 'habitos', '#/mas/herramientas': 'fondo', '#/mas/guia': 'todo', '#/mas/conexiones': 'todo', '#/mas/camino': 'todo', '#/coach': 'todo', '#/retos': 'todo', '#/reto7': 'todo', '#/evaluacion': 'todo' };
+  var DE = { '#/uso': 'base', '#/semana': 'semana', '#/progreso': 'semana', '#/mas': 'semana', '#/mas/apps': 'horas', '#/mas/objetivos': 'hueco', '#/inicio': 'hueco', '#/mas/habitos': 'habitos', '#/mas/herramientas': 'fondo', '#/mas/guia': 'todo', '#/mas/conexiones': 'todo', '#/mas/camino': 'todo', '#/coach': 'todo', '#/retos': 'todo', '#/reto7': 'todo', '#/evaluacion': 'todo', '#/estreno': 'todo', '#/revision': 'todo', '#/todo': 'todo', '#/mas/normas': 'todo' };
   function base(path) { var t = path.split('/'); while (t.length > 1) { var k = t.join('/'); if (DE[k]) return k; t.pop(); } return ''; }
   /* devuelve la pantalla que toca en lugar de la pedida, o nada si puede abrirse */
   C.pantalla = function (path) {
@@ -174,7 +174,7 @@
 
   /* ════════ ver la app como un cliente, en el día que se quiera (nada se guarda) ════════ */
   C.vista = function (n) {
-    n = Math.max(1, Math.min(31, Math.round(+n) || 1)); if (!r30().todo || !MF.acceso.abierto()) return false;
+    n = Math.round(+n) || 1; n = n > 45 ? 61 : n > 31 ? 45 : Math.max(1, n); if (!r30().todo || !MF.acceso.abierto()) return false;
     MF.demo = true; MF.vista = n; if (MF.horaPrueba == null) MF.horaPrueba = 10; MF.state = MF.vacio();
     var r = r30(), hoy = D.hoy(), st = D.st(), ini = D.suma(hoy, 1 - n), i;
     Object.assign(MF.state, { welcomeSeen: true, porque: 'para estar de verdad con mi familia' });
@@ -183,17 +183,21 @@
     Object.assign(st, { migrado: true, listo: true }); C.siembra();
     if (n > 17) st.objetivos = [{ id: 'o1', nombre: 'aprender inglés', bloque: 'inglés', min: 30, momento: 'tarde' }, { id: 'o2', nombre: 'leer más', bloque: 'lectura', min: 20, momento: 'noche' }];
     if (n > 22) st.habitos = [{ id: 'h1', nombre: 'agua antes que móvil' }, { id: 'h2', nombre: 'abrir la ventana' }, { id: 'h3', nombre: 'la ropa, lista la noche antes' }];
-    for (i = 1; i < n && i <= 30; i++) {
-      var s = D.suma(ini, i - 1), tot = Math.round(310 - i * 4 + (i % 7 === 3 ? 50 : 0) - (i % 3) * 14), t = i % 8 === 6 ? 'a_medias' : i % 11 === 10 ? 'no' : 'si', d = st.dias[s] = { cerrado: true, momentos: [i % 3 ? 'cama' : 'sofa'], uso: { total: tot, origen: 'manual', apps: { tiktok: Math.round(tot * .38), instagram: Math.round(tot * .22) } } };
-      r.registros[i] = { tarea: t, screenHours: String(Math.round(tot / 6) / 10), unlocks: '', concentracion: String(2 + (i > 9) + (i > 20)), respuesta: '', momentos: d.momentos };
+    if (n > 31) { r.sistema.normas = ['el móvil duerme fuera de la habitación', 'en la mesa no hay móviles', 'las redes, una sola vez al día']; st.estreno = D.suma(ini, 30); r.cierre.medicionFinal = 3; visto()['p-reto7'] = 1; }
+    for (i = 1; i < n; i++) {
+      var s = D.suma(ini, i - 1), tot = Math.round(310 - Math.min(i, 32) * 4 + (i % 7 === 3 ? 50 : 0) - (i % 3) * 14), t = i % 8 === 6 ? 'a_medias' : i % 11 === 10 ? 'no' : 'si', d = st.dias[s] = { cerrado: true, momentos: [i % 3 ? 'cama' : 'sofa'], uso: { total: tot, origen: 'manual', apps: { tiktok: Math.round(tot * .38), instagram: Math.round(tot * .22) } } };
+      if (i > 30) { d.normas = {}; r.sistema.normas.forEach(function (x, k) { d.normas[x] = (i * (k + 2)) % 5 < 3 - k ? 'si' : i % 3 ? 'a_medias' : 'no'; }); }
+      else r.registros[i] = { tarea: t, screenHours: String(Math.round(tot / 6) / 10), unlocks: '', concentracion: String(2 + (i > 9) + (i > 20)), respuesta: '', momentos: d.momentos };
       if (i >= 12) { d.sueno = 2 + (i % 3); d.animo = 3 + (i % 2); d.energia = 2 + (i % 3); }
       if (i > 17) d.huecos = [{ obj: i % 2 ? 'o1' : 'o2', nombre: i % 2 ? 'aprender inglés' : 'leer más', bloque: i % 2 ? 'inglés' : 'lectura', min: i % 2 ? 30 : 20, hora: '19:00', estado: i % 5 ? 'hecho' : 'no' }];
     }
     MF.racha30(); C.PARTES.forEach(function (x) { if (x.dia < n) visto()[x.id] = 1; });
     var b = document.querySelector('.ejemplo'); if (!b) { b = document.createElement('div'); document.body.appendChild(b); document.body.classList.add('con-ejemplo'); } b.className = 'ejemplo vista';
-    b.innerHTML = '<button type="button" data-d="vista-dia" data-v="' + (n - 1) + '" aria-label="día anterior"' + (n < 2 ? ' disabled' : '') + '>' + MF.icon('atras') + '</button><b>' + (n > 30 ? 'al acabar' : 'día ' + n) + '</b><button type="button" data-d="vista-dia" data-v="' + (n + 1) + '" aria-label="día siguiente"' + (n > 30 ? ' disabled' : '') + '>' + MF.icon('ir') + '</button>' + [[10, 'mañana'], [22, 'noche']].map(function (y) { return '<button type="button" data-d="vista-hora" data-v="' + y[0] + '" aria-pressed="' + (MF.horaPrueba === y[0]) + '">' + y[1] + '</button>'; }).join('') + '<a href="/app">salir</a>';
+    b.innerHTML = '<button type="button" data-d="vista-dia" data-v="' + vecino(n, -1) + '" aria-label="día anterior"' + (n < 2 ? ' disabled' : '') + '>' + MF.icon('atras') + '</button><b>' + (n === 31 ? 'al acabar' : 'día ' + n) + '</b><button type="button" data-d="vista-dia" data-v="' + vecino(n, 1) + '" aria-label="día siguiente"' + (n > 60 ? ' disabled' : '') + '>' + MF.icon('ir') + '</button>' + [[10, 'mañana'], [22, 'noche']].map(function (y) { return '<button type="button" data-d="vista-hora" data-v="' + y[0] + '" aria-pressed="' + (MF.horaPrueba === y[0]) + '">' + y[1] + '</button>'; }).join('') + '<a href="/app">salir</a>';
     return true;
   };
+  /* después del reto se salta a un día normal (45) y al de la primera revisión (61) */
+  function vecino(n, d) { return d > 0 ? (n < 31 ? n + 1 : n < 45 ? 45 : 61) : n > 45 ? 45 : n > 31 ? 31 : n - 1; }
   function otraVista(n) { var todo = r30(); todo.todo = true; C.vista(n); MF.router.go('#/hoy'); }
 
   Object.assign(P.acciones, {
