@@ -40,7 +40,9 @@
   D.huecoActual = function (s) { var h = D.huecos(s); for (var i = h.length - 1; i >= 0; i--) if (h[i].estado === 'aceptado') return h[i]; return null; };
   function valor(h) { return h.estado === 'hecho' ? h.min : h.estado === 'medias' ? h.min / 2 : 0; }
   D.decidido = function (s, obj) { return D.huecos(s).reduce(function (a, h) { return a + (!obj || h.obj === obj ? valor(h) : 0); }, 0); };
-  D.luz = function (s) { var h = D.huecos(s); return h.some(function (x) { return x.estado === 'hecho'; }) ? 1 : h.some(function (x) { return x.estado === 'medias'; }) ? 0.5 : 0; };
+  D.luzHueco = function (s) { var h = D.huecos(s); return h.some(function (x) { return x.estado === 'hecho'; }) ? 1 : h.some(function (x) { return x.estado === 'medias'; }) ? 0.5 : 0; };
+  // un día se enciende con el hueco o con el reto de 30 días
+  D.luz = function (s) { var n = D.reto30(s), t = n ? (MF.state.reto30.registros[n] || {}).tarea : ''; return Math.max(D.luzHueco(s), t === 'si' ? 1 : t === 'a_medias' ? 0.5 : 0); };
   D.pantalla = function (s) { var d = D.dia(s); return d && d.uso && d.uso.total != null ? d.uso.total : null; };
   D.vigilado = function (s) {
     var d = D.dia(s); if (!d || !d.uso || !d.uso.apps) return null;
@@ -131,7 +133,7 @@
       out.push({ id: 'animo', texto: 'tu ánimo es ' + (r.a > r.b ? 'mejor' : 'más bajo') + ' los días de menos pantalla: ' + dec(r.a) + ' sobre 5, frente a ' + dec(r.b) + '.', n: r.n });
     if ((r = compara(menos, function (s) { return d(s).energia; }, function () { return 0.5; })))
       out.push({ id: 'energia', texto: 'tienes ' + (r.a > r.b ? 'más' : 'menos') + ' energía los días de menos pantalla: ' + dec(r.a) + ' sobre 5, frente a ' + dec(r.b) + '.', n: r.n });
-    if ((r = compara(function (s) { return D.huecos(s).length || d(s).cerrado ? D.luz(s) === 1 : null; }, pant, function (y) { return Math.max(20, y * 0.12); })) && r.a < r.b)
+    if ((r = compara(function (s) { return D.huecos(s).length || (d(s).cerrado && D.st().objetivos.length) ? D.luzHueco(s) === 1 : null; }, pant, function (y) { return Math.max(20, y * 0.12); })) && r.a < r.b)
       out.push({ id: 'hueco', texto: 'los días que cumples tu hueco, usas el móvil ' + D.hm(r.b - r.a) + ' menos.', n: r.n });
     if ((r = compara(function (s) { var v = d(s).actividad; return v == null ? null : v >= 20; }, function (s) { return d(s).animo; }, function () { return 0.5; })) && r.a > r.b)
       out.push({ id: 'actividad', texto: 'los días que te mueves 20 minutos o más, tu ánimo sube: ' + dec(r.a) + ' sobre 5, frente a ' + dec(r.b) + '.', n: r.n });

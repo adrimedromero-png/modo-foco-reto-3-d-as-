@@ -1,8 +1,8 @@
-// ¿Este código abre el reto de 30 días? Devuelve null o { prueba: true/false }.
+// ¿Este código abre el reto de 30 días? Devuelve null o { prueba: true/false, todo: true/false }.
 const { scrypt, timingSafeEqual } = require("crypto");
 const codigos = require("./_codigos.js");
 
-const HUELLAS = [...codigos.prueba.map((h) => [h, true]), ...codigos.venta.map((h) => [h, false])].map(([h, prueba]) => ({ h: Buffer.from(h, "hex"), prueba }));
+const HUELLAS = [...codigos.prueba.map((h) => [h, true]), ...codigos.venta.map((h) => [h, false])].map(([h, prueba]) => ({ h: Buffer.from(h, "hex"), prueba, todo: codigos.todo.includes(h) }));
 
 function huella(codigo) {
   return new Promise((ok, mal) => scrypt(codigo, "modo-foco-reto-30", 24, { N: 16384, r: 8, p: 1 }, (e, h) => (e ? mal(e) : ok(h))));

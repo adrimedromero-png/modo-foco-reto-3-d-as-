@@ -7,7 +7,7 @@
     return fetch('/api/acceso', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: codigo }), cache: 'no-store' }).then(function (r) {
       if (r.status === 403) return { r: 'no' };
       if (!r.ok) return { r: 'fallo' };
-      return r.json().then(function (d) { return d && d.contenido && d.contenido.retos ? { r: 'ok', c: d.contenido, prueba: !!d.prueba } : { r: 'fallo' }; }).catch(function () { return { r: 'fallo' }; });
+      return r.json().then(function (d) { return d && d.contenido && d.contenido.retos ? { r: 'ok', c: d.contenido, prueba: !!d.prueba, todo: !!d.todo } : { r: 'fallo' }; }).catch(function () { return { r: 'fallo' }; });
     }, function () { return { r: 'sinred' }; });
   }
   function guarda(c) { memoria = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} A.pon(); }
@@ -24,7 +24,7 @@
     /* devuelve 'ok', 'no' (código incorrecto), 'sinred' o 'fallo' */
     entra: function (codigo) {
       codigo = String(codigo || '').trim();
-      return pide(codigo).then(function (x) { if (x.r === 'ok') { MF.state.reto30.acceso = codigo; A.prueba(x.prueba); guarda(x.c); MF.setAccess(true); } return x.r; });
+      return pide(codigo).then(function (x) { if (x.r === 'ok') { MF.state.reto30.acceso = codigo; A.prueba(x.prueba); MF.state.reto30.todo = x.todo; guarda(x.c); MF.setAccess(true); } return x.r; });
     },
     /* al abrir la app: trae los textos al día. Solo cierra si el servidor dice que el código ya no vale. */
     repasa: function () {
@@ -34,7 +34,7 @@
         if (MF.state.reto30.acceso !== codigo) return false;
         if (x.r === 'no') { memoria = null; try { localStorage.removeItem(KEY); } catch (e) {} MF.state.reto30.acceso = ''; MF.setAccess(false); A.pon(); return true; }
         if (x.r !== 'ok') return false;
-        var estaba = A.abierto(); A.prueba(x.prueba); guarda(x.c); MF.setAccess(true);
+        var estaba = A.abierto() && !!MF.state.reto30.todo === x.todo; A.prueba(x.prueba); MF.state.reto30.todo = x.todo; guarda(x.c); MF.setAccess(true);
         return !estaba || (antes !== JSON.stringify(x.c) && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ''));
       });
     },

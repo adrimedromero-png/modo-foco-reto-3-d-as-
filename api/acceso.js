@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } }
     const quien = await vale(b.codigo);
     if (!quien) { res.status(403).json({ ok: false }); return; }
-    res.status(200).json({ ok: true, prueba: quien.prueba, contenido });
+    res.status(200).json({ ok: true, prueba: quien.prueba, todo: quien.todo, contenido });
   } catch (e) {
     console.error("acceso", e && e.message);
     res.status(500).json({ ok: false });
