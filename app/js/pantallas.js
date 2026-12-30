@@ -137,6 +137,7 @@
     if (r3) l.push(fila('#/reto3/' + r3, 'reto de 3 días, día ' + r3, esc(min1(((MF.data.reto3.dias || [])[r3 - 1] || {}).resumen || 'ver la tarea'))));
     if (r7 && r7.activo) l.push(fila('#/reto7', esc(r7.titulo) + ', día ' + r7.n, esc(r7.def.dias[r7.n - 1])));
     if (st().compromiso && st().compromiso.semana === D.lunes(s)) l.push('<p class="fila fija"><span class="fila-t"><b>tu compromiso de esta semana</b><small>' + esc(st().compromiso.texto) + '</small></span></p>');
+    (st().notas || []).filter(function (x) { return x.f < s; }).forEach(function (x) { l.push('<div class="fila"><span class="fila-t"><b>' + esc(x.t) + '</b><small>Lo soltaste con el SOS. Hazlo hoy o déjalo ir.</small></span><button type="button" class="btn small" data-d="nota-fuera" data-v="' + esc(x.id) + '">listo</button></div>'); });
     if (primerDia() < ayer && !(da && da.cerrado) && st().ayerVisto !== ayer) l.push('<div class="fila"><a class="fila-t" href="#/noche/' + ayer + '"><b>¿apuntamos lo de ayer?</b><small>Si no, no pasa nada.</small></a><button type="button" class="redondo" data-d="ayer-no" aria-label="cerrar aviso">' + ic('cerrar') + '</button></div>');
     if (D.fecha(s).getDay() === 0 && d.cerrado) l.push(fila('#/semana', 'tu semana está lista', 'mírala en un minuto'));
     return l.length ? '<section class="tramo filas">' + l.join('') + '</section>' : '';
@@ -260,7 +261,7 @@
     // patrones
     var pt = D.patrones(actual ? hoy : fin); h += sec('lo que dicen tus datos', pt.length ? '<ul class="patrones">' + pt.map(function (p) { return '<li>' + esc(p.texto) + '</li>'; }).join('') + '</ul><p class="sub">De tus últimas ocho semanas. Que coincidan no quiere decir que una cosa cause la otra.</p>' : '<p>Con una o dos semanas apuntadas empezarán a verse tus patrones: qué día pesa más, cómo te afecta dormir mal, a qué hora se te va.</p>', 'aparte');
     if (!mes && actual) { var mj = D.mejoras(D.resumen(D.rango(D.suma(hoy, -6), 7)), hoy), co = st().compromiso, el = co && co.semana === D.lunes(hoy) ? co.texto : ''; if (mj.length) h += sec('una mejora, solo una', '<div class="opciones">' + mj.map(function (t) { return '<button type="button" class="opcion texto" aria-pressed="' + (t === el) + '" data-d="compromiso" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div><p class="sub">La que elijas te acompaña en Hoy hasta el domingo.</p>'); }
-    var ra = D.racha(); h += '<p class="nota">' + r.cerrados + (r.cerrados === 1 ? ' noche apuntada' : ' noches apuntadas') + ' ' + que + (r.sos ? ' · paraste a tiempo con SOS ' + r.sos + (r.sos === 1 ? ' vez' : ' veces') : '') + ' · seguidas: ' + ra.ahora + ', mejor: ' + ra.mejor + '</p>';
+    var ra = D.racha(); h += '<p class="nota">' + r.cerrados + (r.cerrados === 1 ? ' noche apuntada' : ' noches apuntadas') + ' ' + que + (r.sos ? ' · paraste a tiempo con SOS ' + r.sos + (r.sos === 1 ? ' vez' : ' veces') + (P.sosMejor && P.sosMejor() ? ', y lo que mejor te funciona es «' + esc(P.sosMejor().titulo) + '»' : '') : '') + ' · seguidas: ' + ra.ahora + ', mejor: ' + ra.mejor + '</p>';
     return h + '<div class="acciones">' + btn('crear mi tarjeta para compartir', 'tarjeta', '', 'data-v="' + Math.round(r.decidido) + '" data-n="' + r.encendidos + '" data-q="' + (mes ? 'mi mes' : 'mi semana') + '"') + '</div><p class="nota" data-card-error role="status"></p>';
   }
   function tendencia(lun) {
@@ -337,17 +338,8 @@
   function capa(html) { cierraCapa(); var c = document.createElement('div'); c.className = 'capa'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'capa-t'); c.innerHTML = '<button type="button" class="redondo cierra" data-d="capa-cierra" aria-label="cerrar">' + ic('cerrar') + '</button><div class="capa-c">' + html + '</div>'; document.body.appendChild(c); atrapa(c); return c; }
   function dentro(html) { clearInterval(reloj); var c = document.querySelector('.capa-c'); if (c) { c.innerHTML = html; c.parentNode.focus({ preventScroll: true }); c.parentNode.scrollTop = 0; } }
   function porque() { return MF.state.porque ? '<p class="mi-porque">' + esc(MF.limpia(MF.state.porque)) + '</p>' : ''; }
-  P.sos = function () {
-    var r = D.resumen(D.rango(D.suma(D.hoy(), -29), 30)), or = D.orden(r.momentos).map(function (x) { return x.id; }), mapa = (MF.data.momentos || {}).mapa || {}, gs = (MF.data.alternativas || {}).situaciones || [], pri = or.map(function (x) { return mapa[x] || x; });
-    var l = gs.slice().sort(function (x, y) { var i = pri.indexOf(x.id), j = pri.indexOf(y.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
-    capa('<h2 id="capa-t">para un ' + '<span class="caja">momento.</span></h2>' + porque() + '<div class="acciones">' + btn('respirar un minuto', 'respira', 'primary') + '</div><p>O dime dónde estás y te doy algo que hacer:</p><div class="chips">' + l.map(function (g) { return chip(esc(min1(MF.limpia(g.nombre))), false, 'sos-sitio', g.id); }).join('') + '</div>');
-  };
-  function respira() {
-    dentro('<h2 id="capa-t" class="oculto">respirar un minuto</h2><div class="respira"><i></i><p aria-live="polite">coge aire</p></div><p class="nota" data-queda>un minuto</p>' + btn('ya está', 'sos-hecho'));
-    var t = 0, p = document.querySelector('.respira p'), q = document.querySelector('[data-queda]');
-    reloj = setInterval(function () { t++; if (!document.contains(p)) return clearInterval(reloj); var c = t % 10; if (c === 0) p.textContent = 'coge aire'; if (c === 4) p.textContent = 'suéltalo despacio'; q.textContent = t < 60 ? 'quedan ' + (60 - t) + ' s' : 'hecho'; if (t >= 60) { clearInterval(reloj); fin(); } }, 1000);
-  }
-  function fin() { var d = D.edita(D.hoy()); d.sos = (d.sos || 0) + 1; MF.save(); dentro('<h2 id="capa-t">has decidido <span class="caja">tú.</span></h2><p>Ahora deja el móvil donde no lo veas.</p>' + btn('volver', 'capa-cierra', 'primary')); }
+  // el SOS vive en sos.js; aquí solo se le presta la capa a pantalla completa
+  P.capas = { abre: capa, dentro: dentro, cierra: cierraCapa, porque: porque, reloj: function (f, ms) { clearInterval(reloj); reloj = setInterval(f, ms); }, para: function () { clearInterval(reloj); } };
   P.pausa = function (id) {
     var s = D.hoy(), d = D.edita(s), l = d.aperturas || (d.aperturas = []), ah = D.ahora(), t = String(ah.getHours()).padStart(2, '0') + ':' + String(ah.getMinutes()).padStart(2, '0'), ul = l.filter(function (x) { return x.app === id; }).slice(-1)[0], mins = function (x) { var y = x.split(':'); return y[0] * 60 + +y[1]; };
     // si acabas de contestar por esta app, es la misma apertura: ni cuenta ni pregunta otra vez
@@ -360,7 +352,7 @@
   function dia() { var e = document.querySelector('[data-dia]'); return e ? e.dataset.dia : D.hoy(); }
   function alterna(l, v) { var i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v); return l; }
   function sigueNoche() { noche.paso++; MF.save(); MF.router.render(); }
-  var A = {
+  var A = P.acciones = {
     'ini-sigue': function () { ini.paso++; ini.abierto = null; MF.save(); MF.router.render(); },
     'ini-atras': function () { if (!ini.paso) return go(MF.state.welcomeSeen ? '#/hoy' : '#/bienvenida'); ini.paso--; ini.abierto = null; MF.router.render(); },
     'ini-fin': function () { st().listo = true; MF.state.welcomeSeen = true; D.edita(D.hoy()); ini.paso = 0; MF.save(); go('#/hoy'); },
@@ -391,13 +383,11 @@
     eval: function (e) { evalR[+e.dataset.i] = +e.dataset.v; refresca(); }, 'eval-guarda': function () { var l = st().evaluaciones, s = D.hoy(); if (l.length && l[l.length - 1].fecha === s) l.pop(); l.push({ fecha: s, r: evalR.slice(0, 6) }); evalR = []; MF.save(); MF.router.render(); },
     copia: function (e) { var ok = function () { MF.ui.toast('enlace copiado'); }, no = function () { window.prompt('Copia este enlace:', e.dataset.v); }; if (navigator.clipboard) navigator.clipboard.writeText(e.dataset.v).then(ok, no); else no(); },
     'pausa-prueba': function () { var d = D.edita(D.hoy()), l = (d.aperturas || []).slice(); P.pausa(st().apps[0] || 'tiktok'); d.aperturas = l; P.prueba = true; MF.save(); },
-    respira: respira, 'sos-hecho': fin,
-    'sos-sitio': function (e) { var g = ((MF.data.alternativas || {}).situaciones || []).find(function (x) { return x.id === e.dataset.v; }), pr = (MF.state.customAlternatives || []).map(function (x) { return x.texto; }), l = pr.concat(((g || {}).lista || []).filter(function (x) { return x.gratis; }).map(function (x) { return MF.limpia(x.texto); }).filter(Boolean)); dentro('<h2 id="capa-t">' + esc(min1(l[Math.floor(Math.random() * l.length)] || 'mira alrededor un minuto.')) + '</h2><div class="acciones">' + btn('lo hago', 'sos-hecho', 'primary') + '<button type="button" class="btn" data-d="sos-sitio" data-v="' + esc(e.dataset.v) + '">otra idea</button></div>'); },
     para: function (e) {
       var v = e.dataset.v, l = D.edita(D.hoy()).aperturas || [], u = l[l.length - 1]; if (u && !P.prueba) { u.para = v; MF.save(); } P.prueba = false;
       if (v === 'algo') return dentro('<h2 id="capa-t">a por <span class="caja">ello.</span></h2><p>Haz eso, y sal. Durante diez minutos no te vuelvo a preguntar.</p>' + btn('de acuerdo', 'capa-cierra', 'primary'));
-      if (v === 'nose') return respira();
-      var h = D.huecoActual(D.hoy()), al = D.alternativa(null); dentro('<h2 id="capa-t">te has dado <span class="caja">cuenta.</span></h2><p>Eso ya es la mitad. ' + (h ? 'Hoy tienes ' + h.min + ' min de ' + esc(h.bloque) + ' a las ' + esc(h.hora) + '. ' : '') + '</p><p class="consejo">Prueba esto: ' + esc(min1(al)) + '</p>' + btn('lo hago', 'sos-hecho', 'primary'));
+      if (v === 'nose') return P.sos();
+      P.sosBusca('inercia', 'Te has dado cuenta. Eso ya es la mitad.');
     },
     tarjeta: function (e) { MF.CanvasCard.show({ kind: 'periodo', titulo: e.dataset.q, cifra: hm(+e.dataset.v), dias: +e.dataset.n }).catch(function () { var x = document.querySelector('[data-card-error]'); if (x) x.textContent = 'No se ha podido crear la tarjeta. Prueba otra vez.'; }); },
     'ej-hora': function (e) { MF.horaPrueba = +e.dataset.v; pintaEjemplo(); if (location.hash === '#/hoy') MF.router.render(); else go('#/hoy'); }

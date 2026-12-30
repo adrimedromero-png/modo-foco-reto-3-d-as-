@@ -1,0 +1,1298 @@
+{
+ "busca": [
+  [
+   "descansar",
+   "descansar",
+   "parar la cabeza un rato"
+  ],
+  [
+   "distraerme",
+   "distraerme",
+   "estoy aburriéndome"
+  ],
+  [
+   "compania",
+   "compañía",
+   "quiero sentirme cerca de alguien"
+  ],
+  [
+   "evitar",
+   "evitar algo",
+   "hay algo que no quiero hacer o pensar"
+  ],
+  [
+   "inercia",
+   "nada, es pura inercia",
+   "lo he cogido sin darme cuenta"
+  ]
+ ],
+ "sitios": [
+  [
+   "cama",
+   "en la cama"
+  ],
+  [
+   "sofa",
+   "en el sofá"
+  ],
+  [
+   "trabajo",
+   "trabajando o estudiando"
+  ],
+  [
+   "espera",
+   "esperando"
+  ],
+  [
+   "transporte",
+   "en el transporte"
+  ],
+  [
+   "bano",
+   "en el baño"
+  ],
+  [
+   "calle",
+   "andando por la calle"
+  ],
+  [
+   "gimnasio",
+   "entre series"
+  ],
+  [
+   "otro",
+   "en otro sitio"
+  ]
+ ],
+ "actividades": [
+  {
+   "id": "aire",
+   "busca": [
+    "descansar",
+    "evitar",
+    "inercia"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "gimnasio",
+    "otro"
+   ],
+   "tipo": "aire",
+   "min": 1,
+   "titulo": "respira un minuto",
+   "linea": "Coge aire en cuatro, suéltalo en seis."
+  },
+  {
+   "id": "ojos",
+   "busca": [
+    "descansar",
+    "inercia"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "descansa los ojos",
+   "linea": "La pantalla los tiene enfocando de cerca todo el día.",
+   "pasos": [
+    {
+     "t": "Mira lo más lejos que puedas.",
+     "s": 20
+    },
+    {
+     "t": "Cierra los ojos y no hagas nada.",
+     "s": 20
+    },
+    {
+     "t": "Ábrelos y vuelve a mirar lejos.",
+     "s": 20
+    }
+   ]
+  },
+  {
+   "id": "cuerpo",
+   "busca": [
+    "descansar"
+   ],
+   "sitios": [
+    "cama",
+    "sofa"
+   ],
+   "tipo": "pasos",
+   "min": 2,
+   "titulo": "apaga el cuerpo por partes",
+   "linea": "Aprieta, suelta y nota la diferencia.",
+   "pasos": [
+    {
+     "t": "Aprieta los pies con fuerza. Y suéltalos.",
+     "s": 20
+    },
+    {
+     "t": "Ahora las piernas. Y suéltalas.",
+     "s": 20
+    },
+    {
+     "t": "Cierra los puños. Ábrelos despacio.",
+     "s": 20
+    },
+    {
+     "t": "Sube los hombros a las orejas. Déjalos caer.",
+     "s": 20
+    },
+    {
+     "t": "Arruga toda la cara. Y aflójala.",
+     "s": 20
+    },
+    {
+     "t": "Quédate así, sin mover nada.",
+     "s": 20
+    }
+   ]
+  },
+  {
+   "id": "hombros",
+   "busca": [
+    "descansar",
+    "inercia"
+   ],
+   "sitios": [
+    "trabajo",
+    "espera",
+    "transporte",
+    "otro",
+    "gimnasio"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "suelta los hombros",
+   "linea": "Seguro que ahora mismo los tienes arriba.",
+   "pasos": [
+    {
+     "t": "Súbelos hasta las orejas y aguanta.",
+     "s": 8
+    },
+    {
+     "t": "Déjalos caer de golpe.",
+     "s": 10
+    },
+    {
+     "t": "Gira la cabeza despacio a un lado.",
+     "s": 12
+    },
+    {
+     "t": "Y al otro.",
+     "s": 12
+    },
+    {
+     "t": "Abre la boca y afloja la mandíbula.",
+     "s": 12
+    }
+   ]
+  },
+  {
+   "id": "cancion",
+   "busca": [
+    "descansar",
+    "distraerme"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "transporte",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 4,
+   "titulo": "una canción entera, con los ojos cerrados",
+   "linea": "Ponla, deja el móvil boca abajo y no hagas nada más.",
+   "durante": "Solo escucha. Busca un instrumento en el que no te hayas fijado nunca."
+  },
+  {
+   "id": "ventana",
+   "busca": [
+    "descansar",
+    "inercia"
+   ],
+   "sitios": [
+    "trabajo",
+    "sofa",
+    "transporte",
+    "espera",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 2,
+   "titulo": "dos minutos sin hacer nada",
+   "linea": "Ni móvil, ni plan. Mira por la ventana o a un punto fijo.",
+   "durante": "Si te aburres, va bien."
+  },
+  {
+   "id": "aire-libre",
+   "busca": [
+    "descansar",
+    "evitar"
+   ],
+   "sitios": [
+    "trabajo",
+    "sofa",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 5,
+   "titulo": "sal a tomar el aire, sin el móvil",
+   "linea": "A la calle, al balcón o a la ventana.",
+   "durante": "Deja el móvil aquí. Vuelve cuando quieras.",
+   "horas": "dia"
+  },
+  {
+   "id": "agua-fria",
+   "busca": [
+    "descansar",
+    "inercia"
+   ],
+   "sitios": [
+    "bano"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "agua fría en la cara",
+   "linea": "Corta la inercia en seco.",
+   "pasos": [
+    {
+     "t": "Deja el móvil fuera del lavabo.",
+     "s": 10
+    },
+    {
+     "t": "Mójate las muñecas con agua fría.",
+     "s": 15
+    },
+    {
+     "t": "Ahora la cara, despacio.",
+     "s": 20
+    },
+    {
+     "t": "Sécate y mírate un momento.",
+     "s": 15
+    }
+   ]
+  },
+  {
+   "id": "nombra",
+   "busca": [
+    "distraerme",
+    "inercia"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "gimnasio",
+    "otro"
+   ],
+   "tipo": "cuenta",
+   "min": 2,
+   "titulo": "nombra diez",
+   "linea": "Toca el círculo cada vez que encuentres una.",
+   "n": 10,
+   "temas": [
+    "compañeros de tu clase del colegio",
+    "canciones que te sabes enteras",
+    "ciudades que empiecen por M",
+    "películas que has visto dos veces",
+    "cosas que había en la cocina de tus abuelos",
+    "animales que empiecen por C",
+    "profesores que recuerdas",
+    "juegos que no necesitan pantalla",
+    "platos que sabes cocinar o querrías saber",
+    "calles por las que has pasado hoy"
+   ]
+  },
+  {
+   "id": "detective",
+   "busca": [
+    "distraerme"
+   ],
+   "sitios": [
+    "sofa",
+    "espera",
+    "trabajo",
+    "otro",
+    "transporte"
+   ],
+   "tipo": "cuenta",
+   "min": 2,
+   "titulo": "juega a detective",
+   "linea": "Búscalo con la vista y toca el círculo.",
+   "items": [
+    "Algo más viejo que tú.",
+    "Algo que alguien haya hecho a mano.",
+    "Cinco cosas del mismo color.",
+    "Algo que está fuera de su sitio.",
+    "Un detalle en el que nunca te habías fijado."
+   ]
+  },
+  {
+   "id": "siete",
+   "busca": [
+    "distraerme"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "gimnasio",
+    "otro"
+   ],
+   "tipo": "cuenta",
+   "min": 2,
+   "titulo": "de cien a cero, de siete en siete",
+   "linea": "Calcula de cabeza y toca para comprobarlo.",
+   "items": [
+    "100 menos 7",
+    "93. Menos 7…",
+    "86. Menos 7…",
+    "79. Menos 7…",
+    "72. Menos 7…",
+    "65. Menos 7…",
+    "58. Menos 7…",
+    "51. Menos 7…",
+    "44. Menos 7…",
+    "37. Menos 7…",
+    "30. Menos 7…",
+    "23. Menos 7…",
+    "16. Menos 7…",
+    "9. Menos 7…",
+    "2. Has llegado."
+   ]
+  },
+  {
+   "id": "historia",
+   "busca": [
+    "distraerme"
+   ],
+   "sitios": [
+    "espera",
+    "transporte"
+   ],
+   "tipo": "pasos",
+   "min": 2,
+   "titulo": "inventa una vida",
+   "linea": "Elige a alguien de por aquí, sin quedarte mirando.",
+   "pasos": [
+    {
+     "t": "¿De dónde viene?",
+     "s": 30
+    },
+    {
+     "t": "¿A quién le va a contar su día?",
+     "s": 30
+    },
+    {
+     "t": "¿Qué le haría mucha ilusión hoy?",
+     "s": 30
+    },
+    {
+     "t": "Ponle título a su película.",
+     "s": 20
+    }
+   ]
+  },
+  {
+   "id": "dibuja",
+   "busca": [
+    "distraerme"
+   ],
+   "sitios": [
+    "sofa",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 3,
+   "titulo": "dibuja lo que tienes delante",
+   "linea": "Con lo que tengas a mano y sin levantar el boli del papel.",
+   "durante": "Tiene que salir mal. Esa es la gracia."
+  },
+  {
+   "id": "equilibrio",
+   "busca": [
+    "distraerme",
+    "inercia"
+   ],
+   "sitios": [
+    "sofa",
+    "otro"
+   ],
+   "tipo": "pasos",
+   "min": 2,
+   "titulo": "a la pata coja",
+   "linea": "Junto a una pared, por si acaso. Parece fácil.",
+   "pasos": [
+    {
+     "t": "Levántate y ponte junto a una pared.",
+     "s": 12
+    },
+    {
+     "t": "Pie derecho. Aguanta.",
+     "s": 30
+    },
+    {
+     "t": "Pie izquierdo. Aguanta.",
+     "s": 30
+    },
+    {
+     "t": "El derecho otra vez, con los brazos cruzados.",
+     "s": 20
+    },
+    {
+     "t": "Y el izquierdo.",
+     "s": 20
+    }
+   ]
+  },
+  {
+   "id": "cajon",
+   "busca": [
+    "distraerme",
+    "evitar",
+    "inercia"
+   ],
+   "sitios": [
+    "sofa",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 5,
+   "titulo": "vacía un cajón",
+   "linea": "O la mochila. O los bolsillos. Uno solo.",
+   "durante": "Quédate con lo que uses. Tira una cosa, por lo menos."
+  },
+  {
+   "id": "paginas",
+   "busca": [
+    "distraerme"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "transporte",
+    "bano",
+    "otro",
+    "espera"
+   ],
+   "tipo": "tiempo",
+   "min": 5,
+   "titulo": "tres páginas de lo que tengas cerca",
+   "linea": "Un libro, una revista, un folleto. En papel.",
+   "durante": "Tres páginas. Si quieres seguir, sigue."
+  },
+  {
+   "id": "bote",
+   "busca": [
+    "distraerme",
+    "inercia"
+   ],
+   "sitios": [
+    "bano"
+   ],
+   "tipo": "tiempo",
+   "min": 2,
+   "titulo": "lee la etiqueta de un bote",
+   "linea": "Como se hacía antes de tener móvil.",
+   "durante": "Busca la palabra más rara."
+  },
+  {
+   "id": "serie",
+   "busca": [
+    "distraerme",
+    "descansar",
+    "inercia"
+   ],
+   "sitios": [
+    "gimnasio"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "haz la próxima serie en la cabeza",
+   "linea": "El descanso también es entreno.",
+   "pasos": [
+    {
+     "t": "Suelta las manos y respira.",
+     "s": 15
+    },
+    {
+     "t": "Cierra los ojos y repasa el movimiento.",
+     "s": 20
+    },
+    {
+     "t": "Elige una sola cosa que vas a hacer mejor.",
+     "s": 15
+    },
+    {
+     "t": "Colócate. Empieza cuando quieras.",
+     "s": 10
+    }
+   ]
+  },
+  {
+   "id": "escribe-a",
+   "busca": [
+    "compania"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "persona",
+   "min": 2,
+   "titulo": "escribe a una persona, no a todas",
+   "linea": "Mirar lo que hacen los demás no es estar con nadie.",
+   "mensajes": [
+    "me he acordado de ti. ¿cómo estás, de verdad?",
+    "¿nos vemos esta semana? elige tú el día.",
+    "hoy me ha venido a la cabeza aquel día. gracias por estar ahí.",
+    "te debo una llamada. ¿cuándo te va bien?"
+   ]
+  },
+  {
+   "id": "llama",
+   "busca": [
+    "compania"
+   ],
+   "sitios": [
+    "sofa",
+    "espera",
+    "otro",
+    "trabajo"
+   ],
+   "tipo": "guarda",
+   "min": 5,
+   "titulo": "llama a quien hace tiempo que no oyes",
+   "linea": "Cinco minutos de voz valen más que cien mensajes.",
+   "durante": "Busca su nombre y llama. Si no contesta, ya sabrá que te has acordado.",
+   "listo": "voy a llamar",
+   "horas": "dia"
+  },
+  {
+   "id": "pregunta",
+   "busca": [
+    "compania"
+   ],
+   "sitios": [
+    "sofa",
+    "cama",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "guarda",
+   "min": 5,
+   "titulo": "habla con quien tienes cerca",
+   "linea": "Prueba con esta pregunta:",
+   "temas": [
+    "¿Qué ha sido lo mejor de tu día?",
+    "¿Qué te apetece hacer este mes y aún no has dicho?",
+    "¿De qué te ríes tú sin poder parar?",
+    "¿Qué es lo que más te está costando ahora?",
+    "¿Qué harías mañana si no tuvieras nada que hacer?"
+   ],
+   "durante": "Guarda el móvil antes de preguntar y escucha hasta el final.",
+   "listo": "guardo el móvil"
+  },
+  {
+   "id": "alguien",
+   "busca": [
+    "compania"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "otro",
+    "gimnasio"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "trae a alguien a la cabeza",
+   "linea": "Alguien que te haya hecho bien.",
+   "pasos": [
+    {
+     "t": "¿Quién es? Imagínate su cara.",
+     "s": 15
+    },
+    {
+     "t": "¿Qué hizo por ti? Una cosa concreta.",
+     "s": 20
+    },
+    {
+     "t": "¿Se lo has dicho alguna vez?",
+     "s": 15
+    },
+    {
+     "t": "Decide cuándo se lo vas a decir.",
+     "s": 15
+    }
+   ]
+  },
+  {
+   "id": "saluda",
+   "busca": [
+    "compania"
+   ],
+   "sitios": [
+    "espera",
+    "transporte",
+    "calle",
+    "gimnasio"
+   ],
+   "tipo": "guarda",
+   "min": 1,
+   "titulo": "saluda a alguien mirándole a los ojos",
+   "linea": "A quien te atienda, a quien se siente al lado.",
+   "durante": "Guarda el móvil. Un «buenos días» con ganas ya es compañía.",
+   "listo": "lo guardo"
+  },
+  {
+   "id": "cinco",
+   "busca": [
+    "evitar"
+   ],
+   "sitios": [
+    "sofa",
+    "trabajo",
+    "otro",
+    "espera",
+    "transporte",
+    "cama",
+    "bano"
+   ],
+   "tipo": "evito",
+   "min": 5,
+   "titulo": "solo cinco minutos de eso",
+   "linea": "Lo que más cuesta es empezar. Vamos a hacerlo ridículo de pequeño.",
+   "pregunta": "¿qué estás evitando?",
+   "ejemplo": "contestar un correo"
+  },
+  {
+   "id": "suelta",
+   "busca": [
+    "evitar",
+    "descansar"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "trabajo",
+    "transporte",
+    "espera",
+    "otro",
+    "bano"
+   ],
+   "tipo": "escribe",
+   "min": 2,
+   "titulo": "suelta lo que te ronda",
+   "linea": "Escríbelo aquí y deja de sujetarlo. Mañana lo tendrás en Hoy.",
+   "ejemplo": "llamar al médico, lo que me dijo Ana…"
+  },
+  {
+   "id": "nombre",
+   "busca": [
+    "evitar"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "bano",
+    "espera",
+    "transporte",
+    "trabajo",
+    "otro",
+    "gimnasio"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "ponle nombre a lo que sientes",
+   "linea": "No hay que arreglar nada. Solo mirarlo.",
+   "pasos": [
+    {
+     "t": "¿Qué sientes ahora mismo? Dilo en una palabra.",
+     "s": 20
+    },
+    {
+     "t": "¿En qué parte del cuerpo lo notas?",
+     "s": 20
+    },
+    {
+     "t": "¿Qué necesitas, además de distraerte?",
+     "s": 20
+    }
+   ]
+  },
+  {
+   "id": "diez",
+   "busca": [
+    "evitar",
+    "inercia"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "trabajo",
+    "otro",
+    "espera",
+    "transporte",
+    "bano"
+   ],
+   "tipo": "tiempo",
+   "min": 10,
+   "titulo": "dale diez minutos de margen",
+   "linea": "Si dentro de diez minutos aún quieres el móvil, cógelo.",
+   "durante": "Haz cualquier otra cosa. Las ganas suben, y luego bajan."
+  },
+  {
+   "id": "corta",
+   "busca": [
+    "evitar"
+   ],
+   "sitios": [
+    "trabajo",
+    "sofa",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 5,
+   "titulo": "la tarea más corta que tengas",
+   "linea": "Fregar un plato, contestar un correo, tender una camiseta.",
+   "durante": "Solo una. Cuando acabe, acabaste."
+  },
+  {
+   "id": "lejos",
+   "busca": [
+    "inercia"
+   ],
+   "sitios": [
+    "cama",
+    "sofa",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "guarda",
+   "min": 1,
+   "titulo": "llévalo a otra habitación",
+   "linea": "Si tienes que levantarte a por él, ya no es por inercia.",
+   "durante": "Déjalo allí un rato. Vuelve sin él.",
+   "listo": "lo dejo allí"
+  },
+  {
+   "id": "fondo",
+   "busca": [
+    "inercia"
+   ],
+   "sitios": [
+    "espera",
+    "transporte",
+    "gimnasio",
+    "bano"
+   ],
+   "tipo": "guarda",
+   "min": 1,
+   "titulo": "al fondo de la mochila",
+   "linea": "O al bolsillo que menos usas. Que cueste sacarlo.",
+   "durante": "Cierra la cremallera. Mira qué pasa alrededor.",
+   "listo": "lo guardo"
+  },
+  {
+   "id": "calle-mira",
+   "busca": [
+    "inercia",
+    "distraerme",
+    "descansar"
+   ],
+   "sitios": [
+    "calle"
+   ],
+   "tipo": "guarda",
+   "min": 3,
+   "titulo": "camina sin pantalla",
+   "linea": "Hasta que llegues, mira por encima de los escaparates: balcones, tejados, cielo.",
+   "durante": "Guárdalo ya, antes de cruzar.",
+   "listo": "lo guardo"
+  },
+  {
+   "id": "calle-pasos",
+   "busca": [
+    "descansar",
+    "evitar",
+    "distraerme",
+    "inercia"
+   ],
+   "sitios": [
+    "calle"
+   ],
+   "tipo": "guarda",
+   "min": 2,
+   "titulo": "cuenta cien pasos",
+   "linea": "Al ritmo que te pida el cuerpo.",
+   "durante": "Guárdalo. Si pierdes la cuenta, vuelve a empezar.",
+   "listo": "lo guardo"
+  },
+  {
+   "id": "calle-sonido",
+   "busca": [
+    "distraerme",
+    "inercia"
+   ],
+   "sitios": [
+    "calle"
+   ],
+   "tipo": "guarda",
+   "min": 2,
+   "titulo": "escucha cinco sonidos",
+   "linea": "Quítate un auricular y ve de lejos a cerca.",
+   "durante": "Guárdalo y sigue andando.",
+   "listo": "lo guardo"
+  },
+  {
+   "id": "calle-di",
+   "busca": [
+    "evitar"
+   ],
+   "sitios": [
+    "calle"
+   ],
+   "tipo": "guarda",
+   "min": 2,
+   "titulo": "dilo en voz baja",
+   "linea": "¿Qué estás evitando? Dicho, pesa menos.",
+   "durante": "Guárdalo. Al llegar, haz el primer paso antes de volver a cogerlo.",
+   "listo": "lo guardo"
+  },
+  {
+   "id": "calle-para",
+   "busca": [
+    "compania"
+   ],
+   "sitios": [
+    "calle"
+   ],
+   "tipo": "guarda",
+   "min": 5,
+   "titulo": "llama mientras paseas",
+   "linea": "Para en un sitio tranquilo, marca y luego camina.",
+   "durante": "Con la voz basta. La pantalla, al bolsillo.",
+   "horas": "dia",
+   "listo": "voy a llamar"
+  }
+ ],
+ "objetivos": {
+  "entrenar": [
+   {
+    "id": "o-fuerza",
+    "busca": [
+     "distraerme",
+     "evitar",
+     "inercia"
+    ],
+    "sitios": [
+     "sofa",
+     "otro"
+    ],
+    "tipo": "pasos",
+    "min": 2,
+    "titulo": "dos minutos de fuerza",
+    "linea": "No cuenta como entreno. Cuenta como empezar.",
+    "pasos": [
+     {
+      "t": "Diez sentadillas, sin prisa.",
+      "s": 40
+     },
+     {
+      "t": "Flexiones contra la pared.",
+      "s": 30
+     },
+     {
+      "t": "Plancha, o tumbarte y respirar.",
+      "s": 30
+     },
+     {
+      "t": "Estira los brazos hacia arriba.",
+      "s": 15
+     }
+    ]
+   },
+   {
+    "id": "o-ropa",
+    "busca": [
+     "evitar",
+     "inercia"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "trabajo",
+     "otro"
+    ],
+    "tipo": "tiempo",
+    "min": 3,
+    "titulo": "deja la ropa de entrenar a la vista",
+    "linea": "Mañana habrá una excusa menos.",
+    "durante": "Ropa, zapatillas y botella. Todo junto.",
+    "horas": "noche"
+   }
+  ],
+  "aprender inglés": [
+   {
+    "id": "o-cinco",
+    "busca": [
+     "distraerme",
+     "inercia"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "bano",
+     "espera",
+     "transporte",
+     "trabajo",
+     "otro",
+     "gimnasio"
+    ],
+    "tipo": "cuenta",
+    "min": 2,
+    "titulo": "cinco cosas en inglés",
+    "linea": "Dilas en voz baja y toca el círculo.",
+    "temasItems": [
+     [
+      "Algo que estás viendo.",
+      "Algo que has comido hoy.",
+      "Un verbo de lo que harás luego.",
+      "Cómo te sientes, sin decir «good».",
+      "Una frase entera con las cuatro."
+     ],
+     [
+      "Algo que llevas puesto.",
+      "Algo que oyes ahora.",
+      "Un trabajo que no harías nunca.",
+      "Una cosa que harás mañana.",
+      "Preséntate en una frase."
+     ]
+    ]
+   },
+   {
+    "id": "o-dia",
+    "busca": [
+     "evitar",
+     "distraerme"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "bano",
+     "espera",
+     "transporte",
+     "trabajo",
+     "otro"
+    ],
+    "tipo": "pasos",
+    "min": 2,
+    "titulo": "cuenta tu día en inglés",
+    "linea": "En voz baja y sin traducir en la cabeza.",
+    "pasos": [
+     {
+      "t": "This morning I…",
+      "s": 35
+     },
+     {
+      "t": "Right now I'm…",
+      "s": 35
+     },
+     {
+      "t": "Tonight I want to…",
+      "s": 35
+     }
+    ]
+   }
+  ],
+  "leer más": [
+   {
+    "id": "o-paginas",
+    "busca": [
+     "descansar",
+     "distraerme",
+     "evitar",
+     "inercia"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "transporte",
+     "espera",
+     "bano",
+     "otro"
+    ],
+    "tipo": "tiempo",
+    "min": 5,
+    "titulo": "tres páginas de tu libro",
+    "linea": "Ábrelo por donde lo dejaste.",
+    "durante": "El móvil, boca abajo. El libro, delante."
+   }
+  ],
+  "dormir mejor": [
+   {
+    "id": "o-noche",
+    "busca": [
+     "descansar",
+     "inercia",
+     "evitar"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "otro"
+    ],
+    "tipo": "tiempo",
+    "min": 5,
+    "titulo": "prepara la noche",
+    "linea": "Baja la luz, pon el despertador y deja el móvil cargando fuera.",
+    "durante": "Vuelve sin el móvil. Esa es la mitad del trabajo.",
+    "horas": "noche"
+   },
+   {
+    "id": "o-cuerpo",
+    "busca": [
+     "descansar"
+    ],
+    "sitios": [
+     "cama"
+    ],
+    "tipo": "pasos",
+    "min": 1,
+    "titulo": "baja el ritmo",
+    "linea": "Suelta el aire más despacio de lo que lo coges.",
+    "horas": "noche",
+    "pasos": [
+     {
+      "t": "Donde estés, afloja la barriga.",
+      "s": 15
+     },
+     {
+      "t": "Suelta el aire muy despacio, tres veces.",
+      "s": 25
+     },
+     {
+      "t": "Repasa lo mejor de hoy.",
+      "s": 20
+     }
+    ]
+   }
+  ],
+  "estar con los míos": [
+   {
+    "id": "o-mios",
+    "busca": [
+     "compania",
+     "distraerme",
+     "inercia",
+     "evitar"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "otro"
+    ],
+    "tipo": "guarda",
+    "min": 5,
+    "titulo": "cinco minutos con los tuyos",
+    "linea": "Acércate a quien tengas en casa y pregúntale por algo que te contó ayer.",
+    "durante": "El móvil se queda aquí.",
+    "listo": "lo dejo aquí"
+   },
+   {
+    "id": "o-mensaje",
+    "busca": [
+     "compania"
+    ],
+    "sitios": [
+     "espera",
+     "transporte",
+     "trabajo",
+     "bano"
+    ],
+    "tipo": "persona",
+    "min": 2,
+    "titulo": "escribe a uno de los tuyos",
+    "linea": "Algo que no sea un recado.",
+    "mensajes": [
+     "ya tengo ganas de llegar a casa.",
+     "¿qué hacemos juntos este finde?",
+     "me he acordado de ti. ¿cómo estás, de verdad?"
+    ]
+   }
+  ],
+  "sacar mi proyecto": [
+   {
+    "id": "o-proyecto",
+    "busca": [
+     "evitar",
+     "distraerme",
+     "inercia"
+    ],
+    "sitios": [
+     "sofa",
+     "trabajo",
+     "otro",
+     "espera",
+     "transporte"
+    ],
+    "tipo": "evito",
+    "min": 5,
+    "titulo": "el siguiente paso de tu proyecto",
+    "linea": "Uno tan pequeño que dé vergüenza no hacerlo.",
+    "pregunta": "¿en qué te has quedado?",
+    "ejemplo": "escribir la primera frase"
+   }
+  ],
+  "estudiar": [
+   {
+    "id": "o-explica",
+    "busca": [
+     "evitar",
+     "distraerme",
+     "inercia"
+    ],
+    "sitios": [
+     "cama",
+     "sofa",
+     "bano",
+     "espera",
+     "transporte",
+     "trabajo",
+     "otro"
+    ],
+    "tipo": "pasos",
+    "min": 2,
+    "titulo": "explícalo sin mirar",
+    "linea": "Como si se lo contaras a alguien de diez años.",
+    "pasos": [
+     {
+      "t": "Elige algo que hayas estudiado.",
+      "s": 15
+     },
+     {
+      "t": "Explícalo en voz baja, entero.",
+      "s": 60
+     },
+     {
+      "t": "¿Dónde te has atascado?",
+      "s": 20
+     },
+     {
+      "t": "Eso es lo que toca repasar.",
+      "s": 10
+     }
+    ]
+   }
+  ],
+  "salir a caminar": [
+   {
+    "id": "o-paseo",
+    "busca": [
+     "descansar",
+     "distraerme",
+     "evitar",
+     "inercia"
+    ],
+    "sitios": [
+     "sofa",
+     "trabajo",
+     "otro"
+    ],
+    "tipo": "tiempo",
+    "min": 10,
+    "titulo": "la vuelta a la manzana",
+    "linea": "Zapatillas, llaves y fuera.",
+    "durante": "Sin auriculares, por una vez.",
+    "horas": "dia"
+   }
+  ]
+ },
+ "objetivo_libre": [
+  {
+   "id": "empieza",
+   "busca": [
+    "distraerme",
+    "evitar",
+    "inercia"
+   ],
+   "sitios": [
+    "sofa",
+    "trabajo",
+    "otro"
+   ],
+   "tipo": "tiempo",
+   "min": 5,
+   "titulo": "cinco minutos de {bloque}",
+   "linea": "No hay que hacerlo bien. Hay que empezar.",
+   "durante": "Empieza por lo más fácil. A los cinco minutos decides si sigues."
+  },
+  {
+   "id": "planea",
+   "busca": [
+    "distraerme",
+    "evitar",
+    "inercia"
+   ],
+   "sitios": [
+    "cama",
+    "espera",
+    "transporte",
+    "bano"
+   ],
+   "tipo": "pasos",
+   "min": 1,
+   "titulo": "prepara tu próximo rato de {bloque}",
+   "linea": "Aquí no puedes hacerlo, pero sí dejarlo listo en la cabeza.",
+   "pasos": [
+    {
+     "t": "¿Qué es lo primero que harás?",
+     "s": 20
+    },
+    {
+     "t": "¿Qué necesitas tener a mano?",
+     "s": 20
+    },
+    {
+     "t": "¿A qué hora, exactamente?",
+     "s": 15
+    }
+   ]
+  }
+ ],
+ "ayuda": "¿Es algo más serio que el móvil? Habla con alguien ahora. En España, el 024 atiende gratis a cualquier hora si piensas en hacerte daño. En una emergencia, 112."
+}
