@@ -2,6 +2,8 @@
 // La lista de códigos está en los archivos del proyecto, nunca en este repositorio.
 // Para anular un código se borra su línea: el orden es el mismo que el de la lista.
 module.exports = {
+  // códigos que ven la app entera desde el primer día (quien lleva la app)
+  todo: ["a395879e9ea568522244adac265f0b7728f74332d17e02c8"],
   prueba: [
     "a395879e9ea568522244adac265f0b7728f74332d17e02c8",
     "94276af9a4361e4e29497dc10352bf5bf81fd0aebf77f95f",

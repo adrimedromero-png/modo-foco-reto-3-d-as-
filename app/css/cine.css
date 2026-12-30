@@ -267,3 +267,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--hueso)!important}
 .bonus li>p{margin:6px 0 0}.bonus blockquote{margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--borde);background:rgba(255,255,255,.05);font-size:15px;user-select:text;-webkit-user-select:text}.bonus li+li{margin-top:22px}
 .bonus>ul{padding-left:22px;margin:0}.bonus>ul li+li{margin-top:10px}.tool-heading~div>.btn{margin-top:14px}
 .email30 .acepta{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45}.email30 .acepta input{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--hueso)}.email30 .form-error{font-size:15px}
+
+/* el camino: la app se abre con el reto */
+.sin-nav .mobile-nav{display:none!important}
+.sin-nav .content{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.codigo{display:grid;gap:12px;width:100%;max-width:420px}.codigo label{display:grid;gap:8px;font-weight:600}.codigo input{width:100%;min-height:56px;font-size:18px;letter-spacing:.03em}
+.portada .nota a,.pagina .nota a{color:var(--hueso)}
+.pasos.grandes{display:grid;gap:14px;font-size:17px;line-height:1.45}
+.aviso-in,.tu-codigo{display:grid;gap:10px;justify-items:start;padding:18px;border:1px solid var(--linea);border-radius:18px;background:rgba(20,19,18,.55)}
+.tu-codigo small{color:var(--niebla);font-size:14px}.tu-codigo b{font:900 24px/1.1 "Inter Display",sans-serif;letter-spacing:-.01em}
+.novedad{display:grid;gap:10px;margin:14px 0 26px;padding:22px 20px;border-radius:22px;background:var(--hueso);color:var(--tinta)}
+.novedad small{font-weight:600;font-size:14px;opacity:.72}.novedad h2{font-size:28px;line-height:1.05;color:inherit}.novedad p{line-height:1.45}
+.novedad .acciones{margin-top:6px}.novedad .btn{border-color:rgba(20,19,18,.3);background:none;color:var(--tinta)}.novedad .btn.primary{background:var(--tinta);color:var(--hueso)}
+.treinta{display:grid;gap:16px;margin-top:10px}
+.fase30{display:grid;gap:6px}.fase30 small{color:var(--niebla);font-size:14px}.fase30 div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.fase30 a,.fase30 span{display:grid;place-items:center;aspect-ratio:1;border-radius:28%;background:rgba(243,241,236,.2);color:var(--hueso);font-weight:600;font-size:15px;text-decoration:none;font-variant-numeric:tabular-nums}
+.fase30 .luego{background:rgba(243,241,236,.07);color:var(--niebla);font-weight:400}.fase30 .on{background:var(--luz);color:var(--tinta)}.fase30 .medio{background:rgba(233,200,148,.45)}
+.fase30 .hoy{outline:2px solid var(--hueso);outline-offset:2px}
+.abre{list-style:none;padding:0;display:grid}.abre li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--linea);color:var(--niebla)}
+.abre li:first-child{border-top:0}.abre small{font-size:14px}.abre .ya{color:var(--hueso)}.abre a{color:inherit;font-weight:600;min-height:48px;display:flex;align-items:center}
+.vista b{min-width:4.6em;text-align:center}.vista svg{width:20px;height:20px}.vista [disabled]{opacity:.3}

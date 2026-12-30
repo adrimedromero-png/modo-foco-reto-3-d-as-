@@ -11,7 +11,7 @@
   R.render = function (quieto) {
     quieto = quieto === true;
     try {
-      var path = R.parse(), hit = busca(path), fn = hit.fn;
+      var path = R.parse(), hit = busca(path), otra = MF.C && MF.state && MF.data ? MF.C.pantalla(path) : null, fn = otra || hit.fn;
       R.current = path;
       var el = document.getElementById('view');
       if (!el || !fn) return;

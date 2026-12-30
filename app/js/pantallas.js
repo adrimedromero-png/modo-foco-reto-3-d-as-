@@ -53,7 +53,7 @@
     var vs = o.vals.map(function (x) { return x.v; }).filter(function (v) { return v != null; }), max = Math.max.apply(null, vs.concat([o.ref || 0, o.min || 60])) * 1.08, pico = Math.max.apply(null, vs.concat([0])), visto = false;
     return '<div class="cols ' + (o.cls || '') + '" style="--c:' + o.vals.length + '">' + (o.ref ? '<div class="ref" style="bottom:' + (o.ref / max * 100).toFixed(1) + '%"><span>' + esc(o.refTxt) + '</span></div>' : '') +
       o.vals.map(function (x) {
-        var tag = x.href ? 'a' : 'span', et = !visto && x.v != null && x.v === pico && o.etiqueta; if (et) visto = true;
+        var tag = x.href ? 'a' : 'span', et = !visto && x.v != null && x.v === pico && o.etiqueta && !(o.ref && Math.abs(pico - o.ref) / max < .16); if (et) visto = true;
         return '<' + tag + ' class="col ' + (x.on ? 'on' : '') + '" ' + (x.href ? 'href="' + x.href + '" ' : 'role="img" ') + 'aria-label="' + esc(x.titulo) + '" data-pista="' + esc(x.titulo) + '"><b style="height:' + (x.v == null ? 0 : Math.max(2, x.v / max * 100)).toFixed(1) + '%">' + (et ? '<em>' + esc(o.etiqueta(x.v)) + '</em>' : '') + '</b><small>' + esc(x.pie || '') + '</small></' + tag + '>';
       }).join('') + '</div>';
   }
@@ -68,9 +68,7 @@
   }
 
   /* ════════ primera vez ════════ */
-  P.bienvenida = function () {
-    return '<section class="portada"><h1>tú, otra vez <br>al ' + caja('mando.') + '</h1><p>Tu día a día con el móvil, para vivir hacia lo que quieres. Menos de diez minutos al día.</p><div class="acciones">' + a('empezar', '#/inicio', 'primary') + a('qué es modo foco', '#/descubre') + '</div><p class="nota">Sin cuentas. Todo se guarda solo en tu móvil.</p></section>';
-  };
+  P.bienvenida = function () { return MF.C.puerta(); };
   var ini = { paso: 0, abierto: null };
   var PASOS = ['objetivos', 'porque', 'apps', 'base', 'fin'];
   function pasoCab(i, n, atras) { return '<div class="paso-cab"><button type="button" class="redondo" data-d="' + atras + '" aria-label="atrás">' + ic('atras') + '</button><div class="avance" role="img" aria-label="paso ' + (i + 1) + ' de ' + n + '">' + Array.from({ length: n }, function (_, k) { return '<i class="' + (k <= i ? 'on' : '') + '"></i>'; }).join('') + '</div></div>'; }
@@ -95,7 +93,7 @@
       var an = null; try { an = JSON.parse(localStorage.getItem('mf_informe') || 'null'); } catch (e) {} if (st().base == null) st().base = an && an.min ? an.min : 240;
       h = '<h1>¿cuánto miras el móvil ' + caja('al día?') + '</h1><p>' + (an && an.min ? 'Este es tu número del analizador. Cámbialo si hace falta.' : 'Más o menos. Lo tienes en Ajustes, en Tiempo de uso.') + '</p>' + ruleta('base', st().base, 15, 1200, 'minutos') + '<p class="cuenta" data-cuenta>' + cuentaAno(st().base) + '</p>' + captura('base'); pie = btn('seguir', 'ini-sigue', 'primary');
     }
-    if (k === 'fin') { h = '<h1>este es tu año. <br>vamos a ' + caja('encenderlo.') + '</h1><p>Cada día que cumplas tu hueco, se enciende uno. Ninguno se apaga después.</p>' + P.ano().html; pie = btn('ir a mi primer día', 'ini-fin', 'primary') + btn('empezar por el reto gratis de 3 días', 'ini-reto'); }
+    if (k === 'fin') { h = '<h1>este es tu año. <br>vamos a ' + caja('encenderlo.') + '</h1><p>Cada día que cumplas tu hueco, se enciende uno. Ninguno se apaga después.</p>' + P.ano().html; pie = btn('ir a mi primer día', 'ini-fin', 'primary'); }
     return '<section class="paso-a-paso">' + pasoCab(ini.paso, PASOS.length, 'ini-atras') + '<div class="paso-c">' + h + '</div><div class="paso-pie acciones">' + pie + '</div></section>';
   };
   function cuentaAno(m) { return 'Son <b>' + Math.round(m * 365 / 1440) + ' días completos</b> cada año, día y noche. Es una estimación.'; }
@@ -108,15 +106,21 @@
   /* ════════ hoy ════════ */
   var salta = 0, eligeHora = false, extra = false;
   P.hoy = function () {
-    var s = D.hoy(), d = D.dia(s) || {}, m = D.momento(), act = D.huecoActual(s), hechos = D.huecos(s).filter(function (h) { return h.estado === 'hecho' || h.estado === 'medias'; }), prop = D.propuesta(s, salta), h1, p = '', acc = '';
-    if (!D.st().listo && !D.objetivos().length) {
-      h1 = 'hoy empieza por lo que ' + caja('quieres.'); p = 'Dime de uno a tres objetivos y cada mañana te propondré un hueco para uno.'; acc = a('elegir mis objetivos', '#/inicio', 'primary');
-    } else if (m === 'noche' && !d.cerrado) {
+    var s = D.hoy(), d = D.dia(s) || {}, m = D.momento(), act = D.huecoActual(s), h1, p = '', acc = '';
+    if (m === 'noche' && !d.cerrado && (D.st().listo || D.objetivos().length)) {
       h1 = '¿cómo ha ido tu ' + caja('día?'); p = 'Un minuto y lo cierras.'; acc = a('cerrar el día', '#/noche', 'primary') + (act ? boton_hecho() : '');
     } else if (d.cerrado) {
       var dec = D.decidido(s), man = D.propuesta(D.suma(s, 1)); h1 = dec ? 'hoy, ' + hm(dec) + ' para ' + caja('ti.') : 'mañana es otro ' + caja('día.'); p = man ? 'Mañana, ' + man.min + ' min de ' + esc(man.bloque) + '. Ya puedes soltar el móvil.' : 'Ya puedes soltar el móvil.';
+    } else { var hu = P.hueco(s); h1 = hu.h1; p = hu.p; acc = hu.acc; }
+    return '<div class="hoy"><header class="portada"><p class="fecha">' + D.larga(s) + '</p><h1>' + h1 + '</h1><p>' + p + '</p><div class="acciones">' + acc + '</div></header><div class="hoja">' + MF.C.novedad() + lineas(s, d) + (d.sueno == null && m !== 'noche' && !d.cerrado ? tramoSueno(d) : '') + tramoPantalla(s) + tramoConsejo(s) + tramoHabitos(s) + tramoObjetivos(s) + tramoCoach() + tramoAno() + '</div></div>';
+  };
+  /* el hueco del día: qué se propone y con qué botones */
+  P.hueco = function (s) {
+    var d = D.dia(s) || {}, act = D.huecoActual(s), hechos = D.huecos(s).filter(function (h) { return h.estado === 'hecho' || h.estado === 'medias'; }), prop = D.propuesta(s, salta), h1, p = '', acc = '';
+    if (!D.st().objetivos.length) {
+      h1 = 'hoy empieza por lo que ' + caja('quieres.'); p = 'Dime de uno a tres objetivos y cada mañana te propondré un hueco para uno.'; acc = a('elegir mis objetivos', D.st().base == null ? '#/inicio' : '#/mas/objetivos', 'primary');
     } else if (act) {
-      h1 = 'a las ' + esc(act.hora) + ', ' + caja(act.bloque + '.'); p = act.min + ' minutos. Cuando acabes, mantén pulsado y enciende tu día.'; acc = boton_hecho() + '<div class="cal">' + btn(ic('cal') + 'a mi calendario', 'ics') + a('a Google Calendar', esc(D.google(s, act)) + '" target="_blank" rel="noopener') + '</div>' + '<button type="button" class="suelto" data-d="hueco-quita">cambiar de plan</button>';
+      h1 = 'a las ' + esc(act.hora) + ', ' + caja(act.bloque + '.'); p = act.min + ' minutos. Cuando acabes, mantén pulsado y enciende tu día.'; acc = boton_hecho() + (MF.C.abre('calendario') ? '<div class="cal">' + btn(ic('cal') + 'a mi calendario', 'ics') + a('a Google Calendar', esc(D.google(s, act)) + '" target="_blank" rel="noopener') + '</div>' : '') + '<button type="button" class="suelto" data-d="hueco-quita">cambiar de plan</button>';
     } else if (hechos.length && !extra) {
       h1 = 'hoy ya has encendido tu ' + caja('día.'); p = hm(D.decidido(s)) + ' para ' + esc(hechos.map(function (h) { return h.bloque; }).filter(function (x, i, l) { return l.indexOf(x) === i; }).join(' y ')) + '.'; acc = prop ? btn('añadir otro hueco', 'hueco-extra') : '';
     } else if (d.hoyno && !extra) {
@@ -127,19 +131,23 @@
       acc = (eligeHora ? '<form class="en-linea" data-d-form="hora"><label><span class="oculto">hora</span><input type="time" name="hora" value="' + prop.hora + '" required></label><button class="btn primary" type="submit">a esta hora</button></form>' : btn('lo hago', 'hueco-si', 'primary') + btn('cambiar la hora', 'hueco-hora')) +
         '<div class="sueltos">' + (D.objetivos().length > 1 ? '<button type="button" class="suelto" data-d="hueco-otro">otro objetivo</button>' : '') + '<button type="button" class="suelto" data-d="hueco-no">hoy no</button></div>';
     } else { h1 = 'hoy decides ' + caja('tú.'); p = 'Tus objetivos están en pausa.'; acc = a('ver mis objetivos', '#/mas/objetivos'); }
-    return '<div class="hoy"><header class="portada"><p class="fecha">' + D.larga(s) + '</p><h1>' + h1 + '</h1><p>' + p + '</p><div class="acciones">' + acc + '</div></header><div class="hoja">' + lineas(s, d) + (d.sueno == null && m !== 'noche' && !d.cerrado ? sec('¿cómo has dormido?', escala('sueno', d.sueno, 'bien')) : '') + tramoPantalla(s) + tramoConsejo(s) + tramoHabitos(s) + tramoObjetivos(s) + tramoCoach() + tramoAno() + '</div></div>';
+    return { h1: h1, p: p, acc: acc };
   };
-  function boton_hecho() { return '<button type="button" class="btn primary manten" data-manten="hecho"><i></i><span>mantén pulsado: lo he hecho</span></button>'; }
+  P.manten = function (k, t) { return '<button type="button" class="btn primary manten" data-manten="' + k + '"><i></i><span>' + t + '</span></button>'; };
+  function boton_hecho() { return P.manten('hecho', 'mantén pulsado: lo he hecho'); }
+  function tramoSueno(d) { return sec('¿cómo has dormido?', escala('sueno', d.sueno, 'bien')); }
   function lineas(s, d) {
     var l = [], r3 = D.reto3(s), r30 = D.reto30(s), r7 = D.reto7(s), g = MF.state.reto30, ayer = D.suma(s, -1), da = D.dia(ayer);
-    if (g.started && g.unlocked && !r30 && MF.dayNumber(g.startDate, s) > 30) l.push(fila('#/reto30', 'reto de 30 días', 'tu sistema, después del reto'));
-    if (r30) l.push(fila('#/reto30', 'reto de 30 días, día ' + r30, esc(min1(MF.limpia((MF.data.retos.byDay[r30] || {}).titulo || 'ver la tarea')))));
+    var enReto = MF.C.fase() === 'reto', ult = Math.max.apply(null, [0].concat(Object.keys(g.registros || {}).map(Number)));
+    if (g.started && g.unlocked && !r30 && MF.dayNumber(g.startDate, s) > 30) l.push(fila('#/reto30', 'reto de 30 días', Number(g.day) >= 31 ? 'tu sistema, después del reto' : 'te falta ver tu mes y cerrarlo'));
+    if (enReto && r30 - ult >= 3) l.push(fila('#/mas/herramientas/plan', 'qué bien que hayas vuelto', 'no pasa nada por parar. sigues en el día ' + r30));
+    if (r30 && !enReto) l.push(fila('#/reto30', 'reto de 30 días, día ' + r30, esc(min1(MF.limpia((MF.data.retos.byDay[r30] || {}).titulo || 'ver la tarea')))));
     if (r3) l.push(fila('#/reto3/' + r3, 'reto de 3 días, día ' + r3, esc(min1(((MF.data.reto3.dias || [])[r3 - 1] || {}).resumen || 'ver la tarea'))));
     if (r7 && r7.activo) l.push(fila('#/reto7', esc(r7.titulo) + ', día ' + r7.n, esc(r7.def.dias[r7.n - 1])));
     if (st().compromiso && st().compromiso.semana === D.lunes(s)) l.push('<p class="fila fija"><span class="fila-t"><b>tu compromiso de esta semana</b><small>' + esc(st().compromiso.texto) + '</small></span></p>');
     (st().notas || []).filter(function (x) { return x.f < s; }).forEach(function (x) { l.push('<div class="fila"><span class="fila-t"><b>' + esc(x.t) + '</b><small>Lo soltaste con el SOS. Hazlo hoy o déjalo ir.</small></span><button type="button" class="btn small" data-d="nota-fuera" data-v="' + esc(x.id) + '">listo</button></div>'); });
     if (primerDia() < ayer && !(da && da.cerrado) && st().ayerVisto !== ayer) l.push('<div class="fila"><a class="fila-t" href="#/noche/' + ayer + '"><b>¿apuntamos lo de ayer?</b><small>Si no, no pasa nada.</small></a><button type="button" class="redondo" data-d="ayer-no" aria-label="cerrar aviso">' + ic('cerrar') + '</button></div>');
-    if (D.fecha(s).getDay() === 0 && d.cerrado) l.push(fila('#/semana', 'tu semana está lista', 'mírala en un minuto'));
+    if (D.fecha(s).getDay() === 0 && d.cerrado && MF.C.abre('semana')) l.push(fila('#/semana', 'tu semana está lista', 'mírala en un minuto'));
     return l.length ? '<section class="tramo filas">' + l.join('') + '</section>' : '';
   }
   function tramoPantalla(s) {
@@ -147,7 +155,7 @@
     var frase = v != null ? '<p class="cifra"><strong>' + hm(v) + '</strong> hoy' + (d.uso.origen === 'captura' ? ', leído de tu captura' : '') + '</p>' : med != null ? '<p class="cifra"><strong>' + hm(med) + '</strong> al día, de media</p>' : '<p>Apúntalo hoy y empezaremos a ver tu evolución.</p>';
     var ap = D.aperturas(s), cuenta = {}; ap.forEach(function (x) { cuenta[x.app] = (cuenta[x.app] || 0) + 1; });
     return sec('tu tiempo de pantalla', frase + (dif ? '<p class="sub">' + hm(Math.abs(dif)) + (dif > 0 ? ' menos que al empezar.' : ' más que al empezar.') + ' Estimación con lo que apuntas.</p>' : '') + (med != null ? colsPantalla(sem, true) : '') + (ap.length ? '<p class="sub">' + D.orden(cuenta).map(function (x) { return esc(D.nombreApp(x.id)) + ', ' + x.n + (x.n === 1 ? ' vez' : ' veces'); }).join(' · ') + '</p>' : '') +
-      '<div class="acciones">' + a(v == null ? 'apuntar lo de hoy' : 'cambiarlo', '#/uso') + '<a class="suelto" href="#/semana">ver el análisis</a></div>');
+      '<div class="acciones">' + a(v == null ? 'apuntar lo de hoy' : 'cambiarlo', '#/uso') + (MF.C.abre('semana') ? '<a class="suelto" href="#/semana">ver el análisis</a>' : '') + '</div>');
   }
   function tramoConsejo(s) { var r = D.recomienda(s); return r ? sec('para hoy', '<p class="consejo">' + esc(r.texto) + '</p><p class="sub">Por qué: ' + esc(min1(r.porque)) + '</p>', 'aparte') : ''; }
   function tramoHabitos(s) {
@@ -161,15 +169,21 @@
     return sec('tus objetivos esta semana', barras(os.map(function (o) { return { t: o.nombre, v: D.semanaDe(o.id, s), cls: 'luz' }; }), hm) + '<a class="suelto" href="#/mas/objetivos">cambiar mis objetivos</a>');
   }
   function tramoCoach() { return '<section class="tramo filas">' + fila('#/coach', 'tu coach', 'con inteligencia artificial. aún no está activo') + '</section>'; }
-  function tramoAno() { var x = P.ano(); return sec(x.n ? x.n + (x.n === 1 ? ' día encendido' : ' días encendidos') : 'tu año, por encender', x.html + '<p class="sub">Un día se enciende cuando cumples tu hueco. No se apaga nunca.</p>'); }
+  function tramoAno() { var x = P.ano(); return sec(x.n ? x.n + (x.n === 1 ? ' día encendido' : ' días encendidos') : 'tu año, por encender', x.html + '<p class="sub">Un día se enciende cuando cumples tu hueco o tu reto. No se apaga nunca.</p>'); }
+
+  P.lineas = lineas; P.fila = fila;
+  P.tramos = { sueno: tramoSueno, pantalla: tramoPantalla, consejo: tramoConsejo, habitos: tramoHabitos, objetivos: tramoObjetivos };
 
   /* ── encender el día ── */
   P.enciende = function (s, estado) {
-    var h = D.huecoActual(s); if (h) h.estado = estado || 'hecho'; extra = false; MF.save();
-    var x = P.ano(true), c = document.createElement('div'); c.className = 'encendido'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'enc-t');
-    c.innerHTML = '<div class="destello"></div><div class="enc-c"><h2 id="enc-t">un día más, ' + '<span class="caja">encendido.</span></h2><p>' + hm(h ? h.min : 0) + ' de ' + esc(h ? h.bloque : '') + '. ' + (x.n === 1 ? 'El primero de tu año.' : 'Ya son ' + x.n + '.') + '</p>' + x.html + btn('seguir con mi día', 'enc-cierra', 'primary') + '</div>';
-    document.body.appendChild(c); refresca(); atrapa(c);
+    var h = D.huecoActual(s); if (h) h.estado = estado || 'hecho'; extra = false; MF.save(); prende(hm(h ? h.min : 0) + ' de ' + esc(h ? h.bloque : '') + '.');
   };
+  P.enciendeReto = function (s) { marcaReto(s, '30', 'si'); MF.save(); prende('Día ' + D.reto30(s) + ' del reto, hecho.'); };
+  function prende(txt) {
+    var x = P.ano(true), c = document.createElement('div'); c.className = 'encendido'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'enc-t');
+    c.innerHTML = '<div class="destello"></div><div class="enc-c"><h2 id="enc-t">un día más, ' + '<span class="caja">encendido.</span></h2><p>' + txt + ' ' + (x.n === 1 ? 'El primero de tu año.' : 'Ya son ' + x.n + '.') + '</p>' + x.html + btn('seguir con mi día', 'enc-cierra', 'primary') + '</div>';
+    document.body.appendChild(c); refresca(); atrapa(c);
+  }
 
   /* ════════ tu uso: a mano o con captura ════════ */
   function formUso(s) {
@@ -187,7 +201,12 @@
 
   /* ════════ la noche ════════ */
   var noche = { paso: 0, dia: '' };
-  function pasosNoche(s) { var p = ['uso']; if (D.objetivos().length || D.huecos(s).length) p.push('hueco'); p.push('acercado', 'sentir', 'momentos'); if (D.reto3(s) || D.reto30(s) || (D.reto7(s) || {}).activo) p.push('reto'); p.push('cierre'); return p; }
+  function pasosNoche(s) {
+    var reto = D.reto3(s) || D.reto30(s) || (D.reto7(s) || {}).activo, C1 = MF.C;
+    // durante el reto, primero el reto, y las preguntas nuevas llegan con su parte de la app
+    if (C1.fase() === 'reto') return [reto ? 'reto' : '', 'uso', C1.abre('hueco') && (D.objetivos().length || D.huecos(s).length) ? 'hueco' : '', C1.abre('hueco') ? 'acercado' : '', C1.abre('descanso') ? 'sentir' : '', 'momentos', 'cierre'].filter(Boolean);
+    var p = ['uso']; if (D.objetivos().length || D.huecos(s).length) p.push('hueco'); p.push('acercado', 'sentir', 'momentos'); if (reto) p.push('reto'); p.push('cierre'); return p;
+  }
   function opciones(l, v, act, k) { return '<div class="opciones">' + l.map(function (x) { return '<button type="button" class="opcion" aria-pressed="' + (v === x[0]) + '" data-d="' + act + '" data-k="' + (k || '') + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
   var SI = [['si', 'sí'], ['a_medias', 'a medias'], ['no', 'no']];
   P.noche = function (r) {
@@ -210,6 +229,7 @@
     return h;
   }
   function cierre(s) {
+    if (MF.C.fase() === 'reto' && D.reto30(s)) return MF.C.cierre(s);
     var dec = D.decidido(s), vig = D.vigilado(s), tot = D.pantalla(s), base = vig != null ? vig : tot, d = D.dia(s), man = D.propuesta(D.suma(s, 1)), pod = base ? D.podrias(base) : '', mom = (d.momentos || [])[0], alt = mom ? D.alternativa(mom, s) : '', plan = (d.reto30Mal ? '<a class="suelto" href="#/mas/herramientas/plan">abrir el plan para días malos</a>' : '');
     var h = '<h1>' + (dec ? hm(dec) + ' para ' + caja('ti.') : 'día ' + caja('cerrado.')) + '</h1>';
     h += dec ? '<p>Eso ya es tuyo.</p>' : '<p>Apuntarlo también es parte. Mañana hay otro hueco.</p>';
@@ -259,7 +279,7 @@
     var bs = [['sueno', 'descanso', 5], ['animo', 'ánimo', 5], ['energia', 'energía', 5], ['actividad', 'actividad', 60]].filter(function (x) { return r[x[0]].length; });
     if (bs.length) h += sec('cómo has estado', '<div class="bienestar">' + bs.map(function (x) { var m1 = D.media(r[x[0]]); return '<div><p><b>' + x[1] + '</b><span>' + (x[0] === 'actividad' ? hm(m1) + ' al día' : D.dec(m1) + ' de 5') + '</span></p>' + columnas({ cls: 'mini', min: x[2] * 0.92, vals: dias.map(function (s) { var v = (D.dia(s) || {})[x[0]]; return { v: v == null ? null : Math.min(v, x[2]), pie: '', titulo: D.larga(s) + ': ' + (v == null ? 'sin apuntar' : x[0] === 'actividad' ? hm(v) : C().escalas[x[0]][v - 1]) }; }) }) + '</div>'; }).join('') + '</div>' + (D.orden(r.sentir).length ? '<p class="sub">Lo que más te has sentido: ' + esc(D.orden(r.sentir).slice(0, 3).map(function (x) { return x.id; }).join(', ')) + '.</p>' : '') + (r.acercado.si + r.acercado.poco + r.acercado.no ? '<p class="sub">El móvil te acercó a lo que quieres ' + r.acercado.si + ' de ' + (r.acercado.si + r.acercado.poco + r.acercado.no) + ' días.</p>' : ''));
     // patrones
-    var pt = D.patrones(actual ? hoy : fin); h += sec('lo que dicen tus datos', pt.length ? '<ul class="patrones">' + pt.map(function (p) { return '<li>' + esc(p.texto) + '</li>'; }).join('') + '</ul><p class="sub">De tus últimas ocho semanas. Que coincidan no quiere decir que una cosa cause la otra.</p>' : '<p>Con una o dos semanas apuntadas empezarán a verse tus patrones: qué día pesa más, cómo te afecta dormir mal, a qué hora se te va.</p>', 'aparte');
+    var pt = D.patrones(actual ? hoy : fin); if (MF.C.abre('patrones')) h += sec('lo que dicen tus datos', pt.length ? '<ul class="patrones">' + pt.map(function (p) { return '<li>' + esc(p.texto) + '</li>'; }).join('') + '</ul><p class="sub">De tus últimas ocho semanas. Que coincidan no quiere decir que una cosa cause la otra.</p>' : '<p>Con una o dos semanas apuntadas empezarán a verse tus patrones: qué día pesa más, cómo te afecta dormir mal, a qué hora se te va.</p>', 'aparte');
     if (!mes && actual) { var mj = D.mejoras(D.resumen(D.rango(D.suma(hoy, -6), 7)), hoy), co = st().compromiso, el = co && co.semana === D.lunes(hoy) ? co.texto : ''; if (mj.length) h += sec('una mejora, solo una', '<div class="opciones">' + mj.map(function (t) { return '<button type="button" class="opcion texto" aria-pressed="' + (t === el) + '" data-d="compromiso" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div><p class="sub">La que elijas te acompaña en Hoy hasta el domingo.</p>'); }
     var ra = D.racha(); h += '<p class="nota">' + r.cerrados + (r.cerrados === 1 ? ' noche apuntada' : ' noches apuntadas') + ' ' + que + (r.sos ? ' · paraste a tiempo con SOS ' + r.sos + (r.sos === 1 ? ' vez' : ' veces') + (P.sosMejor && P.sosMejor() ? ', y lo que mejor te funciona es «' + esc(P.sosMejor().titulo) + '»' : '') : '') + ' · seguidas: ' + ra.ahora + ', mejor: ' + ra.mejor + '</p>';
     return h + '<div class="acciones">' + btn('crear mi tarjeta para compartir', 'tarjeta', '', 'data-v="' + Math.round(r.decidido) + '" data-n="' + r.encendidos + '" data-q="' + (mes ? 'mi mes' : 'mi semana') + '"') + '</div><p class="nota" data-card-error role="status"></p>';
@@ -274,11 +294,11 @@
   P.retos = function () {
     var r3 = MF.state.reto3, r30 = MF.state.reto30, n3 = r3.started ? MF.dayNumber(r3.startDate) : 0, n30 = r30.started ? MF.dayNumber(r30.startDate) : 0, r7 = D.reto7(D.hoy()), ev = st().evaluaciones, ul = ev[ev.length - 1], sug = D.sugerido7(), antes = MF.todayISO() < window.MF_CONFIG.FECHA_LANZAMIENTO;
     return '<div class="pagina retos"><h1>una temporada, un ' + caja('cambio.') + '</h1><p>Un reto dura unos días. Tu día a día sigue en Hoy.</p>' +
-      foto('#/reto3', 'manos-h', 'reto de 3 días', !r3.started ? 'gratis. mira, pausa, cambia' : n3 > 3 || (r3.registros[3] || {}).tarea ? 'terminado' : 'día ' + n3 + ' de 3') +
+      (r3.started ? foto('#/reto3', 'manos-h', 'reto de 3 días', n3 > 3 || (r3.registros[3] || {}).tarea ? 'terminado' : 'día ' + n3 + ' de 3') : '') +
       foto('#/reto30', 'horizonte-h', 'reto de 30 días', !MF.acceso.abierto() ? (antes ? 'se abre el 7 de enero' : 'se abre con tu código') : !r30.started ? 'prepara tu día 1' : n30 > 30 ? 'terminado. este es tu sistema' : 'día ' + n30 + ' de 30', 'alta' + (r30.unlocked ? '' : ' cerrado')) +
       sec('siete días para una sola cosa', (r7 ? '<div class="filas">' + fila('#/reto7', esc(r7.titulo), r7.activo ? 'día ' + r7.n + ' de 7' : 'terminado. mira cómo ha ido') + '</div>' : sug ? '<p>Para ti, ahora: <b>' + esc(D.tit7(sug.def)) + '</b>. ' + esc(sug.porque) + '</p>' + a('verlo', '#/reto7/' + sug.def.id, 'primary') : '') + '<div class="filas">' + C().retos7.filter(function (x) { return !r7 || x.id !== r7.def.id; }).map(function (x) { return fila('#/reto7/' + x.id, esc(D.tit7(x)), esc(x.para)); }).join('') + '</div>') +
       sec('¿cómo estoy?', (ul ? '<p>La última vez, el ' + D.corta(ul.fecha) + ': <b>' + nota(ul.r) + ' de 30</b>' + (ev.length > 1 ? '. La primera, ' + nota(ev[0].r) + '.' : '.') + '</p>' : '<p>Seis frases para saber de dónde sales. Repítelo cada dos semanas.</p>') + a(ul ? 'repetirlo' : 'hacer la evaluación', '#/evaluacion')) +
-      '<section class="tramo filas">' + fila('#/mas/progreso', 'tu avance en los retos', 'días hechos y tiempo recuperado') + '</section></div>';
+      '<section class="tramo filas">' + fila(r30.started ? '#/progreso30' : '#/mas/progreso', 'tu avance en los retos', 'días hechos y tiempo recuperado') + '</section></div>';
   };
   function nota(r) { return r.reduce(function (x, y) { return x + y; }, 0); }
   P.reto7 = function (r) {
@@ -298,12 +318,22 @@
 
   /* ════════ más ════════ */
   P.mas = function () {
+    if (MF.C.fase() === 'reto') return masReto();
     return '<div class="pagina"><h1>todo lo ' + caja('demás.') + '</h1>' +
+      (MF.state.reto30.todo ? sec('solo para ti', '<div class="filas"><a class="fila" href="/app?dia=1"><span class="fila-t"><b>ver la app como un cliente</b><small>elige el día y mira qué tiene abierto. no toca tus datos</small></span>' + ic('ir') + '</a></div>') : '') +
       sec('tu plan', '<div class="filas">' + fila('#/mas/objetivos', 'tus objetivos', esc(D.objetivos().map(function (o) { return o.nombre; }).join(', ')) || 'elige de uno a tres') + fila('#/mas/habitos', 'tus hábitos', st().habitos.length ? st().habitos.length + ' en marcha' : 'gestos pequeños que repetir') + fila('#/mas/apps', 'las apps que vigilas', esc(st().apps.map(D.nombreApp).join(', ')) || 'elige hasta cinco') + '</div>') +
       sec('tu ayuda', '<div class="filas">' + fila('#/coach', 'tu coach', 'aún no está activo') + fila('#/mas/herramientas', 'tus alternativas y herramientas', 'qué hacer en vez de coger el móvil') + fila('#/mas/herramientas/plan', 'plan para días malos', 'cuando todo se tuerce') + '</div>') +
       sec('conexiones', '<div class="filas">' + fila('#/mas/conexiones', 'qué se conecta con la app', 'captura, calendario, atajo y Apple Health') + '</div>') +
       sec('modo foco', '<div class="filas">' + fila('#/mas/guia', 'cómo usar la app', 'para empezar desde cero') + fila('#/descubre', 'qué es y cómo funciona', '') + fila('#/mas/camino', 'lo que viene', 'hacia dónde va la app, y los planes') + fila('#/mas/ajustes', 'ajustes', 'tus datos, privacidad, instalar y ayuda') + '</div>') + '</div>';
   };
+  /* durante el reto, Más solo enseña lo que ya se ha abierto */
+  function masReto() {
+    var f = function (id, href, t, sub) { return MF.C.abre(id) ? fila(href, t, sub) : ''; };
+    return '<div class="pagina"><h1>lo que ya ' + caja('tienes.') + '</h1><p>Irá creciendo con el reto.</p><section class="tramo filas">' +
+      f('hueco', '#/mas/objetivos', 'tus objetivos', esc(D.objetivos().map(function (o) { return o.nombre; }).join(', ')) || 'elige de uno a tres') + f('habitos', '#/mas/habitos', 'tus hábitos', st().habitos.length ? st().habitos.length + ' en marcha' : 'los tres de tu rutina de mañana') +
+      f('horas', '#/mas/apps', 'las apps que vigilas', esc(st().apps.map(D.nombreApp).join(', ')) || 'elige hasta cinco') + f('fondo', '#/mas/herramientas', 'tus herramientas', MF.C.abre('alternativas') ? 'tus alternativas y tu fondo de pantalla' : 'tu fondo de pantalla') +
+      fila('#/mas/herramientas/plan', 'plan para días malos', 'cuando todo se tuerce') + '</section><section class="tramo filas">' + fila('#/descubre/funciona', 'cómo funciona el reto', '') + fila('#/mas/ajustes', 'ajustes', 'tus datos, privacidad, instalar y ayuda') + '</section></div>';
+  }
   P.objetivos = function () { return '<div class="pagina"><h1>tus ' + caja('objetivos.') + '</h1><p>Hasta tres a la vez. Lo que ya has hecho no se borra si los cambias.</p>' + listaObjetivos() + masObjetivos() + '</div>'; };
   P.habitos = function () {
     var ya = st().habitos.map(function (h) { return h.nombre; });
@@ -356,7 +386,6 @@
     'ini-sigue': function () { ini.paso++; ini.abierto = null; MF.save(); MF.router.render(); },
     'ini-atras': function () { if (!ini.paso) return go(MF.state.welcomeSeen ? '#/hoy' : '#/bienvenida'); ini.paso--; ini.abierto = null; MF.router.render(); },
     'ini-fin': function () { st().listo = true; MF.state.welcomeSeen = true; D.edita(D.hoy()); ini.paso = 0; MF.save(); go('#/hoy'); },
-    'ini-reto': function () { A['ini-fin'](); go('#/reto3'); },
     'obj-ejemplo': function (e) { var o = C().objetivos.find(function (x) { return x.nombre === e.dataset.v; }); st().objetivos.push(Object.assign({ id: nuevoId() }, o)); guarda(); },
     'obj-nuevo': function () { ini.abierto = 'nuevo'; refresca(); }, 'obj-edita': function (e) { ini.abierto = e.dataset.v; refresca(); }, 'obj-cancela': function () { ini.abierto = null; refresca(); },
     'obj-quita': function (e) { st().objetivos = st().objetivos.filter(function (o) { return o.id !== e.dataset.v; }); guarda(); },
@@ -381,7 +410,7 @@
     'r7-empieza': function (e) { var a7 = D.reto7(D.hoy()); if (a7 && a7.activo && !window.confirm('Vas a dejar «' + a7.titulo + '». ¿Empezamos este?')) return; archiva7(); st().reto7 = { id: e.dataset.v, inicio: D.hoy(), dias: {} }; MF.save(); go('#/reto7'); },
     'r7-fin': function () { archiva7(); st().reto7 = null; MF.save(); go('#/retos'); },
     eval: function (e) { evalR[+e.dataset.i] = +e.dataset.v; refresca(); }, 'eval-guarda': function () { var l = st().evaluaciones, s = D.hoy(); if (l.length && l[l.length - 1].fecha === s) l.pop(); l.push({ fecha: s, r: evalR.slice(0, 6) }); evalR = []; MF.save(); MF.router.render(); },
-    copia: function (e) { var ok = function () { MF.ui.toast('enlace copiado'); }, no = function () { window.prompt('Copia este enlace:', e.dataset.v); }; if (navigator.clipboard) navigator.clipboard.writeText(e.dataset.v).then(ok, no); else no(); },
+    copia: function (e) { var ok = function () { MF.ui.toast(e.dataset.que || 'enlace copiado'); }, no = function () { window.prompt('Copia este enlace:', e.dataset.v); }; if (navigator.clipboard) navigator.clipboard.writeText(e.dataset.v).then(ok, no); else no(); },
     'pausa-prueba': function () { var d = D.edita(D.hoy()), l = (d.aperturas || []).slice(); P.pausa(st().apps[0] || 'tiktok'); d.aperturas = l; P.prueba = true; MF.save(); },
     para: function (e) {
       var v = e.dataset.v, l = D.edita(D.hoy()).aperturas || [], u = l[l.length - 1]; if (u && !P.prueba) { u.para = v; MF.save(); } P.prueba = false;
@@ -404,13 +433,14 @@
 
   /* mantener pulsado para encender el día (con teclado o lector de pantalla basta con activar) */
   var pulsa = 0;
+  function lumbre(k) { if (k === 'reto') P.enciendeReto(D.hoy()); else P.enciende(D.hoy()); }
   function suelta() { clearTimeout(pulsa); pulsa = 0; document.querySelectorAll('.manten.va').forEach(function (x) { x.classList.remove('va'); }); }
-  document.addEventListener('pointerdown', function (e) { var b = e.target.closest('[data-manten]'); if (!b || e.button) return; b.classList.add('va'); b.dataset.t = Date.now(); pulsa = setTimeout(function () { suelta(); P.enciende(D.hoy()); }, reduce ? 350 : 900); });
+  document.addEventListener('pointerdown', function (e) { var b = e.target.closest('[data-manten]'); if (!b || e.button) return; b.classList.add('va'); b.dataset.t = Date.now(); var k = b.dataset.manten; pulsa = setTimeout(function () { suelta(); lumbre(k); }, reduce ? 350 : 900); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { document.addEventListener(t, function () { if (pulsa) { suelta(); MF.ui.toast('mantén pulsado un segundo'); } }); });
   document.addEventListener('contextmenu', function (e) { if (e.target.closest('[data-manten]')) e.preventDefault(); });
 
   document.addEventListener('click', function (e) {
-    var m = e.target.closest('[data-manten]'); if (m && e.detail === 0 && !pulsa) return P.enciende(D.hoy());
+    var m = e.target.closest('[data-manten]'); if (m && e.detail === 0 && !pulsa) return lumbre(m.dataset.manten);
     var c = e.target.closest('[data-d]'); if (c && A[c.dataset.d]) { e.preventDefault(); A[c.dataset.d](c); }
   });
   document.addEventListener('submit', function (e) {
@@ -451,9 +481,11 @@
   P.arranca = function () {
     var q = new URLSearchParams(location.search), limpia = false;
     if (q.has('ejemplo')) { MF.demo = true; if (MF.horaPrueba == null) MF.horaPrueba = 8; D.ejemplo(); pintaEjemplo(); if (!location.hash) location.hash = '#/hoy'; return; }
-    D.arranca();
+    D.arranca(); MF.C.siembra();
+    if (q.has('dia') && MF.C.vista(q.get('dia'))) { history.replaceState(null, '', location.pathname + '#/hoy'); return; }
+    if (q.has('dia')) { q.delete('dia'); limpia = true; }
     if (q.has('noche')) { location.hash = '#/noche'; limpia = true; }
-    if (q.has('reto') && !MF.state.reto3.started) { location.hash = '#/reto3'; limpia = true; }
+    if (q.has('reto') && !MF.state.reto3.started && MF.C.fase() === 'fuera') { location.replace('/'); return; }
     if (q.has('abre')) { var id = D.idApp(q.get('abre').slice(0, 28)); if (id) P.pendiente = id; limpia = true; }
     if (limpia) { ['noche', 'reto', 'abre'].forEach(function (k) { q.delete(k); }); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + (location.hash || '#/hoy')); }
   };

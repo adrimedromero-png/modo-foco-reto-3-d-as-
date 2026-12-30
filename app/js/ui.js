@@ -26,13 +26,15 @@
   MF.ui = {
     paths: paths,
     updateNav: function (path) {
-      var r = path.replace('#/', '').split('/')[0], raiz = ['hoy', 'semana', 'retos', 'mas'], plano = r === 'bienvenida' || r === 'inicio' || r === 'noche';
+      var r = path.replace('#/', '').split('/')[0], raiz = ['hoy', 'semana', 'retos', 'mas'], fase = MF.C && MF.data ? MF.C.fase() : 'todo', reto = fase === 'reto', dentroDe = r === 'reto3' || r === 'descubre' || path === '#/mas/ajustes', puerta = fase === 'fuera' && !dentroDe && r !== 'instalar' && r !== 'codigo', plano = puerta || r === 'inicio' || (r === 'noche' && fase !== 'guia');
+      if (MF.C && MF.data) MF.C.barra();
       var selected = raiz.indexOf(r) >= 0 ? r : /^(reto|evaluacion)/.test(r) ? 'retos' : r === 'uso' || r === 'coach' ? 'hoy' : r === 'progreso' ? 'semana' : 'mas';
+      if (reto && (r === 'progreso30' || r === 'reto30' || path === '#/mas/ajustes' && !MF.C.abre('semana'))) selected = 'progreso'; else if (r === 'progreso30') selected = 'retos';
       document.body.classList.toggle('sin-barra', plano);
       // botón atrás en las pantallas de dentro
-      var at = document.querySelector('.atras-cab'), dentro = !plano && path !== '#/hoy' && path !== '#/retos' && path !== '#/mas' && r !== 'semana', p = path.split('/');
-      if (at) { at.hidden = !dentro; at.setAttribute('href', r === 'uso' || r === 'coach' ? '#/hoy' : r === 'mas' && p.length > 3 ? '#/mas/herramientas' : r === 'mas' || r === 'descubre' ? '#/mas' : /^reto(3|30)$/.test(r) && p.length > 2 ? '#/' + r : '#/retos'); }
-      if (MF.P) MF.P.escena(path);
+      var at = document.querySelector('.atras-cab'), dentro = !plano && path !== '#/hoy' && path !== '#/retos' && path !== '#/mas' && r !== 'semana' && !(reto && r === 'progreso30') && !(fase === 'guia' && !dentroDe && r !== 'instalar'), p = path.split('/');
+      if (at) { at.hidden = !dentro; at.setAttribute('href', fase === 'fuera' || fase === 'guia' || r === 'uso' || r === 'coach' ? '#/hoy' : reto && (r === 'reto30' || !MF.C.abre('semana')) ? '#/progreso30' : r === 'instalar' ? '#/mas/ajustes' : r === 'mas' && p.length > 3 ? '#/mas/herramientas' : r === 'mas' || r === 'descubre' ? '#/mas' : /^reto(3|30)$/.test(r) && p.length > 2 ? '#/' + r : '#/retos'); }
+      if (MF.P) MF.P.escena(puerta ? '#/bienvenida' : path);
       document.querySelectorAll('.primary-nav a').forEach(function (a) {
         if (a.dataset.tab === selected) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
