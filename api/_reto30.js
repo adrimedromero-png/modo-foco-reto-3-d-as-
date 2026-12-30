@@ -118,20 +118,20 @@ module.exports = {
         "dia": 5,
         "semana": 1,
         "fase": "consciencia",
-        "titulo": "mira tu número real",
+        "titulo": "encuentra tu hora punta",
         "pasos": [
-          "Entra en los ajustes de tiempo de uso de tu móvil.",
-          "Mira cuánto usaste ayer y tus tres apps más usadas.",
-          "Anótalo sin dramatizar."
+          "Entra en Tiempo de uso y mira el gráfico de ayer por horas.",
+          "Busca la barra más alta. ¿Dónde estabas? ¿Qué querías en ese momento?",
+          "Mañana, a esa hora, ten otra cosa preparada."
         ],
-        "por_que": "Tu estimación y la realidad casi nunca coinciden. El dato real es tu punto de partida.",
+        "por_que": "Casi nadie mira el móvil igual todo el día: hay una hora en la que se te va más. Si sabes cuál es, puedes llegar antes que ella.",
         "autor": "",
         "fuente": "",
-        "alternativa": "Si no encuentras la pantalla, mira al menos cuál es tu app más usada.",
+        "alternativa": "Si no encuentras el gráfico, piensa en ayer y elige la hora en la que más lo tuviste en la mano.",
         "momento_clave": 10,
         "herramienta": "escribir",
         "estado": "borrador",
-        "pregunta": "¿te sorprendió tu número?"
+        "pregunta": "¿cuál es tu hora punta?"
       },
       {
         "dia": 6,
@@ -194,20 +194,20 @@ module.exports = {
         "dia": 9,
         "semana": 2,
         "fase": "friccion",
-        "titulo": "esconde las redes",
+        "titulo": "una pantalla limpia",
         "pasos": [
-          "Mantén pulsada tu app de redes más usada.",
-          "Quítala de la pantalla de inicio (sigue en el móvil, no se borra).",
-          "Para abrirla tendrás que buscarla a propósito."
+          "Quita de la pantalla de inicio todas las redes, no solo una. No se borran: siguen en el móvil.",
+          "Deja solo lo que usas a propósito: teléfono, mapas, música, notas.",
+          "Pon un fondo liso y sencillo. Si quieres, el tuyo de Modo Foco, que está en Herramientas."
         ],
-        "por_que": "Lo que está a un toque se abre sin pensar. Un paso más de fricción rompe el automatismo.",
+        "por_que": "Lo que está a un toque se abre sin pensar. Si tienes que buscarlo, te da tiempo a decidir.",
         "autor": "",
         "fuente": "",
-        "alternativa": "Si no quieres quitarla, al menos muévela a la última pantalla.",
+        "alternativa": "Si quitarlas todas es mucho, empieza por la que más abres.",
         "momento_clave": null,
         "herramienta": "ajuste",
         "estado": "borrador",
-        "pregunta": "¿la has buscado hoy a propósito?"
+        "pregunta": "¿cuántas veces has ido a buscar una red a propósito?"
       },
       {
         "dia": 10,
@@ -236,9 +236,10 @@ module.exports = {
         "pasos": [
           "Activa la escala de grises en tu móvil durante medio día.",
           "Fíjate si te apetece menos abrir las apps.",
-          "Al final del día, decide si lo mantienes."
+          "Para la noche, prueba en rojo. En iPhone: Ajustes, Accesibilidad, Pantalla y tamaño del texto, Filtros de color, Tinte de color.",
+          "Al final del día, decide si te quedas con alguno."
         ],
-        "por_que": "El color está pensado para engancharte. En gris, el móvil pierde buena parte de su chispa.",
+        "por_que": "Los colores vivos llaman la atención. En gris, el móvil es solo una herramienta.",
         "autor": "",
         "fuente": "",
         "alternativa": "Si medio día es mucho, pruébalo un par de horas.",
@@ -255,6 +256,7 @@ module.exports = {
         "pasos": [
           "Esta noche carga el móvil fuera del dormitorio.",
           "Usa un despertador normal si lo necesitas.",
+          "Pon un horario de sueño. En iPhone, en la app Salud, apartado Sueño: hora de acostarte, hora de levantarte y un rato antes para ir bajando.",
           "Mira cómo cambian tu noche y tu mañana."
         ],
         "por_que": "Si el móvil no duerme contigo, no es lo primero ni lo último que ves. Recuperas los bordes del día.",
@@ -292,13 +294,13 @@ module.exports = {
         "titulo": "úsala por la puerta difícil",
         "pasos": [
           "Cierra sesión en tu app trampa.",
-          "Quítala de la pantalla de inicio.",
+          "No guardes la contraseña en el móvil. Que haya que escribirla.",
           "Si quieres usarla, entra desde el navegador."
         ],
         "por_que": "Volver a escribir la contraseña cada vez te da un segundo para decidir si de verdad quieres entrar.",
         "autor": "",
         "fuente": "",
-        "alternativa": "Si cerrar sesión es mucho, al menos sácala de la pantalla de inicio.",
+        "alternativa": "Si cerrar sesión es mucho, hazlo solo por la noche.",
         "momento_clave": null,
         "herramienta": "ajuste",
         "estado": "borrador",
@@ -407,7 +409,8 @@ module.exports = {
         "pasos": [
           "Piensa en qué haces con el móvil cuando estás agotado.",
           "Elige algo más amable para esos momentos: agua, aire, tumbarte sin pantalla.",
-          "Pruébalo hoy si toca."
+          "Pruébalo hoy si toca.",
+          "Antes de dormir, pon una alarma con un sonido suave. Mañana la vas a agradecer."
         ],
         "por_que": "Cuando estás cansado, el móvil es el camino fácil. Tener un plan evita caer por inercia.",
         "autor": "",
@@ -424,9 +427,9 @@ module.exports = {
         "fase": "sustitucion",
         "titulo": "tu mañana es tuya",
         "pasos": [
-          "No cojas el móvil hasta terminar tu rutina de mañana.",
+          "Despierta con un sonido suave. Si tienes despertador, mejor: así el móvil no es lo primero que tocas.",
           "Levántate, agua, luz, muévete.",
-          "El móvil, después. No es nunca, es después."
+          "No cojas el móvil hasta terminar tu rutina de mañana. No es nunca, es después."
         ],
         "por_que": "Las primeras decisiones del día las tomas tú o las toma la pantalla. Hoy las tomas tú.",
         "autor": "",
@@ -460,20 +463,20 @@ module.exports = {
         "dia": 23,
         "semana": 4,
         "fase": "consolidacion",
-        "titulo": "repite lo que funciona",
+        "titulo": "cuéntaselo a alguien",
         "pasos": [
-          "Mira qué ajuste de estas semanas te ha ido mejor.",
-          "Hazlo hoy otra vez, a propósito.",
-          "Fíjate en si ya te sale solo."
+          "Elige a alguien de confianza.",
+          "Cuéntale qué has cambiado y qué te está costando.",
+          "Pídele una cosa concreta: que te lo diga cuando cojas el móvil estando juntos."
         ],
-        "por_que": "Un hábito se asienta repitiéndolo cuando ya sabes que te sirve.",
+        "por_que": "Lo que dices en voz alta pesa más que lo que solo piensas.",
         "autor": "",
         "fuente": "",
-        "alternativa": "Si ninguno cuajó, vuelve a probar el que menos te costó.",
+        "alternativa": "Mándale un audio corto.",
         "momento_clave": null,
         "herramienta": "ninguna",
         "estado": "borrador",
-        "pregunta": "¿qué ajuste repetiste?"
+        "pregunta": "¿a quién se lo has contado?"
       },
       {
         "dia": 24,
@@ -724,7 +727,7 @@ module.exports = {
         },
         {
           "titulo": "Elige un fondo sencillo para tu pantalla de inicio",
-          "por_que": "Una pantalla visualmente tranquila aporta menos estímulos al desbloquear."
+          "por_que": "Una pantalla tranquila te reclama menos al desbloquear."
         },
         {
           "titulo": "Ajusta las notificaciones para recibir solo las importantes",
@@ -888,5 +891,41 @@ module.exports = {
       }
     ],
     "estado": "borrador"
+  },
+  "bonus_ia": {
+    "desde": 22,
+    "titulo": "tu IA, al servicio de tu objetivo",
+    "entrada": "No de tu scroll. Si ya usas un asistente de inteligencia artificial, puedes convertirlo en un espejo de tu semana. Es opcional.",
+    "pasos": [
+      {
+        "titulo": "la idea",
+        "texto": "Le enseñas tus datos, le haces una pregunta concreta y te vas. No es otro sitio donde quedarte."
+      },
+      {
+        "titulo": "reúne tu semana",
+        "texto": "Haz una captura de Tiempo de uso, vista Semana. Si quieres, otra de tu sueño y tu actividad en la app de salud de tu móvil. En Android, el tiempo está en Bienestar digital."
+      },
+      {
+        "titulo": "enséñasela",
+        "texto": "Sube las capturas al asistente que ya uses y pega esta pregunta. Cambia el objetivo si hoy es otro.",
+        "prompt": "Mi objetivo es {ancla}. Con mis datos de sueño, actividad y tiempo de pantalla de esta semana, dime 3 patrones que me alejan de mi objetivo y un plan de 7 días con un cambio pequeño al día. Si te falta algún dato, dímelo y no lo inventes."
+      },
+      {
+        "titulo": "un minuto cada mañana",
+        "texto": "Cambia la X por tus horas.",
+        "prompt": "Anoche dormí X horas. ¿Qué ajuste hago hoy en mi uso del móvil? Dame solo uno."
+      },
+      {
+        "titulo": "una vez por semana",
+        "texto": "El domingo, revisa tus normas con esta pregunta.",
+        "prompt": "Estas son mis normas con el móvil: (escríbelas aquí). Esta semana me ha costado (escríbelo aquí). ¿Qué norma cambiarías para que me sea más fácil cumplirla?"
+      }
+    ],
+    "limites": [
+      "Entras, preguntas y sales.",
+      "Lo que subes sale de tu móvil y lo recibe esa empresa. Comparte solo lo necesario.",
+      "Nada de medicación, analíticas ni datos de otras personas.",
+      "Puede equivocarse. No es consejo médico."
+    ]
   }
 };

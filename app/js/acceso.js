@@ -16,7 +16,7 @@
     /* mete el contenido guardado en MF.data, con la misma forma de siempre */
     pon: function () {
       var c = lee() || {};
-      MF.data.guia = c.guia || {}; MF.data.mecanismos = c.mecanismos || {};
+      MF.data.guia = c.guia || {}; MF.data.mecanismos = c.mecanismos || {}; MF.data.bonus_ia = c.bonus_ia || {};
       MF.data.retos = Object.assign({}, c.retos); MF.data.retos.list = MF.data.retos.retos || [];
       MF.data.retos.byDay = {}; MF.data.retos.list.forEach(function (r) { MF.data.retos.byDay[r.dia] = r; });
     },
