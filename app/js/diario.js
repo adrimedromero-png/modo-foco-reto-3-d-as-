@@ -244,6 +244,8 @@
       d.momentos = rnd() < 0.6 ? ['cama'] : rnd() < 0.6 ? ['sofa'] : ['despertar']; d.habitos = { h1: rnd() < 0.4 + t * 0.4, h2: rnd() < 0.7, h3: d.actividad >= 20 }; d.cerrado = true; d.sos = rnd() < 0.3 ? 1 : 0;
       d.aperturas = []; for (var k = 0; k < 4; k++) d.aperturas.push({ app: k % 2 ? 'instagram' : 'tiktok', t: p2(rnd() < 0.5 ? 22 : 8 + Math.floor(rnd() * 14)) + ':10', para: rnd() < 0.6 ? 'inercia' : 'algo' });
     }
+    MF.state.reto30.sistema.normas = ['el móvil duerme fuera de la habitación', 'en la mesa no hay móviles', 'las redes, una sola vez al día']; st.estreno = D.suma(hoy, -20);
+    MF.state.reto30.sistema.normas.forEach(function (t, k) { for (var j = 1; j < 21; j++) { var e = st.dias[D.suma(hoy, -j)]; if (e) (e.normas = e.normas || {})[t] = (j * (k + 2)) % 5 < 4 - k ? 'si' : j % 3 ? 'a_medias' : 'no'; } });
     st.reto7 = { id: 'cama', inicio: D.suma(hoy, -3), dias: { 1: 'si', 2: 'medias', 3: 'si' } };
     st.sos = [['nombra', 'distraerme', 'sofa', 1], ['nombra', 'distraerme', 'espera', 1], ['ojos', 'descansar', 'trabajo', 0.5]].map(function (x, i) { return { f: D.suma(hoy, i - 4), h: 22, busca: x[1], sitio: x[2], id: x[0], v: x[3], min: 2 }; });
     st.evaluaciones = [{ fecha: D.suma(hoy, -29), r: [2, 2, 2, 3, 2, 1] }, { fecha: D.suma(hoy, -14), r: [3, 3, 2, 3, 3, 2] }];

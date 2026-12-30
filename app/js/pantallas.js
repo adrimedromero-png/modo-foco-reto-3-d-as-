@@ -22,9 +22,9 @@
   var LUZ = { manana: ['horizonte', '.12'], dia: ['banco', '.3'], tarde: ['cena', '.2'], noche: ['noche', '.12'] };
   P.escena = function (path) {
     if (!window.CINE) return;
-    var m = D.momento(), p = LUZ[m], hero = path === '#/hoy' || path === '#/bienvenida' || path.indexOf('#/noche') === 0 || path.indexOf('#/inicio') === 0;
+    var m = D.momento(), p = LUZ[m], hero = path === '#/hoy' || path === '#/bienvenida' || path.indexOf('#/noche') === 0 || path.indexOf('#/inicio') === 0 || path === '#/estreno';
     if (path === '#/bienvenida') p = ['horizonte', '.1'];
-    if (path.indexOf('#/inicio') === 0) p = ['horizonte', '.5'];
+    if (path.indexOf('#/inicio') === 0 || path === '#/estreno') p = ['horizonte', '.5'];
     if (path.indexOf('#/noche') === 0) p = ['noche', '.45'];
     CINE.plano(p[0], hero ? p[1] : '.82');
     document.body.dataset.momento = m;
@@ -57,7 +57,7 @@
         return '<' + tag + ' class="col ' + (x.on ? 'on' : '') + '" ' + (x.href ? 'href="' + x.href + '" ' : 'role="img" ') + 'aria-label="' + esc(x.titulo) + '" data-pista="' + esc(x.titulo) + '"><b style="height:' + (x.v == null ? 0 : Math.max(2, x.v / max * 100)).toFixed(1) + '%">' + (et ? '<em>' + esc(o.etiqueta(x.v)) + '</em>' : '') + '</b><small>' + esc(x.pie || '') + '</small></' + tag + '>';
       }).join('') + '</div>';
   }
-  function barras(l, fmt) { var max = l.length ? Math.max.apply(null, l.map(function (x) { return x.v; })) : 1; return '<ul class="barras">' + l.map(function (x) { return '<li><span>' + esc(x.t) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span><i><b class="' + (x.cls || '') + '" style="width:' + (max ? Math.max(1.5, x.v / max * 100) : 0).toFixed(1) + '%"></b></i><strong>' + esc(fmt(x.v)) + '</strong></li>'; }).join('') + '</ul>'; }
+  function barras(l, fmt, tope) { var max = tope ? tope : l.length ? Math.max.apply(null, l.map(function (x) { return x.v; })) : 1; return '<ul class="barras">' + l.map(function (x) { return '<li><span>' + esc(x.t) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span><i><b class="' + (x.cls || '') + '" style="width:' + (max ? Math.max(1.5, x.v / max * 100) : 0).toFixed(1) + '%"></b></i><strong>' + esc(fmt(x.v, x)) + '</strong></li>'; }).join('') + '</ul>'; }
   function tabla(cab, filas) { return '<details class="numeros"><summary>ver los números</summary><div class="tabla"><table><thead><tr>' + cab.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + filas.map(function (f) { return '<tr>' + f.map(function (c, i) { return i ? '<td>' + esc(c) + '</td>' : '<th scope="row">' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></details>'; }
   var INI = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
   function colsPantalla(dias, corto) {
@@ -112,7 +112,7 @@
     } else if (d.cerrado) {
       var dec = D.decidido(s), man = D.propuesta(D.suma(s, 1)); h1 = dec ? 'hoy, ' + hm(dec) + ' para ' + caja('ti.') : 'mañana es otro ' + caja('día.'); p = man ? 'Mañana, ' + man.min + ' min de ' + esc(man.bloque) + '. Ya puedes soltar el móvil.' : 'Ya puedes soltar el móvil.';
     } else { var hu = P.hueco(s); h1 = hu.h1; p = hu.p; acc = hu.acc; }
-    return '<div class="hoy"><header class="portada"><p class="fecha">' + D.larga(s) + '</p><h1>' + h1 + '</h1><p>' + p + '</p><div class="acciones">' + acc + '</div></header><div class="hoja">' + MF.C.novedad() + lineas(s, d) + (d.sueno == null && m !== 'noche' && !d.cerrado ? tramoSueno(d) : '') + tramoPantalla(s) + tramoConsejo(s) + tramoHabitos(s) + tramoObjetivos(s) + tramoCoach() + tramoAno() + '</div></div>';
+    return '<div class="hoy"><header class="portada"><p class="fecha">' + D.larga(s) + '</p><h1>' + h1 + '</h1><p>' + p + '</p><div class="acciones">' + acc + '</div></header><div class="hoja">' + MF.C.novedad() + lineas(s, d) + MF.S.tramoNormas(s) + (d.sueno == null && m !== 'noche' && !d.cerrado ? tramoSueno(d) : '') + tramoPantalla(s) + tramoConsejo(s) + tramoHabitos(s) + tramoObjetivos(s) + MF.S.prueba(s) + tramoCoach() + tramoAno() + '</div></div>';
   };
   /* el hueco del día: qué se propone y con qué botones */
   P.hueco = function (s) {
@@ -139,7 +139,8 @@
   function lineas(s, d) {
     var l = [], r3 = D.reto3(s), r30 = D.reto30(s), r7 = D.reto7(s), g = MF.state.reto30, ayer = D.suma(s, -1), da = D.dia(ayer);
     var enReto = MF.C.fase() === 'reto', ult = Math.max.apply(null, [0].concat(Object.keys(g.registros || {}).map(Number)));
-    if (g.started && g.unlocked && !r30 && MF.dayNumber(g.startDate, s) > 30) l.push(fila('#/reto30', 'reto de 30 días', Number(g.day) >= 31 ? 'tu sistema, después del reto' : 'te falta ver tu mes y cerrarlo'));
+    if (g.started && g.unlocked && !r30 && MF.dayNumber(g.startDate, s) > 30 && Number(g.day) < 31) l.push(fila('#/reto30', 'reto de 30 días', 'te falta ver tu mes y cerrarlo'));
+    if (!enReto) l.push(MF.S.linea(s));
     if (enReto && r30 - ult >= 3) l.push(fila('#/mas/herramientas/plan', 'qué bien que hayas vuelto', 'no pasa nada por parar. sigues en el día ' + r30));
     if (r30 && !enReto) l.push(fila('#/reto30', 'reto de 30 días, día ' + r30, esc(min1(MF.limpia((MF.data.retos.byDay[r30] || {}).titulo || 'ver la tarea')))));
     if (r3) l.push(fila('#/reto3/' + r3, 'reto de 3 días, día ' + r3, esc(min1(((MF.data.reto3.dias || [])[r3 - 1] || {}).resumen || 'ver la tarea'))));
@@ -148,7 +149,7 @@
     (st().notas || []).filter(function (x) { return x.f < s; }).forEach(function (x) { l.push('<div class="fila"><span class="fila-t"><b>' + esc(x.t) + '</b><small>Lo soltaste con el SOS. Hazlo hoy o déjalo ir.</small></span><button type="button" class="btn small" data-d="nota-fuera" data-v="' + esc(x.id) + '">listo</button></div>'); });
     if (primerDia() < ayer && !(da && da.cerrado) && st().ayerVisto !== ayer) l.push('<div class="fila"><a class="fila-t" href="#/noche/' + ayer + '"><b>¿apuntamos lo de ayer?</b><small>Si no, no pasa nada.</small></a><button type="button" class="redondo" data-d="ayer-no" aria-label="cerrar aviso">' + ic('cerrar') + '</button></div>');
     if (D.fecha(s).getDay() === 0 && d.cerrado && MF.C.abre('semana')) l.push(fila('#/semana', 'tu semana está lista', 'mírala en un minuto'));
-    return l.length ? '<section class="tramo filas">' + l.join('') + '</section>' : '';
+    l = l.filter(Boolean); return l.length ? '<section class="tramo filas">' + l.join('') + '</section>' : '';
   }
   function tramoPantalla(s) {
     var v = D.pantalla(s), sem = D.rango(D.suma(s, -6), 7), med = D.media(sem.map(D.pantalla).filter(function (x) { return x != null; })), b = st().base, dif = b != null && med != null ? Math.round(b - med) : null, d = D.dia(s) || {};
@@ -171,7 +172,7 @@
   function tramoCoach() { return '<section class="tramo filas">' + fila('#/coach', 'tu coach', 'con inteligencia artificial. aún no está activo') + '</section>'; }
   function tramoAno() { var x = P.ano(); return sec(x.n ? x.n + (x.n === 1 ? ' día encendido' : ' días encendidos') : 'tu año, por encender', x.html + '<p class="sub">Un día se enciende cuando cumples tu hueco o tu reto. No se apaga nunca.</p>'); }
 
-  P.lineas = lineas; P.fila = fila;
+  P.lineas = lineas; P.fila = fila; P.piezas = { barras: barras, columnas: columnas, pasoCab: pasoCab, listaObjetivos: listaObjetivos, masObjetivos: masObjetivos };
   P.tramos = { sueno: tramoSueno, pantalla: tramoPantalla, consejo: tramoConsejo, habitos: tramoHabitos, objetivos: tramoObjetivos };
 
   /* ── encender el día ── */
@@ -205,7 +206,7 @@
     var reto = D.reto3(s) || D.reto30(s) || (D.reto7(s) || {}).activo, C1 = MF.C;
     // durante el reto, primero el reto, y las preguntas nuevas llegan con su parte de la app
     if (C1.fase() === 'reto') return [reto ? 'reto' : '', 'uso', C1.abre('hueco') && (D.objetivos().length || D.huecos(s).length) ? 'hueco' : '', C1.abre('hueco') ? 'acercado' : '', C1.abre('descanso') ? 'sentir' : '', 'momentos', 'cierre'].filter(Boolean);
-    var p = ['uso']; if (D.objetivos().length || D.huecos(s).length) p.push('hueco'); p.push('acercado', 'sentir', 'momentos'); if (reto) p.push('reto'); p.push('cierre'); return p;
+    var p = ['uso']; if (D.objetivos().length || D.huecos(s).length) p.push('hueco'); p.push('acercado'); if (C1.fase() === 'todo' && MF.S.normas().length) p.push('normas'); p.push('sentir', 'momentos'); if (reto) p.push('reto'); p.push('cierre'); return p;
   }
   function opciones(l, v, act, k) { return '<div class="opciones">' + l.map(function (x) { return '<button type="button" class="opcion" aria-pressed="' + (v === x[0]) + '" data-d="' + act + '" data-k="' + (k || '') + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
   var SI = [['si', 'sí'], ['a_medias', 'a medias'], ['no', 'no']];
@@ -215,6 +216,7 @@
     if (k === 'uso') { h = '<h1>¿cuánto has mirado el ' + caja('móvil?') + '</h1><p>' + (hoy ? 'Ajustes, Tiempo de uso, vista Día.' : D.larga(s) + '.') + '</p>' + formUso(s); pie += btn('hoy no lo apunto', 'no-salta'); }
     if (k === 'hueco') { var act = D.huecos(s).slice(-1)[0], pr = act || D.propuesta(s), v = act && act.estado !== 'aceptado' ? { hecho: 'si', medias: 'a_medias', no: 'no' }[act.estado] : ''; h = '<h1>¿has tenido tu ' + caja('hueco?') + '</h1><p>' + (act ? act.min + ' min de ' + esc(act.bloque) + ', a las ' + esc(act.hora) + '.' : 'Un rato para algo tuyo: ' + esc(pr ? pr.bloque : 'lo que querías') + '.') + '</p>' + opciones(SI, v, 'no-hueco'); pie = ''; }
     if (k === 'acercado') { h = '<h1>lo que has hecho con el móvil, ¿te ha ' + caja('acercado?') + '</h1><p>' + (D.objetivos().length ? 'A lo que quieres: ' + esc(D.objetivos().map(function (o) { return o.nombre; }).join(', ')) + '.' : 'A lo que quieres en tu vida.') + '</p>' + opciones([['si', 'sí'], ['poco', 'un poco'], ['no', 'no']], d.acercado, 'no-acerca'); pie = ''; }
+    if (k === 'normas') h = MF.S.noche(s);
     if (k === 'sentir') h = '<h1>¿cómo ' + caja('estás?') + '</h1><div class="campo"><span>tu ánimo</span>' + escala('animo', d.animo, 'bien') + '</div><div class="campo"><span>tu energía</span>' + escala('energia', d.energia, 'bien') + '</div>' + (d.sueno == null ? '<div class="campo"><span>cómo dormiste anoche</span>' + escala('sueno', d.sueno, 'bien') + '</div>' : '') + '<div class="campo"><span>te has movido</span>' + '<div class="chips">' + [[0, 'nada'], [10, '10 min'], [20, '20 min'], [40, '40 min'], [60, '1 h o más']].map(function (x) { return chip(x[1], d.actividad === x[0], 'actividad', x[0]); }).join('') + '</div></div><div class="campo"><span>te sientes (opcional)</span><div class="chips">' + C().sentir.map(function (x) { return chip(x, (d.sentir || []).indexOf(x) >= 0, 'sentir', x); }).join('') + '</div></div>';
     if (k === 'momentos') h = '<h1>¿cuándo lo has cogido sin ' + caja('pensar?') + '</h1><p>Marca los que quieras, o ninguno.</p><div class="chips">' + ((MF.data.momentos || {}).chips || []).map(function (c) { return chip(esc(c.label), (d.momentos || []).indexOf(c.id) >= 0, 'momento', c.id); }).join('') + '</div>';
     if (k === 'reto') h = pasoReto(s);
@@ -235,6 +237,7 @@
     h += dec ? '<p>Eso ya es tuyo.</p>' : '<p>Apuntarlo también es parte. Mañana hay otro hueco.</p>';
     if (dec || base) h += barras([{ t: 'para lo que quieres', v: dec, cls: 'luz' }].concat(base ? [{ t: vig != null ? 'en las apps que vigilas' : 'de pantalla', v: base }] : []), hm);
     if (pod && base > dec) h += '<p class="consejo">Con esos ' + hm(base) + ' caben ' + esc(pod) + '.</p>';
+    h += MF.S.deNoche(s);
     if (alt) h += '<p>Mañana, ' + esc(D.nombreMomento(mom)) + ': ' + esc(min1(alt)) + '</p>';
     if (man && s === D.hoy()) h += '<p>Tu próximo hueco: ' + man.min + ' min de ' + esc(man.bloque) + '.</p>';
     return h + '<p class="nota">Estimación con lo que tú apuntas.</p>' + plan;
@@ -275,6 +278,7 @@
     // lo hecho y lo decidido
     var os = Object.keys(r.objetivos); if (os.length) h += sec('lo que has hecho', '<ul class="hecho">' + os.map(function (id) { var o = r.objetivos[id]; return '<li><b>' + esc(o.nombre) + '</b><span>' + hm(o.min) + '</span><small>' + [[o.hecho, 'hecho', 'hechos'], [o.medias, 'a medias', 'a medias'], [o.no, 'sin hacer', 'sin hacer']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + (x[0] === 1 ? x[1] : x[2]); }).join(', ') + '</small></li>'; }).join('') + '</ul>');
     if (r.decidido || r.vigilado) h += sec('tiempo decidido y automático', barras([{ t: 'para lo que quieres', v: r.decidido, cls: 'luz' }, { t: 'en las apps que vigilas', v: r.vigilado }], hm) + (mes ? '' : tendencia(ini1)));
+    h += MF.S.semana(dias);
     // bienestar
     var bs = [['sueno', 'descanso', 5], ['animo', 'ánimo', 5], ['energia', 'energía', 5], ['actividad', 'actividad', 60]].filter(function (x) { return r[x[0]].length; });
     if (bs.length) h += sec('cómo has estado', '<div class="bienestar">' + bs.map(function (x) { var m1 = D.media(r[x[0]]); return '<div><p><b>' + x[1] + '</b><span>' + (x[0] === 'actividad' ? hm(m1) + ' al día' : D.dec(m1) + ' de 5') + '</span></p>' + columnas({ cls: 'mini', min: x[2] * 0.92, vals: dias.map(function (s) { var v = (D.dia(s) || {})[x[0]]; return { v: v == null ? null : Math.min(v, x[2]), pie: '', titulo: D.larga(s) + ': ' + (v == null ? 'sin apuntar' : x[0] === 'actividad' ? hm(v) : C().escalas[x[0]][v - 1]) }; }) }) + '</div>'; }).join('') + '</div>' + (D.orden(r.sentir).length ? '<p class="sub">Lo que más te has sentido: ' + esc(D.orden(r.sentir).slice(0, 3).map(function (x) { return x.id; }).join(', ')) + '.</p>' : '') + (r.acercado.si + r.acercado.poco + r.acercado.no ? '<p class="sub">El móvil te acercó a lo que quieres ' + r.acercado.si + ' de ' + (r.acercado.si + r.acercado.poco + r.acercado.no) + ' días.</p>' : ''));
@@ -297,7 +301,7 @@
       (r3.started ? foto('#/reto3', 'manos-h', 'reto de 3 días', n3 > 3 || (r3.registros[3] || {}).tarea ? 'terminado' : 'día ' + n3 + ' de 3') : '') +
       foto('#/reto30', 'horizonte-h', 'reto de 30 días', !MF.acceso.abierto() ? (antes ? 'se abre el 7 de enero' : 'se abre con tu código') : !r30.started ? 'prepara tu día 1' : n30 > 30 ? 'terminado. este es tu sistema' : 'día ' + n30 + ' de 30', 'alta' + (r30.unlocked ? '' : ' cerrado')) +
       sec('siete días para una sola cosa', (r7 ? '<div class="filas">' + fila('#/reto7', esc(r7.titulo), r7.activo ? 'día ' + r7.n + ' de 7' : 'terminado. mira cómo ha ido') + '</div>' : sug ? '<p>Para ti, ahora: <b>' + esc(D.tit7(sug.def)) + '</b>. ' + esc(sug.porque) + '</p>' + a('verlo', '#/reto7/' + sug.def.id, 'primary') : '') + '<div class="filas">' + C().retos7.filter(function (x) { return !r7 || x.id !== r7.def.id; }).map(function (x) { return fila('#/reto7/' + x.id, esc(D.tit7(x)), esc(x.para)); }).join('') + '</div>') +
-      sec('¿cómo estoy?', (ul ? '<p>La última vez, el ' + D.corta(ul.fecha) + ': <b>' + nota(ul.r) + ' de 30</b>' + (ev.length > 1 ? '. La primera, ' + nota(ev[0].r) + '.' : '.') + '</p>' : '<p>Seis frases para saber de dónde sales. Repítelo cada dos semanas.</p>') + a(ul ? 'repetirlo' : 'hacer la evaluación', '#/evaluacion')) +
+      sec('¿cómo estoy?', (ul ? '<p>La última vez, el ' + D.corta(ul.fecha) + ': <b>' + nota(ul.r) + ' de 30</b>' + (ev.length > 1 ? '. La primera, ' + nota(ev[0].r) + '.' : '.') + '</p>' : '<p>Seis frases para saber de dónde sales. Repítelo cada dos semanas.</p>') + a(ul ? 'repetirlo' : 'hacer la evaluación', '#/evaluacion') + (MF.C.fase() === 'todo' ? '<div class="filas">' + fila('#/revision', 'tu revisión de cada 30 días', MF.S.toca(D.hoy()) ? 'te toca. son dos minutos' : MF.S.faltan() ? 'la próxima, en ' + MF.S.faltan() + (MF.S.faltan() === 1 ? ' día' : ' días') : 'el test del primer día, otra vez') + '</div>' : '')) +
       '<section class="tramo filas">' + fila(r30.started ? '#/progreso30' : '#/mas/progreso', 'tu avance en los retos', 'días hechos y tiempo recuperado') + '</section></div>';
   };
   function nota(r) { return r.reduce(function (x, y) { return x + y; }, 0); }
@@ -321,7 +325,7 @@
     if (MF.C.fase() === 'reto') return masReto();
     return '<div class="pagina"><h1>todo lo ' + caja('demás.') + '</h1>' +
       (MF.state.reto30.todo ? sec('solo para ti', '<div class="filas"><a class="fila" href="/app?dia=1"><span class="fila-t"><b>ver la app como un cliente</b><small>elige el día y mira qué tiene abierto. no toca tus datos</small></span>' + ic('ir') + '</a></div>') : '') +
-      sec('tu plan', '<div class="filas">' + fila('#/mas/objetivos', 'tus objetivos', esc(D.objetivos().map(function (o) { return o.nombre; }).join(', ')) || 'elige de uno a tres') + fila('#/mas/habitos', 'tus hábitos', st().habitos.length ? st().habitos.length + ' en marcha' : 'gestos pequeños que repetir') + fila('#/mas/apps', 'las apps que vigilas', esc(st().apps.map(D.nombreApp).join(', ')) || 'elige hasta cinco') + '</div>') +
+      '<section class="tramo filas">' + fila('#/todo', 'todo lo que puedes hacer', 'la app entera, de un vistazo') + '</section>' + sec('tu plan', '<div class="filas">' + fila('#/mas/normas', 'tus tres normas', MF.S.normas().length ? MF.S.normas().length + (MF.S.normas().length === 1 ? ' escrita' : ' escritas') : 'lo que no quieres volver a perder') + fila('#/mas/objetivos', 'tus objetivos', esc(D.objetivos().map(function (o) { return o.nombre; }).join(', ')) || 'elige de uno a tres') + fila('#/mas/habitos', 'tus hábitos', st().habitos.length ? st().habitos.length + ' en marcha' : 'gestos pequeños que repetir') + fila('#/mas/apps', 'las apps que vigilas', esc(st().apps.map(D.nombreApp).join(', ')) || 'elige hasta cinco') + '</div>') +
       sec('tu ayuda', '<div class="filas">' + fila('#/coach', 'tu coach', 'aún no está activo') + fila('#/mas/herramientas', 'tus alternativas y herramientas', 'qué hacer en vez de coger el móvil') + fila('#/mas/herramientas/plan', 'plan para días malos', 'cuando todo se tuerce') + '</div>') +
       sec('conexiones', '<div class="filas">' + fila('#/mas/conexiones', 'qué se conecta con la app', 'captura, calendario, atajo y Apple Health') + '</div>') +
       sec('modo foco', '<div class="filas">' + fila('#/mas/guia', 'cómo usar la app', 'para empezar desde cero') + fila('#/descubre', 'qué es y cómo funciona', '') + fila('#/mas/camino', 'lo que viene', 'hacia dónde va la app, y los planes') + fila('#/mas/ajustes', 'ajustes', 'tus datos, privacidad, instalar y ayuda') + '</div>') + '</div>';
@@ -475,7 +479,7 @@
   /* ════════ rutas y arranque ════════ */
   P.rutas = function () {
     var R = MF.router.ruta; R('#/bienvenida', P.bienvenida); R('#/inicio', P.inicio); R('#/hoy', P.hoy); R('#/uso', P.uso); R('#/noche', P.noche); R('#/semana', P.semana); R('#/progreso', P.semana); R('#/retos', P.retos); R('#/reto7', P.reto7); R('#/evaluacion', P.evaluacion);
-    R('#/mas', P.mas); R('#/mas/objetivos', P.objetivos); R('#/mas/habitos', P.habitos); R('#/mas/apps', P.apps); R('#/mas/conexiones', P.conexiones); R('#/mas/camino', P.camino); R('#/mas/guia', P.guia); R('#/coach', P.coach);
+    R('#/mas', P.mas); R('#/mas/objetivos', P.objetivos); R('#/mas/habitos', P.habitos); R('#/mas/apps', P.apps); R('#/mas/conexiones', P.conexiones); R('#/mas/camino', P.camino); R('#/mas/guia', P.guia); R('#/coach', P.coach); MF.S.rutas();
   };
   function pintaEjemplo() { var x = document.querySelector('.ejemplo'); if (!x) { x = document.createElement('div'); x.className = 'ejemplo'; document.body.appendChild(x); document.body.classList.add('con-ejemplo'); } var h = D.momento(); x.innerHTML = '<span>datos de ejemplo</span>' + [['manana', 'mañana', 8], ['dia', 'día', 14], ['tarde', 'tarde', 19], ['noche', 'noche', 22]].map(function (y) { return '<button type="button" data-d="ej-hora" data-v="' + y[2] + '" aria-pressed="' + (h === y[0]) + '">' + y[1] + '</button>'; }).join('') + '<a href="/app">salir</a>'; }
   P.arranca = function () {

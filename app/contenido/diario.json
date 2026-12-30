@@ -530,6 +530,15 @@
    "enlace": "ver mi semana"
   },
   {
+   "titulo": "después del reto",
+   "textos": [
+    "El reto te dice qué hacer cada día. Cuando acaba, mandan tus tres normas: las ves cada mañana en Hoy y por la noche marcas si han salido.",
+    "Cada 30 días repites el test del primer día y ves si mantienes el cambio."
+   ],
+   "ruta": "#/todo",
+   "enlace": "ver todo lo que puedes hacer"
+  },
+  {
    "titulo": "cuando quieras un empujón",
    "textos": [
     "En Retos tienes varios de 7 días para cosas concretas, como la cama sin móvil, y tu reto de 30 días para volver a mirarlo."
