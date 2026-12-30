@@ -53,3 +53,41 @@
 .marcador i.hecho{background:var(--hueso)}
 .manana{margin-top:30px;padding:20px 26px;text-align:left;max-width:520px}
 .manana b{color:var(--hueso)}
+
+/* día 2: cómo fue ayer */
+.opciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.opciones .btn[aria-pressed="true"]{background:var(--hueso);color:var(--tinta)}
+.respuesta{margin-top:26px}
+
+/* día 2: el reto en directo */
+.centro-dia{text-align:center;display:flex;flex-direction:column;align-items:center}
+.centro-dia .lead{margin-left:auto;margin-right:auto}
+.pausa{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:10px;width:100%}
+.pausa .opciones{justify-content:center;margin-top:16px}
+.reloj{position:relative;width:min(300px,72vw);aspect-ratio:1;display:grid;place-items:center}
+.reloj span{font-family:"Inter Display",sans-serif;font-weight:900;font-size:clamp(56px,10vw,84px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.aro{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(243,241,236,.18);
+  background:conic-gradient(var(--hueso) calc(var(--p,0)*1turn),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.reloj::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(243,241,236,.10),transparent 70%);transform:scale(.85);opacity:0}
+.pausa.corriendo .reloj::before{animation:respira 10s ease-in-out infinite;opacity:1}
+.pausa.corriendo .opciones{display:none}
+@keyframes respira{0%,100%{transform:scale(.8)}50%{transform:scale(1.12)}}
+.oculta-tarea{display:none}
+
+/* día 3 */
+.pregunta{padding:20px 24px;margin-top:14px;max-width:760px;display:grid;gap:8px}
+.confirmar-dia{padding:clamp(20px,4vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.confirmar-dia .nota{margin:6px 0 10px}
+.confirmar-dia .nota a{color:var(--hueso)}
+.fila-horas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila-horas input{font-family:"Inter Display",sans-serif;font-weight:900;font-size:26px;letter-spacing:-.03em}
+@media (max-width:640px){.confirmar-dia{grid-template-columns:1fr}}
+.aviso-error{color:var(--hueso);background:rgba(20,19,18,.6);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}
+#resultado{margin-top:40px}
+.res-titular{font-size:clamp(34px,5vw,64px)}
+.res-titular .borroso{font-size:.55em;display:block;margin-bottom:.2em}
+.marcador.izq{justify-content:flex-start}
+.oferta{padding:clamp(22px,3vw,32px);margin-top:34px;display:grid;gap:10px;max-width:560px}
+.precio{font-family:"Inter Display",sans-serif;font-weight:900;letter-spacing:-.04em;font-size:clamp(48px,7vw,72px);line-height:1}
+.precio s{color:var(--piedra);font-size:.5em;margin-left:10px}
