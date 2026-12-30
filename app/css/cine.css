@@ -262,3 +262,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--hueso)!important}
 .capa::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,12,11,.42),rgba(13,12,11,.8) 42%,var(--negro) 88%),var(--f,none) center 30%/cover;opacity:0;transition:opacity .8s}
 .capa[data-plano]::before{opacity:1}.capa[data-plano][data-hace]::before{opacity:.4}
 .capa[data-plano=descansar]{--f:url(/video/horizonte-v.jpg)}.capa[data-plano=distraerme]{--f:url(/video/banco-v.jpg)}.capa[data-plano=compania]{--f:url(/video/cena-v.jpg)}.capa[data-plano=evitar]{--f:url(/video/manos-h.jpg)}.capa[data-plano=inercia]{--f:url(/video/noche-v.jpg)}
+/* fondo de pantalla y bonus */
+.fondo-c{padding:18px 0;overflow:auto}.fondo-c>img{height:min(46vh,480px)!important;width:auto!important;align-self:center}.fondo-p{display:grid;gap:7px;font-weight:600;font-size:14px;color:var(--niebla)}.fondo-p input{min-height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--borde);background:rgba(255,255,255,.06);color:var(--hueso);font-size:17px}.fondo-c details p{margin-top:10px;font-size:15px}
+.bonus li>p{margin:6px 0 0}.bonus blockquote{margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--borde);background:rgba(255,255,255,.05);font-size:15px;user-select:text;-webkit-user-select:text}.bonus li+li{margin-top:22px}
+.bonus>ul{padding-left:22px;margin:0}.bonus>ul li+li{margin-top:10px}.tool-heading~div>.btn{margin-top:14px}
+.email30 .acepta{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45}.email30 .acepta input{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--hueso)}.email30 .form-error{font-size:15px}

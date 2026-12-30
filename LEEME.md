@@ -7,3 +7,7 @@
 5. Antes de publicar de cara al público, rellena los huecos entre corchetes de `privacidad.html` y `aviso-legal.html` (nombre, NIF, dirección y fecha) y borra los recuadros de nota al responsable.
 
 La captura se analiza en tu propio navegador y no se sube a ningún servidor. En Systeme.io, el contacto queda con la etiqueta `reto3dias`.
+
+## Acceso al reto de 30 días
+
+Los 30 días están en `api/_reto30.js` y solo salen del servidor con un código válido (`api/acceso.js`). En `api/_codigos.js` hay huellas, nunca códigos. No copies esos textos dentro de `app/`: ahí los vería cualquiera.
