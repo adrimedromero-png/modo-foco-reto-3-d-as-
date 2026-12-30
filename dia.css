@@ -1,0 +1,93 @@
+/* MODO FOCO · los días del reto gratis (una página por día, estilo cine) */
+.dia main{display:block}
+.dia .cabecera{position:fixed;left:0;right:0}
+.dia .cabecera .dia-n{font-weight:600;font-size:15px;color:var(--niebla)}
+.escena-sec{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px}
+.escena-sec>.wrap{width:100%}
+.dia h1 .caja,.dia h2 .caja{margin-top:.08em}
+.dia .lead{margin-top:24px}
+.indice{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.indice li{padding:10px 16px;border-radius:99px;border:1px solid var(--linea);background:rgba(20,19,18,.45);font-size:15px;color:var(--niebla)}
+.indice b{color:var(--hueso);margin-right:6px}
+.bajar{margin-top:40px;display:inline-flex;align-items:center;gap:10px;color:var(--niebla);text-decoration:none;font-size:15px}
+.bajar::after{content:"↓";font-size:20px;animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(6px)}}
+
+/* tu número */
+.numero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
+.cifra{font-family:"Inter Display",sans-serif;font-weight:900;letter-spacing:-.06em;line-height:.85;font-size:clamp(110px,17vw,230px)}
+.cifra-txt{font-size:clamp(19px,1.8vw,24px);margin-top:10px}
+@media (max-width:820px){.numero{grid-template-columns:1fr}}
+
+/* la reflexión: texto de Adri, en bloques cortos que se enfocan al bajar */
+.carta{max-width:680px}
+.carta p{font-size:clamp(18px,1.7vw,22px);line-height:1.6;margin-top:26px}
+.carta p.golpe{font-family:"Inter Display",sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1.1;font-size:clamp(28px,3.6vw,46px);text-transform:lowercase;margin-top:44px}
+.carta .firma{color:var(--niebla);font-size:16px}
+
+/* lo de hoy: tareas que se marcan */
+.tareas{display:grid;gap:14px;margin-top:30px;max-width:760px}
+.tarea{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;cursor:pointer;transition:background .3s,border-color .3s}
+.tarea input{appearance:none;-webkit-appearance:none;flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:2px solid rgba(243,241,236,.5);margin-top:2px;display:grid;place-content:center;cursor:pointer;transition:background .25s,border-color .25s}
+.tarea input:checked{background:var(--hueso);border-color:var(--hueso)}
+.tarea input:checked::after{content:"";width:12px;height:7px;border:solid var(--tinta);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.tarea b{display:block;color:var(--hueso);font-size:19px;margin-bottom:4px}
+.tarea span{color:var(--niebla);font-size:16px}
+.tarea:has(input:checked){border-color:rgba(243,241,236,.5);background:rgba(20,19,18,.75)}
+.tarea:has(input:checked) b{text-decoration:line-through;text-decoration-thickness:2px}
+
+.herramienta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.herramienta .instrucciones{padding:24px 28px}
+.herramienta ol{padding-left:22px;display:grid;gap:12px;color:var(--niebla)}
+.herramienta ol b{color:var(--hueso)}
+.pestanas{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:rgba(20,19,18,.5);border:1px solid var(--linea);margin-bottom:14px}
+.pestanas button{min-height:42px;padding:0 20px;border-radius:99px;border:0;background:transparent;color:var(--niebla);font:600 15px "Inter",sans-serif;cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--hueso);color:var(--tinta)}
+@media (max-width:820px){.herramienta{grid-template-columns:1fr}}
+
+/* cierre */
+.cierre{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cierre .lead{margin-left:auto;margin-right:auto}
+.marcador{display:flex;gap:10px;justify-content:center;margin:0 0 26px}
+.marcador i{width:56px;height:6px;border-radius:9px;background:rgba(243,241,236,.18)}
+.marcador i.hecho{background:var(--hueso)}
+.manana{margin-top:30px;padding:20px 26px;text-align:left;max-width:520px}
+.manana b{color:var(--hueso)}
+
+/* día 2: cómo fue ayer */
+.opciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.opciones .btn[aria-pressed="true"]{background:var(--hueso);color:var(--tinta)}
+.respuesta{margin-top:26px}
+
+/* día 2: el reto en directo */
+.centro-dia{text-align:center;display:flex;flex-direction:column;align-items:center}
+.centro-dia .lead{margin-left:auto;margin-right:auto}
+.pausa{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:10px;width:100%}
+.pausa .opciones{justify-content:center;margin-top:16px}
+.reloj{position:relative;width:min(300px,72vw);aspect-ratio:1;display:grid;place-items:center}
+.reloj span{font-family:"Inter Display",sans-serif;font-weight:900;font-size:clamp(56px,10vw,84px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.aro{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(243,241,236,.18);
+  background:conic-gradient(var(--hueso) calc(var(--p,0)*1turn),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.reloj::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(243,241,236,.10),transparent 70%);transform:scale(.85);opacity:0}
+.pausa.corriendo .reloj::before{animation:respira 10s ease-in-out infinite;opacity:1}
+.pausa.corriendo .opciones{display:none}
+@keyframes respira{0%,100%{transform:scale(.8)}50%{transform:scale(1.12)}}
+.oculta-tarea{display:none}
+
+/* día 3 */
+.pregunta{padding:20px 24px;margin-top:14px;max-width:760px;display:grid;gap:8px}
+.confirmar-dia{padding:clamp(20px,4vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.confirmar-dia .nota{margin:6px 0 10px}
+.confirmar-dia .nota a{color:var(--hueso)}
+.fila-horas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila-horas input{font-family:"Inter Display",sans-serif;font-weight:900;font-size:26px;letter-spacing:-.03em}
+@media (max-width:640px){.confirmar-dia{grid-template-columns:1fr}}
+.aviso-error{color:var(--hueso);background:rgba(20,19,18,.6);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}
+#resultado{margin-top:40px}
+.res-titular{font-size:clamp(34px,5vw,64px)}
+.res-titular .borroso{font-size:.55em;display:block;margin-bottom:.2em}
+.marcador.izq{justify-content:flex-start}
+.oferta{padding:clamp(22px,3vw,32px);margin-top:34px;display:grid;gap:10px;max-width:560px}
+.precio{font-family:"Inter Display",sans-serif;font-weight:900;letter-spacing:-.04em;font-size:clamp(48px,7vw,72px);line-height:1}
+.precio s{color:var(--piedra);font-size:.5em;margin-left:10px}
