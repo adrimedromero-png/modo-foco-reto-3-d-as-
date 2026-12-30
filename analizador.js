@@ -372,3 +372,13 @@
   });
   function redondeado(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 })();
+
+/* Si viene del día 1 del reto (/?volver=dia-1), al terminar el informe le devolvemos allí. */
+(function () {
+  if (!/[?&]volver=dia-1\b/.test(location.search)) return;
+  document.querySelectorAll('[data-paso="informe"] [data-ir="reto"]').forEach(function (b) {
+    var a = document.createElement("a");
+    a.className = b.className; a.href = "/dia-1#numero"; a.textContent = "seguir con el día 1 →";
+    b.parentNode.replaceChild(a, b);
+  });
+})();
